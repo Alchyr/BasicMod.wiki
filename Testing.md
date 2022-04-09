@@ -79,7 +79,7 @@ Click Ok to finish setting up the configuration. Now at the top right, your conf
 
 ![image](https://user-images.githubusercontent.com/39511935/162562006-3656ab42-003c-4984-98e1-af8694ad9f1d.png)
 
-The buttons next to it are `Run` and `Debug` respectively. Generally, you'll want to use `Debug` for testing. This will allow you to navigate directly to the problematic line when errors occur. You can test it now to ensure you've set it up correctly.
+The buttons next to it are `Run` and `Debug` respectively. Generally, you'll want to use `Debug` for testing. This will allow you to navigate directly to the problematic line when errors occur, in addition to the use of breakpoints, which will pause the code and allow you to run it line-by-line to make sure everything is working as intended. You can test it now to ensure you've set it up correctly.
 
 
 
