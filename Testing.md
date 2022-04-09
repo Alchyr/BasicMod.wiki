@@ -81,6 +81,8 @@ Click Ok to finish setting up the configuration. Now at the top right, your conf
 
 The buttons next to it are `Run` and `Debug` respectively. Generally, you'll want to use `Debug` for testing. This will allow you to navigate directly to the problematic line when errors occur, in addition to the use of breakpoints, which will pause the code and allow you to run it line-by-line to make sure everything is working as intended. You can test it now to ensure you've set it up correctly.
 
+The [BaseMod console](https://github.com/daviscook477/BaseMod/wiki/Console) is also extremely helpful for testing. You may have to enable it in BaseMod's config from the in-game Mods menu.
+
 Now that your mod and testing are setup, all that's left is to make your mod.
 
 First you should learn (at least roughly) how it works.
