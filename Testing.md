@@ -73,7 +73,7 @@ Click Ok. If you've set it up correctly, you should have the following.
 
 You could also add a `clean` goal if you want, though this is optional. If you do, make sure it goes above the `package` goal so that it is performed first.
 
-# Testing
+### Testing
 
 Click Ok to finish setting up the configuration. Now at the top right, your configuration should be visible.
 
