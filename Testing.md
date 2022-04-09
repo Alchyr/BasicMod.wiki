@@ -34,7 +34,8 @@ First, click the `Add Configuration...` button at the top right of IntelliJ.
 
 ![image](https://user-images.githubusercontent.com/39511935/162561263-ea733a63-7cfa-403f-8b56-9a10aeba4092.png)
 
-This will open the `Run/Debug Configurations` window. Click the `+` button to add a new configuration and choose `JAR Application`.
+This will open the `Run/Debug Configurations` window. Click the `+` button to add a new configuration and choose 
+`JAR Application`.
 
 ![image](https://user-images.githubusercontent.com/39511935/162561347-fb1ce17d-c451-42ae-9387-31eb9ea4f9cc.png)
 
