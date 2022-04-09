@@ -85,4 +85,29 @@ Setting the project's SDK to 1.8 should also set the `Project language level` to
 
 Click `Ok` to confirm your changes.
 
+---
+# Renaming your mod
+
+With this, setup is almost done. All that's left is to rename some of the code packages (folders) to whatever you'd like.
+
+Start by expanding the folders in the left sidebar.
+
+![](https://i.imgur.com/857mivB.png)
+
+Right click the `basicmod` package (under `java`), and choose `Refactor`->`Rename...`
+
+![](https://i.imgur.com/xbyKSzb.png)
+
+Doing so should give you this warning. Make sure to choose `In Whole Project`.
+
+![](https://i.imgur.com/QeCpku6.png)
+
+Rename it to match your mod and click Refactor. Generally, package names are kept entirely lowercase.
+
+![](https://i.imgur.com/2fqyjWk.png)
+
+And with that, you're done! (With setup.) You can also rename the `BasicMod` file if you want, but it'll work fine even if you don't.
+
+At this point, you should have a functional mod (that doesn't actually do anything). You can move onto testing to make sure you've got everything set up correctly.
+
 [Testing](https://github.com/Alchyr/BasicMod/wiki/Testing)
