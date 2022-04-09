@@ -6,7 +6,11 @@ If you want to just add content to existing characters, just go straight to [Add
 
 For anything else, you'll likely need two things: other guides, and looking at examples.
 
-The most useful references will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), and [StSLib](https://github.com/kiooeht/StSLib/wiki) wikis.
+For most things you'll make, there will be something similar in the base game you can learn from. You can view this using IntelliJ's built-in decompiler, Fernflower, or an external decompiler like jd-gui.
+
+For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it.
+
+For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), and [StSLib](https://github.com/kiooeht/StSLib/wiki) wikis.
 
 The BaseMod wiki explains how to add various types of content using the hooks it provides, along with other features that you may find helpful for the content you're trying to create. I would recommend this one first.
 
