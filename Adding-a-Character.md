@@ -219,12 +219,10 @@ This will make an empty method.
 
 If you don't like where it is, cut it and paste it somewhere else (in the same file). In this method, you need to register your character using the method `BaseMod.addCharacter`. The necessary parameters are an instance of your class, the button image file path, the portrait image file path, and the character enum.
 
-It should look something like
-
 ```java
     @Override
     public void receiveEditCharacters() {
-        BaseMod.addCharacter(new MyCharacter(),
+        BaseMod.addCharacter(new YourCharacter(),
                 CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT, MyCharacter.Enums.YOUR_CHARACTER);
     }
 ```
@@ -233,6 +231,48 @@ Your character should now be selectable in-game. Test it and make sure everythin
 
 If it does, congratulations! This is one of the harder steps of the process.
 
+### What Next
+
 From here, all that's left is adding more content like [cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and maybe some potions. If you're feeling extra creative, maybe some events? It's up to you.
 
-Standard characters have a pool of 75 cards, in a ratio of approximately 1:2:1 common:uncommon:rare.
+Standard characters have a pool of 75 cards, in a ratio of approximately 1:2:1 Common:Uncommon:Rare.
+
+They have 1 starter relic, and some number of relics spread out in the common, uncommon, and rare pools. All basegame characters have 1 common relic. Watcher has 2 uncommon relics, the others have 1. Ironclad and Silent have 3 rare relics; Watcher has 2, and Defect has 1. Characters generally have 3 boss relics. 1 starter relic upgrade (please make yours better than the basegame upgrades), 1 non-energy relic, and 1 energy relic. Watcher only has 2 boss relics.
+
+Focus more on cards than relics; character specific relics (besides the starter) are relatively uncommon to encounter and don't harm the experience too much if they're missing. But they do add a bit of nice variety to the gameplay since they can interact directly with character mechanics, unlike generic relics.
+
+# Everything Else in the Character Class
+
+## Visuals
+
+Now that you have things working, you can worry a bit about making things look good.
+
+In the constructor of your character class, there's a line labeled `//orb` and a line labeled `//animation`.
+
+These are the big energy orb in the bottom left and the animation of your character respectively.
+
+For the animation, you can view [this page](https://github.com/daviscook477/BaseMod/wiki/Custom-Character-Animations) for details on what kind of animations you can use.
+
+### Orb
+
+For the orb, there's much less framework.
+
+`CustomOrb` is the default energy orb for custom players. You can give it an array of images along with numbers representing their rotation speed, and it'll render those images on top of each other spinning at those speeds. `orbVfxPath` is the file for an image that will expand out and fade when the player gains energy.
+
+You don't have to use CustomOrb, though. You can make your own class that `implements EnergyOrbInterface` and do anything you want with it. No detailed instructions here, since what you do at that point is up to your own creativity. Note that if you aren't using CustomOrb, you **must** override this method in your character class.
+
+https://github.com/daviscook477/BaseMod/blob/1a8a344ecfde07613d29f39ff52b380cf50196f9/mod/src/main/java/basemod/abstracts/CustomPlayer.java#L156
+
+### Colors
+
+Of the colors defined in the character class, `cardRenderColor`, `cardTrailColor`, and `slashAttackColor`, `cardTrailColor` is probably the most visible one. But you should probably change all three regardless.
+
+### Energy Font
+
+If you want an example of loading and using a custom energy font, you can look here.
+
+https://github.com/Alchyr/sumireko/blob/master/src/main/java/sumireko/patches/EnergyFontGen.java
+
+https://github.com/Alchyr/sumireko/blob/master/src/main/java/sumireko/character/Sumireko.java#L220
+
+If you've read all the comments and still have questions, go to the #modding-technical channel in the Slay the Spire discord.
