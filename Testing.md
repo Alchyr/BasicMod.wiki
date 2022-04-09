@@ -83,4 +83,4 @@ The buttons next to it are `Run` and `Debug` respectively. Generally, you'll wan
 
 
 
-Now that you've got your mod and testing setup, all that's left is to make your mod.
+Now that your mod and testing are setup, all that's left is to make your mod.
