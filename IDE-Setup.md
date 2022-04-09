@@ -29,7 +29,7 @@ Choose open, and then find the file `pom.xml` wherever you unzipped BasicMod.
 Open it. This will give you a popup saying that `pom.xml is a project file. Would you like to open the project?`
 
 Choose `Open as Project`. It may also ask if you trust the project. Hopefully you do.
-After a brief period of importing, you should have something like this.
+After a brief period of importing, you should have something like this. The README may or may not be open.
 
 ![](https://i.imgur.com/kcLAmzg.png)
 
