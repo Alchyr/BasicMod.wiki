@@ -8,3 +8,8 @@
 ***
 
 ### Adding Content
+
+* [General Advice](https://github.com/Alchyr/BasicMod/wiki/Adding-Content)
+* [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character)
+* [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards)
+* [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics)
