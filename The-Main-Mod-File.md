@@ -16,4 +16,4 @@ The `initialize` method will be called by ModTheSpire when the game is launched,
 
 Currently, this main mod file doesn't do very much. Feel free to read through the comments before continuing.
 
-[Adding Content](https://github.com/Alchyr/BasicMod/wiki/Adding_Content)
+[Adding Content](https://github.com/Alchyr/BasicMod/wiki/Adding-Content)
