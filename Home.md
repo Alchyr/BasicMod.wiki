@@ -20,3 +20,4 @@
 
 * [Github Setup](https://github.com/Gremious/StS-DefaultModBase/wiki/Step-4:-Git(Hub)-Integration) - Slightly out of date, but not impossible to follow.
 * [Reading a Stack Trace](https://stackoverflow.com/questions/3988788/what-is-a-stack-trace-and-how-can-i-use-it-to-debug-my-application-errors)
+* [Slay the Spire Discord](https://discord.com/invite/slaythespire)
