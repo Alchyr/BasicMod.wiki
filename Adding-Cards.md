@@ -1,1 +1,273 @@
-Placeholder
+Before working on cards, I would recommend making sure you understand the [action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
+
+### Registering Your Cards
+
+The process of making cards has two steps.
+
+Step 1: Make the card.
+
+Step 2: Register the card.
+
+[AutoAdd](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) is a feature of BaseMod that allows you to avoid manually registering every card you make, which is why I'm going over it first.
+
+## Setting up AutoAdd
+
+First, in your main mod file, add `EditCardsSubscriber` to the subscribers at the top, and then implement the `receiveEditCards` method. You'll know you did it right if you don't have an errors.
+
+```java
+public class MyMod implements
+        EditCardsSubscriber,
+        EditStringsSubscriber,
+```
+
+```java
+    @Override
+    public void receiveEditCards() {
+        
+    }
+```
+
+Next, put this block of code into `receiveEditCards`.
+
+```java
+    new AutoAdd(modID) //Loads files from this mod
+        .packageFilter(BaseCard.class) //In the same package as this class
+        .setDefaultSeen(true) //And marks them as seen in the compendium
+        .cards(); //Adds the cards
+```
+
+You may need to use alt+enter to import some classes. And you're done! Any cards you make should now be added automatically, as long as they're in the same package as `BaseCard`. This includes sub-packages, like `cards.attacks.SomeCard`. If you want the details of how AutoAdd works, check the BaseMod wiki page for documentation.
+
+## Making Cards
+
+You should make your first card from scratch to understand all the parts, but after that feel free to copy and paste it and just change what you need.
+
+The first step is to make a new class in the `cards` package.
+
+![image](https://user-images.githubusercontent.com/39511935/162576931-9aedf831-0173-4468-b253-22a2729fa438.png)
+
+You could also organize your cards using packages, such as having a package for common, uncommon, and rare cards, or maybe organizing by type.
+
+All cards in Slay the Spire extend from `AbstractCard`, the class used as the base for every card. For example, the player's hand is a list of `AbstractCard`s. If something doesn't extend `AbstractCard`, it can't be in the player's hand. And of course, everywhere else in the game that holds cards.
+
+All custom cards have to extend the class `CustomCard`, as this class has a lot of functionality that is required for custom cards to be displayed properly. `CustomCard` extends `AbstractCard`, so all classes that extend `CustomCard` also extend `AbstractCard`.
+
+`BaseCard` is an abstract class with some useful quality-of-life functionality to make it easier to make cards. `BaseCard` extends from `CustomCard`.
+
+Your cards will extend `BaseCard`.
+
+```java
+public class MyCard extends BaseCard {
+    
+}
+```
+
+### CardInfo
+
+The first thing to put inside your class will be the card's general information. The id, the rarity, the type, etc. For the `BaseCard` class, this is done using a `CardInfo`.
+
+```java
+public class MyCard extends BaseCard {
+    private final static CardInfo cardInfo = new CardInfo(
+            "MyCard", //Card ID. Will be prefixed with mod id, so the final ID will be "modID:MyCard" with whatever your mod's ID is.
+            1, //The card's base cost. -1 is X cost, -2 is no cost for unplayable cards like curses, or Reflex.
+            CardType.ATTACK, //The type. ATTACK/SKILL/POWER/CURSE/STATUS
+            CardTarget.ENEMY, //The target. Single target is ENEMY, all enemies is ALL_ENEMY. Look at cards similar to what you want to see what to use.
+            CardRarity.COMMON, //Rarity. BASIC is for starting cards, then there's COMMON/UNCOMMON/RARE, and then SPECIAL and CURSE. SPECIAL is for cards you only get from events. Curse is for curses, except for special curses like Curse of the Bell and Necronomicurse.
+            MyCharacter.Enums.CARD_COLOR //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or something similar for a basegame character color.
+    );
+}
+```
+
+This `CardInfo` object will be used in the card's constructor to set the card up appropriately.
+
+Next are a few constants, which will also be used to set up the card.
+
+```java
+    //This is theoretically optional, but you'll want it. The ID is how you refer to the card.
+    //For example, to add a card to the starting deck, you need to use its ID.
+    //With this, you can just use 'MyCard.ID'. Without it, you'd have to type out
+    //'yourModID:MyCard' and make sure you don't make any mistakes, and you'd also have to update it
+    //if you decided to change the card's ID.
+    public static final String ID = makeID(cardInfo.cardName);
+
+    //These will be used in the constructor. Technically you can just use the values directly, 
+    //but constants at the top of the file are easy to adjust.
+    private static final int DAMAGE = 5;
+    private static final int UPG_DAMAGE = 2;
+
+    private static final int BLOCK = 5;
+    private static final int UPG_BLOCK = 2;
+```
+
+After this, you can move onto the constructor.
+
+```java
+    public MyCard() {
+        super(cardInfo); //Pass the cardInfo to the BaseCard constructor.
+
+        setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it increases when upgraded.
+        setBlock(BLOCK, UPG_BLOCK); //Sets the card's Block and how much it increases when upgraded.
+    }
+```
+
+`setDamage` and `setBlock` are methods provided by `BaseCard`. Ctrl+Click on `BaseCard` to see everything it offers. For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
+
+# How Cards Work
+
+By default, cards have three number variables for you to use. These are `damage`, `block`, and `magicNumber`. `damage` is used for damage, `block` is used for block, and `magicNumber` is used for anything else that changes on upgrade, like card draw, or number of orbs channeled, or strength gained. These variables each come paired with "base" variables, which are `baseDamage`, `baseBlock`, and `baseMagicNumber`. While cards are in your hand, the `applyPowers` method of AbstractCard is used to calculate their `damage` and `block` based on `baseDamage` and `baseBlock`, applying things like Strength, Dexterity, and Frail. When targeting an enemy with a card, the `calculateCardDamage` method is used instead, which also applies the targeted enemy's effects, such as Vulnerable.
+
+In card text, these numbers are displayed using `!D!` for damage, `!B!` for block, and `!M!` for magicNumber respectively.
+
+Lecture complete.
+
+## Making your card do something
+
+Right now, your card just sets some variables. For it to actually do anything, you need to override the `use` method. This is what is called when a card is played. In the use method, cards add actions to the action queue, which will then do whatever the card is supposed to do. This card is going to gain some block and deal some damage.
+
+```java
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        addToBot(new GainBlockAction(p, p, block));
+        addToBot(new DamageAction(m, new DamageInfo(p, damage, DamageInfo.DamageType.NORMAL), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
+    }
+```
+
+The `addToBot` method adds whatever action it is given to the end of the action queue.
+
+`GainBlockAction` is an action that gives a creature (a player or an enemy) block. The parameters are the source, the target, and the amount. In this case, the player is giving themselves block, and the `block` variable is the amount.
+
+`DamageAction` is an action that deals damage. The first parameter is the target to deal damage to, which in this case is `m`. When `use` is called, `p` is always the player and `m` is the target enemy. For cards that don't target an enemy, `m` will be `null`. While this is fine in most cases, you have to be careful with certain actions, as this could result in a `NullPointerException` if you don't account for this.
+
+The second parameter of `DamageAction` is a `DamageInfo`. This has the required information about the damage to deal: the source (the player in this case), the amount (the card's `damage` variable), and the damage type.
+
+There are three types of damage in the game. `NORMAL`, `THORNS`, and `HP_LOSS`. Attacks deal `NORMAL` damage. Any blockable damage that isn't from an attack is `THORNS` damage (such as from Thorns). Damage that ignores block is `HP_LOSS`.
+
+Finally, the last parameter of `DamageAction` is an `AttackEffect`. This is just the visual/sound effect that will be used for the damage. This supports a number of basic effects that are used for the majority of attacks. For fancier effects, `AttackEffect.NONE` is used and visual/sound effects are added separately. See `Bludgeon` for an example of this.
+
+## makeCopy
+
+This last part is completely optional. It's technically more efficient, but your mod will work perfectly fine whether you include this in your cards or not.
+
+```java
+    @Override
+    public AbstractCard makeCopy() {
+        return new MyCard();
+    }
+```
+
+The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to.
+
+# The result
+
+```java
+public class MyCard extends BaseCard {
+    private final static CardInfo cardInfo = new CardInfo(
+            "MyCard",
+            1,
+            CardType.ATTACK,
+            CardTarget.ENEMY,
+            CardRarity.COMMON,
+            MyCharacter.Enums.CARD_COLOR);
+
+    public static final String ID = makeID(cardInfo.cardName);
+
+    private static final int DAMAGE = 5;
+    private static final int UPG_DAMAGE = 2;
+
+    private static final int BLOCK = 5;
+    private static final int UPG_BLOCK = 2;
+
+    public MyCard() {
+        super(cardInfo);
+
+        setDamage(DAMAGE, UPG_DAMAGE);
+        setBlock(BLOCK, UPG_BLOCK);
+    }
+
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        addToBot(new GainBlockAction(p, p, block));
+        addToBot(new DamageAction(m, new DamageInfo(p, damage, DamageInfo.DamageType.NORMAL), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
+    }
+
+    @Override
+    public AbstractCard makeCopy() { //Optional
+        return new MyCard();
+    }
+}
+```
+
+With that, you have a finished card... almost.
+While your card should appear in-game and should also work, it's missing its description, and the image is just a default image that comes with the mod.
+
+![image](https://user-images.githubusercontent.com/39511935/162578747-603c42e5-c754-466b-9fbb-7893b519555b.png)
+
+# Card Text
+
+That's no good. To fix this, you'll have to edit the `localization/eng/CardStrings.json` file. Take the contents, and make a quick copy (not including the outer brackets).
+
+```json
+{
+  "${modID}:ExampleCard": {
+    "NAME": "Name",
+    "DESCRIPTION": "Description.",
+    "EXTENDED_DESCRIPTION": [
+      "You can put more text in here.",
+      "If you need to use it for stuff.",
+      "Blizzard is a good example for this."
+    ]
+  },
+  "${modID}:ExampleCard": {
+    "NAME": "Name",
+    "DESCRIPTION": "Description.",
+    "EXTENDED_DESCRIPTION": [
+      "You can put more text in here.",
+      "If you need to use it for stuff.",
+      "Blizzard is a good example for this."
+    ]
+  }
+}
+```
+
+It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID is `modID:MyCard`, but that bit is already handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `EXTENDED_DESCRIPTION`, you don't need it for this card.
+
+```json
+{
+  "${modID}:ExampleCard": {
+    "NAME": "Name",
+    "DESCRIPTION": "Description.",
+    "EXTENDED_DESCRIPTION": [
+      "You can put more text in here.",
+      "If you need to use it for stuff.",
+      "Blizzard is a good example for this."
+    ]
+  },
+  "${modID}:MyCard": {
+    "NAME": "My Card",
+    "DESCRIPTION": "Gain !B! Block. NL Deal !D! damage."
+  }
+}
+```
+
+If you package and test again, you should be able to see your new card description if you've set it up correctly.
+
+![image](https://user-images.githubusercontent.com/39511935/162579037-2e11f725-f502-4741-b0f1-31174b256a97.png)
+
+Much better.
+
+# Card Images
+
+Last step. Find a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
+
+`BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead.
+
+So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
+
+Your card is now complete.
+
+## More Cards
+
+Copy the class, edit things, add localization and an image. Usually I go through and do images later.
+
+If you're not sure how to do something, look at a basegame card that does what you want. If there's no example in the basegame, you might have to write it yourself- but don't do it right away. StSlib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
