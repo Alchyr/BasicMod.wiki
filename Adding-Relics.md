@@ -1,1 +1,1 @@
-Placeholder
+[Placeholder](https://github.com/daviscook477/BaseMod/wiki/Custom-Relics)
