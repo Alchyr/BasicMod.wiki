@@ -1,0 +1,238 @@
+A character in Slay the Spire has a lot of separate parts which are all required for it to work.
+
+To make things easier, you should download [this set of example assets](). A character needs a large number of images, and it's easier to add them all at once so you can adjust them to your liking later rather than to have you make them step-by-step during the tutorial.
+
+After downloading them, extract the files to `resources/yourmod/character`. It should look like this.
+
+![image](https://user-images.githubusercontent.com/39511935/162574122-08b9edb0-a8c9-4a40-878f-69c2cc3bc859.png)
+
+# The Character Class
+
+The first step for making your character is to make the file for your character's class. I recommend creating a separate package for it first.
+
+![image](https://user-images.githubusercontent.com/39511935/162566369-27ed6246-5f10-402e-a147-3e312de8276f.png)
+
+The character class requires many methods to be filled out, most of which are the same every time and so like the images, [this template file](https://drive.google.com/file/d/1moR8cH0a7-O2ZA_drzvNjcr8T6TS0LgD/view?usp=sharing) is provided for you to use. Download it and copy it into the package you created. If it doesn't show up immediately, you may need to right-click->`Reload from Disk` to make IntelliJ update the package's contents.
+
+![image](https://user-images.githubusercontent.com/39511935/162568201-8b51b72e-1c7b-4084-9d79-b2aa924751b2.png)
+
+It should have a few errors; these are intentional. First, is the package.
+
+![image](https://user-images.githubusercontent.com/39511935/162568293-b4c1a875-15db-4c54-90ca-592fc60255af.png)
+
+Since the exact package depends on the mod, it can't be filled out beforehand. Use `Alt+Enter` and select `Set package name` to fix it.
+
+Next are some unresolved methods. These are defined in the main mod file, and again would be different depending on the mod.
+
+![image](https://user-images.githubusercontent.com/39511935/162568368-167bceb9-c28b-405d-ae25-e8325288113b.png)
+
+Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine.
+
+With this done, the character class itself should be error-free. Right click its name and choose `Refactor`->`Rename` to name it as you desire.
+
+## Contents
+
+```java
+    //Stats
+    public static final int ENERGY_PER_TURN = 3;
+    public static final int MAX_HP = 70;
+    public static final int STARTING_GOLD = 99;
+    public static final int CARD_DRAW = 5;
+    public static final int ORB_SLOTS = 0;
+```
+
+For the majority of characters, max HP is the only value that is adjusted.
+
+```java
+    //Strings
+    private static final String ID = makeID("CharacterID"); //This should match whatever you have in the CharacterStrings.json file
+    private static final CharacterStrings characterStrings = CardCrawlGame.languagePack.getCharacterString(ID);
+    private static final String[] NAMES = characterStrings.NAMES;
+    private static final String[] TEXT = characterStrings.TEXT;
+```
+This is the text information required for the character, which is loaded from localization files. The first two lines perform that loading process.
+
+If you look at the `resources/localization/eng/CharacterStrings.json` file, you should see
+
+`"${modID}:CharacterID": {`
+
+This is the identifier for the text that follows. Adjust "CharacterID" in both places to be whatever you'd like your character to be called. If you were making the Ironclad, you would have
+
+`private static final String ID = makeID("Ironclad");` and `"${modID}:Ironclad": {`.
+
+You should also adjust the rest of the contents of `CharacterStrings.json`.
+
+```java
+    //Image file paths
+    private static final String SHOULDER_1 = characterPath("shoulder.png"); //Shoulder 1 and 2 are used at rest sites.
+    private static final String SHOULDER_2 = characterPath("shoulder2.png");
+    private static final String CORPSE = characterPath("corpse.png"); //Corpse is when you die.
+```
+
+These are the file paths to some of the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `Ctrl+Click` the `characterPath` method to see how it creates the file path.
+
+```java
+    public static class Enums {
+        //These are used to identify your character, as well as your character's card color.
+        //Library color is basically the same as card color, but you need both because that's how the game was made.
+        @SpireEnum
+        public static AbstractPlayer.PlayerClass YOUR_CHARACTER;
+        @SpireEnum(name = "CHARACTER_GRAY_COLOR") // These two MUST match. Change it to something unique for your character.
+        public static AbstractCard.CardColor CARD_COLOR;
+        @SpireEnum(name = "CHARACTER_GRAY_COLOR") @SuppressWarnings("unused")
+        public static CardLibrary.LibraryType LIBRARY_COLOR;
+    }
+```
+
+These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally it is not possible to add on to. `@SpireEnum` is functionality added by ModTheSpire which adds onto these enums. Conventionally, enum values are named using all caps.
+
+Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be renamed.
+
+### Constructor
+
+For now, we'll skip over the constructor. It'll work without changing anything, so we'll come back to it when it's time to explain how to change how your character looks.
+
+### Methods
+
+The methods are ordered based on how likely you are to need to change them, with the things you'll have to change at the top and the things you shouldn't change at the bottom.
+
+The two really important ones are `getStartingDeck()` and `getStartingRelic()`. As their names suggest, these are used to define your character's starting deck and starting relic. For now, they're using some existing content as a placeholder. Once you make some cards and a starting relic, you'll have to adjust these. The rest are less important, and well commented. Feel free to read them, and adjust some of them if you want.
+
+# Color
+
+Next you'll need to define the character's color. Each character in Slay the Spire has their own color which is used to determine how their cards look and to organize their cards in the card library. Go to your main mod file and find the `initialize()` method. This is where you'll be adding the color.
+
+![image](https://user-images.githubusercontent.com/39511935/162569613-1c2d1512-09b8-46a2-87e6-f1c8f8be5034.png)
+
+### Images
+
+The method you need to call is [`BaseMod.addColor`](https://github.com/daviscook477/BaseMod/wiki/Custom-Colors). The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same.
+
+Go up to where some other constants are defined and get some empty space. To define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
+
+![image](https://user-images.githubusercontent.com/39511935/162574310-2ff026a1-1db8-48ed-b4af-8317d9f39bb3.png)
+
+In the left sidebar, expand the `resources` folder and find `resources/yourmod/character/cardback`. This folder contains the images you need. For the file `bg_attack.png`, the full path would be `yourmod/character/cardback/bg_attack.png`. You don't have to worry about the `resources/` part, it doesn't exist once your mod is packaged.
+
+```java
+private static final String BG_ATTACK = "yourmod/character/cardback/bg_attack.png";
+```
+
+While this would work, it would be pretty annoying to type them all out. In addition, the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/character/`, reducing the necessary repetition. It also handles the fact that different mods will have different names, since when you `Refactor`->`Rename` your resources folder it will also update the `private static final String resourcesFolder = "yourmod";` line near the top of the main mod file. Thanks to that, you can just copy and paste this chunk of code instead of typing them all yourself.
+
+```java
+    private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
+    private static final String BG_ATTACK_P = characterPath("cardback/bg_attack_p.png");
+    private static final String BG_SKILL = characterPath("cardback/bg_skill.png");
+    private static final String BG_SKILL_P = characterPath("cardback/bg_skill_p.png");
+    private static final String BG_POWER = characterPath("cardback/bg_power.png");
+    private static final String BG_POWER_P = characterPath("cardback/bg_power_p.png");
+    private static final String ENERGY_ORB = characterPath("cardback/energy_orb.png");
+    private static final String ENERGY_ORB_P = characterPath("cardback/energy_orb_p.png");
+    private static final String SMALL_ORB = characterPath("cardback/small_orb.png");
+```
+
+### Color (Colour?)
+
+The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color.
+
+```java
+    private static final Color cardColor = new Color(128f/255f, 128f/255f, 128f/255f, 1f);
+    //red, green, blue, alpha. alpha is transparency, which should just be 1.
+```
+
+The parameters are all numbers between 0 and 1. Most color pickers will give you a hex code and rgb (red/green/blue) values based on 255. This example divides by 255 to adjust those rgb values appropriately. The `f` after each number simply means that it's a `float` value and not an `int` value. If it was an `int`, it would perform integer division, where there are no decimals allowed, meaning you would either have a 0 or a 1, instead of a value somewhere in-between.
+
+### Calling the method
+
+Back to the `initialize()` method.
+
+The first parameter is the `CardColor` enum. This is defined in the example character class, which is why you had to do that first.
+
+![image](https://user-images.githubusercontent.com/39511935/162573167-fa61f6d0-b687-4470-9510-638c6ece3166.png)
+
+Next comes the actual color.
+
+```java
+        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, );
+```
+
+You can call the method with a larger number of colors to set a bunch of specific variables, but only one of them actually does anything, so calling it with one color is fine. These colors used to be used to control the entire appearance of the card, but they changed to separate images for each card color later.
+
+Next are all the images.
+
+```java
+        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, 
+                BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB, 
+                BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
+                SMALL_ORB);
+```
+
+First are the regular images, then the `_P` images, which are twice as large and used when viewing a single card in the detailed view (known as SingleCardView in code). Then there's `SMALL_ORB`, which is used to display the energy icon in card text, such as `Gain [E] [E] .`
+
+With that, you've added the color. It should look something like
+
+```java
+    public static void initialize() {
+        new MyMod();
+
+        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor,
+                BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB,
+                BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
+                SMALL_ORB);
+    }
+```
+
+# Adding the Character
+
+The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file.
+
+## Images
+
+First, you'll need to define a few more image paths. These are the character select button and portrait images, under `character/select`.
+
+```java
+    private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
+    private static final String CHAR_SELECT_PORTRAIT = characterPath("select/portrait.png");
+```
+
+## Subscriber
+
+Right up at the top of the class, after `implements`, add `EditCharactersSubscriber`. Don't forget the comma afterwards!
+
+![image](https://user-images.githubusercontent.com/39511935/162573608-f4bbbebf-ea88-4b97-a9a9-313ec6fdaf97.png)
+
+That'll leave you with the following error:
+
+![image](https://user-images.githubusercontent.com/39511935/162573626-3e72022f-6971-470d-a219-e2b8f7bde623.png)
+
+If you don't see it, click where the red lines are and hit `Alt+Enter`. Choose `Implement methods` and click `Ok` on the following window.
+
+This will make an empty method.
+
+```java
+    @Override
+    public void receiveEditCharacters() {
+
+    }
+```
+
+If you don't like where it is, cut it and paste it somewhere else (in the same file). In this method, you need to register your character using the method `BaseMod.addCharacter`. The necessary parameters are an instance of your class, the button image file path, the portrait image file path, and the character enum.
+
+It should look something like
+
+```java
+    @Override
+    public void receiveEditCharacters() {
+        BaseMod.addCharacter(new MyCharacter(),
+                CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT, MyCharacter.Enums.YOUR_CHARACTER);
+    }
+```
+
+Your character should now be selectable in-game. Test it and make sure everything is working.
+
+If it does, congratulations! This is one of the harder steps of the process.
+
+From here, all that's left is adding more content like [cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and maybe some potions. If you're feeling extra creative, maybe some events? It's up to you.
+
+Standard characters have a pool of 75 cards, in a ratio of approximately 1:2:1 common:uncommon:rare.
