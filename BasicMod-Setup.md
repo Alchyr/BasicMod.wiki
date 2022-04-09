@@ -1,0 +1,88 @@
+At this point, you should have BasicMod open in IntelliJ, but if you open any files you'll see a large number of errors. This step will fix those errors.
+
+# Setting up pom.xml
+
+![](https://i.imgur.com/rNVBvgg.png)
+
+Open the `pom.xml` file.
+
+The `pom.xml` file is the key to your project. It contains information such as the name, version, description, and dependencies. We'll go through everything you should change in order.
+
+Starting from the top:
+
+![](https://i.imgur.com/84NXb3K.png)
+
+`modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.**
+
+You can set the `modID` and `author` at this time.
+
+## Dependencies
+
+For a mod to work, it needs to interact with existing code, such as Slay the Spire itself, ModTheSpire, BaseMod, and possibly others. Dependencies are how the IDE knows what you need.
+
+First, you'll need to make sure you have all of the dependencies downloaded.
+1. Make sure Slay the Spire is installed.
+2. Subscribe to ModTheSpire, BaseMod, and stslib on the Steam Workshop if you haven't already. If you don't have the game on Steam, [these instructions](https://www.reddit.com/r/slaythespire/comments/gwn9b5/how_do_i_mod_the_gog_version_of_this_game/) may be helpful. If you don't have the game on Steam, you won't be able to upload to the workshop, which will greatly limit how many people will see your mod.
+
+### If you are using Steam:
+
+The `pom.xml` file is set up to find the necessary files where they are downloaded from the Steam workshop.
+
+![](https://i.imgur.com/WAYMIvc.png)
+
+All you should have to do is change this line to match wherever you have Steam installed. If you aren't sure where this is: go to any game in your Steam Library, access its properties, and browse local files.
+
+![](https://i.imgur.com/gBWvJSr.png)
+![](https://i.imgur.com/75t0k8g.png)
+
+### If you are not using Steam:
+
+A bit further down in the pom.xml file is this section.
+
+![](https://i.imgur.com/pme3xLP.png)
+
+For each individual dependency, you'll have to update the `<systemPath>` to be the full filepath of wherever they are. An example might be something like `<systemPath>C:/Users/You/Downloads/desktop-1.0.jar</systemPath>`.
+
+
+
+## Mod Information
+
+The last bits of information to change are the mod's name, version, and description.
+
+![](https://i.imgur.com/oMBbNhV.png)
+
+Name and description can be whatever you like. For version, you'll want to update it whenever you update your mod. Generally, for small updates you increase the last number, for larger updates you change the middle number (and reset the last one to 0), and for really big updates you'll change the first number (and reset the other two).
+
+---
+
+# Reloading your pom.xml
+
+Though you've edited the file, until you load the changes, it won't actually do anything. If you've updated your `pom.xml` correctly, there should be no errors, and there will be this small popup.
+
+![](https://i.imgur.com/UX5lZzm.png)
+
+Clicking it will make your changes actually take effect. If you do not see this popup, you can hit the shortcut displayed in the screenshot (Ctrl+Shift+O) instead.
+
+---
+
+# Setting project JDK
+
+This step is necessary so that the IDE knows what version of Java your project is supposed to be. Which in this case, is 1.8.
+
+![](https://i.imgur.com/tjbjpIz.png)
+
+Open the project structure, which can be found under the Settings button at the top right, or using the Ctrl+Alt+Shift+S shortcut.
+
+![](https://i.imgur.com/NeglSQl.png)
+
+If it says `1.8` under `Project SDK`, you're good to go. If it doesn't, click the dropdown. If 1.8 is an option, choose it. Otherwise, choose `Add SDK` -> `Download JDK...`.
+
+![](https://i.imgur.com/PGELsea.png)
+
+Change the version to 1.8. Any of the vendors should work fine, as there are only minor differences between them.
+
+Setting the project's SDK to 1.8 should also set the `Project language level` to 8. If it doesn't, set it to 8.
+
+Click `Ok` to confirm your changes.
+
+[Testing](https://github.com/Alchyr/BasicMod/wiki/Testing)
