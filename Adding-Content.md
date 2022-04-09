@@ -10,12 +10,14 @@ For most things you'll make, there will be something similar in the base game yo
 
 For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it.
 
-For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), and [StSLib](https://github.com/kiooeht/StSLib/wiki) wikis.
+For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), [StSLib](https://github.com/kiooeht/StSLib/wiki), and [libGDX](https://libgdx.com/wiki/) wikis.
 
 The BaseMod wiki explains how to add various types of content using the hooks it provides, along with other features that you may find helpful for the content you're trying to create. I would recommend this one first.
 
 The ModTheSpire wiki explains patching, which will be necessary for more complicated mods, such as if you want to add your own mechanics.
 
 StSLib provides some commonly-used features, mainly for cards and relics.
+
+libGDX is the framework used by Slay the Spire. This wiki can help you understand how the game works, along with having useful lower-level information.
 
 Rather than attempting to link to every tutorial ever made, I'll recommend you go to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and ask around in the #modding-technical channel if you know what you want to make but can't find the information you need.
