@@ -49,13 +49,11 @@ The name can be anything, I recommend `mts` or `ModTheSpire` or some variation o
 
 `Working Directory` should be wherever you have Slay the Spire installed. Specifically, the folder containing `desktop-1.0.jar` and files such as `SlayTheSpire.exe`. 
 
-Steam example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire`.
+Steam example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire`
 
 Last is `JRE`, which is the Java Runtime Environment, the version of java that will be used to run the game. Slay the Spire comes with the version of java intended to run it, so this will be *exactly* the same as your `Working Directory` with the addition of `\jre`.
 
 Steam example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire\jre`
-
-If this gives you a warning like "Warning: '_____' is not a valid JRE home", just click the dropdown and choose a 1.8 version, which you should have if you have the JDK necessary for making the mod.
 
 At this point, you have a functional debug setup, which will run `ModTheSpire` from inside IntelliJ. The next step will cause your mod to be packaged every time you launch ModTheSpire, which you may not want. If you're confident that you won't forget to package, you can skip this step.
 
@@ -74,6 +72,8 @@ Click Ok. If you've set it up correctly, you should have the following.
 ![image](https://user-images.githubusercontent.com/39511935/162561856-02c4fdcd-6bbd-42b4-9ecc-f26b68d783c9.png)
 
 You could also add a `clean` goal if you want, though this is optional. If you do, make sure it goes above the `package` goal so that it is performed first.
+
+# Testing
 
 Click Ok to finish setting up the configuration. Now at the top right, your configuration should be visible.
 
