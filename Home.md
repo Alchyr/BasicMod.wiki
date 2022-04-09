@@ -1,5 +1,5 @@
 
-### Setup
+### Setup (Start Here)
 
 1. [IDE (Integrated Development Environment, it's a fancy text editor)](https://github.com/Alchyr/BasicMod/wiki/IDE-Setup)
 2. [BasicMod](https://github.com/Alchyr/BasicMod/wiki/BasicMod-Setup)
