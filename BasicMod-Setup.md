@@ -106,7 +106,7 @@ Rename it to match your mod and click Refactor. Generally, package names are kep
 
 ![](https://i.imgur.com/2fqyjWk.png)
 
-And with that, you're done! (With setup.) You can also rename the `BasicMod` file if you want, but it'll work fine even if you don't. Try not to rename anything manually; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places.
+And with that, you're done! (With setup.) You can also rename the `BasicMod` file if you want, but it'll work fine even if you don't. Try not to rename anything manually; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places, causing errors.
 
 If you want to rename the base folder your mod is in, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has).
 
