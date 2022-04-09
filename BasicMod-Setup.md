@@ -67,11 +67,11 @@ Clicking it will make your changes actually take effect. If you do not see this 
 
 # Setting project JDK
 
-This step is necessary so that the IDE knows what version of Java your project is supposed to be. Which in this case, is 1.8.
+This step is necessary so that the IDE knows what version of Java your project is intended to use. Which in this case, is 1.8.
 
 ![](https://i.imgur.com/tjbjpIz.png)
 
-Open the project structure, which can be found under the Settings button at the top right, or using the Ctrl+Alt+Shift+S shortcut.
+Open the Project Structure, which can be found under the Settings button at the top right, or using the Ctrl+Alt+Shift+S shortcut.
 
 ![](https://i.imgur.com/NeglSQl.png)
 
