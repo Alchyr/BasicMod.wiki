@@ -10,7 +10,7 @@ The `pom.xml` file is the key to your project. It contains information such as t
 
 Starting from the top:
 
-![](https://i.imgur.com/84NXb3K.png)
+![image](https://user-images.githubusercontent.com/39511935/162574792-64d80480-6557-4ef2-9dad-955129cae168.png)
 
 `modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.**
 
