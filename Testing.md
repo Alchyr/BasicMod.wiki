@@ -85,4 +85,4 @@ Now that your mod and testing are setup, all that's left is to make your mod.
 
 First you should learn (at least roughly) how it works.
 
-[The Main Mod File](https://github.com/Alchyr/BasicMod/wiki/The-Main-Mod-File/)
+[The Main Mod File](https://github.com/Alchyr/BasicMod/wiki/The-Main-Mod-File)
