@@ -8,9 +8,15 @@ When a relic triggers, it adds actions to the queue.
 
 Using the queue is important to ensure things trigger in the correct order.
 
+As an example, here's what would happen if you played the card Bash. (Deal 8 damage. Apply 2 Vulnerable.)
+
+First, the card's `use` method would be called. This will queue two actions, a `DamageAction` and an `ApplyPowerAction`, to apply the vulnerable. In addition, a `UseCardAction` is queued after that, which will move the card to the discard pile (Exhaust pile for cards that Exhaust).
+
+These three actions will be processed in order, first dealing damage, then applying vulnerable, and moving the card to the discard pile.
+
 There are two ways of adding to the queue: adding to the bottom, and adding to the top.
 
-Adding to the bottom is adding on to the end of the queue. Anything added to the bottom will happen after anything already in the queue. Adding to the top is adding to the front of the queue. This will happen right away.
+Adding to the bottom is adding on to the end of the queue. Anything added to the bottom will happen after anything already in the queue. Adding to the top is adding to the front of the queue. This will happen right away, before any other actions already in the queue.
 
 For a general rule:
 
