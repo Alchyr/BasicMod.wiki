@@ -2,6 +2,8 @@ A character in Slay the Spire has a lot of separate parts which are all required
 
 To make things easier, you should download [this set of example assets](https://drive.google.com/file/d/11zxk28RH0Y6lNoiGfaReVclpUEoeJ_SQ/view?usp=sharing). A character needs a large number of images, and it's easier to add them all at once so you can adjust them to your liking later rather than to have you make them step-by-step during the tutorial.
 
+The main goal of this tutorial is just for you to have a rough understanding of everything that's necessary, so code and resources are provided and explained rather than just explaining how to set everything up.
+
 After downloading them, extract the files to `resources/yourmod/character`. It should look like this.
 
 ![image](https://user-images.githubusercontent.com/39511935/162574122-08b9edb0-a8c9-4a40-878f-69c2cc3bc859.png)
@@ -41,7 +43,7 @@ With this done, the character class itself should be error-free. Right click its
     public static final int ORB_SLOTS = 0;
 ```
 
-For the majority of characters, max HP is the only value that is adjusted.
+For the majority of characters, max HP is the only value that is adjusted. These values are defined here for convenience and used later in the constructor of the character class.
 
 ```java
     //Strings
@@ -50,6 +52,7 @@ For the majority of characters, max HP is the only value that is adjusted.
     private static final String[] NAMES = characterStrings.NAMES;
     private static final String[] TEXT = characterStrings.TEXT;
 ```
+
 This is the text information required for the character, which is loaded from localization files. The first two lines perform that loading process.
 
 If you look at the `resources/localization/eng/CharacterStrings.json` file, you should see
@@ -243,7 +246,7 @@ They have 1 starter relic, and some number of relics spread out in the common, u
 
 Focus more on cards than relics; character specific relics (besides the starter) are relatively uncommon to encounter and don't harm the experience too much if they're missing. But they do add a bit of nice variety to the gameplay since they can interact directly with character mechanics, unlike generic relics.
 
-# Everything Else in the Character Class
+# The Things Not Required For Functionality
 
 ## Visuals
 
