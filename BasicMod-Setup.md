@@ -106,10 +106,15 @@ Rename it to match your mod and click Refactor. Generally, package names are kep
 
 ![](https://i.imgur.com/2fqyjWk.png)
 
-And with that, you're done! (With setup.) You can also rename the `BasicMod` file if you want, but it'll work fine even if you don't. Try not to rename anything manually; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places, causing errors.
+Try not to rename anything manually when possible; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places, causing errors.
 
-If you want to rename the base folder your mod is in, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has).
 
-At this point, you should have a functional mod (that doesn't actually do anything). You can move onto testing to make sure you've got everything set up correctly.
+Try not to rename anything manually; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places, causing errors.
+
+You can also rename the `BasicMod` file if you want, but it'll work fine even if you don't. If you do rename it, try to avoid naming it the same as another class you might make. For example, if you're making a character called `TheGuy`, avoiding calling this file `TheGuy` since you'll probably want to name your character's class that. Instead, you can just use `TheGuyMod` instead, to help signify that it's the main mod class.
+
+If you want to rename the base folder your mod is in, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has). This one *really* has no effect at all on the final product, only on your computer's file organization.
+
+And with that, you're done! (With setup). Your mod is now functional, though it doesn't change anything. You can move onto testing to make sure you've got everything set up correctly.
 
 [Testing](https://github.com/Alchyr/BasicMod/wiki/Testing)
