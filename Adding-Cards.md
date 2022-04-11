@@ -111,7 +111,9 @@ After this, you can move onto the constructor.
     }
 ```
 
-`setDamage` and `setBlock` are methods provided by `BaseCard`. Ctrl+Click on `BaseCard` to see everything it offers. For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
+`setDamage` and `setBlock` are methods provided by `BaseCard`. Normally, you would need to set `baseDamage = DAMAGE;` and `baseBlock = BLOCK`, then override the `upgrade` method to handle adjusting these values correctly when the card is upgraded. `BaseCard` handles upgrade code for you, so all you have to do is set this information up in the constructor.
+
+Ctrl+Click on `BaseCard` to see everything it offers. For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
 
 # How Cards Work
 
