@@ -119,8 +119,6 @@ By default, cards have three number variables for you to use. These are `damage`
 
 In card text, these numbers are displayed using `!D!` for damage, `!B!` for block, and `!M!` for magicNumber respectively.
 
-Lecture complete.
-
 ## Making your card do something
 
 Right now, your card just sets some variables. For it to actually do anything, you need to override the `use` method. This is what is called when a card is played. In the use method, cards add actions to the action queue, which will then do whatever the card is supposed to do. This card is going to gain some block and deal some damage.
