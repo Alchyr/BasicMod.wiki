@@ -276,4 +276,11 @@ If you're not sure how to do something, look at a basegame card that does what y
 
 ## Card Descriptions
 
-wip
+For wording choices, use base game examples where possible.
+
+All keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
+
+Block is a keyword. Damage is not, don't capitalize it.
+
+!D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
+
