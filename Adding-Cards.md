@@ -284,3 +284,4 @@ Block is a keyword. Damage is not, don't capitalize it.
 
 !D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
 
+(incomplete)
