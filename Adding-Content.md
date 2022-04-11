@@ -1,14 +1,10 @@
-From here, what exactly to do depends entirely on what you want to make.
+From here, what exactly to do depends entirely on what you want to make, but regardless of the specifics, there's some useful general advice.
 
-If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+For most things you'll make, there will be something similar in the base game or in another mod you can learn from. You can view base game code using IntelliJ's built-in decompiler, Fernflower, or an external decompiler like jd-gui.
 
-If you want to just add content to existing characters, just go straight to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it. You can also `Ctrl+Click` on things to view their definition.
 
-For anything else, you'll likely need two things: other guides, and looking at examples.
-
-For most things you'll make, there will be something similar in the base game you can learn from. You can view this using IntelliJ's built-in decompiler, Fernflower, or an external decompiler like jd-gui.
-
-For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it.
+For other mods, a large portion of them are available on github, though it make take some searching to find them. You can also try asking in the #modding-technical channel of the Slay the Spire Discord server.
 
 For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), [StSLib](https://github.com/kiooeht/StSLib/wiki), and [libGDX](https://libgdx.com/wiki/) wikis.
 
@@ -20,4 +16,12 @@ StSLib provides some commonly-used features, mainly for cards and relics.
 
 libGDX is the framework used by Slay the Spire. This wiki can help you understand how the game works, along with having useful lower-level information.
 
-Rather than attempting to link to every tutorial ever made, I'll recommend you go to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and ask around in the #modding-technical channel if you know what you want to make but can't find the information you need.
+If you know what you want to make but can't find the information you need, I would recommend going to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and asking around in the #modding-technical channel.
+
+## More Specific
+
+If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+
+If you want to just add content to existing characters, just go straight to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+
+If you're making something else, you'll probably need a lot more than a short tutorial can give you. You can find documentation for various types of projects elsewhere, but as previously mentioned, the easiest way to find out what you need will be to look at mods that do something similar- and to find those, the easiest way will probably again be #modding-technical.
