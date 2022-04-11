@@ -36,7 +36,7 @@ Next, put this block of code into `receiveEditCards`.
         .cards(); //Adds the cards
 ```
 
-You may need to use alt+enter to import some classes. And you're done! Any cards you make should now be added automatically, as long as they're in the same package as `BaseCard`. This includes sub-packages, like `cards.attacks.SomeCard`. If you want the details of how AutoAdd works, check the BaseMod wiki page for documentation.
+You may need to use `Alt+Enter` to import some classes. And you're done! Any cards you make should now be added automatically, as long as they're in the same package as `BaseCard`. This includes sub-packages, like `cards.attacks.SomeCard`. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup.
 
 ## Making Cards
 
