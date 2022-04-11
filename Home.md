@@ -16,7 +16,7 @@
 
 ***
 
-[Infodump](https://github.com/Alchyr/BasicMod/wiki/Infodump) - Just contains a lot of short pieces of information about various parts of the game.
+[Infodump](https://github.com/Alchyr/BasicMod/wiki/Infodump) - Contains short pieces of information about various parts of the game.
 
 ***
 
