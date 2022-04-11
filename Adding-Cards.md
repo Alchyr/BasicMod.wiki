@@ -12,17 +12,17 @@ Step 2: Register the card.
 
 ## Setting up AutoAdd
 
-First, in your main mod file, add `EditCardsSubscriber` to the subscribers at the top, and then implement the `receiveEditCards` method. You'll know you did it right if you don't have an errors.
+First, in your main mod file, add `EditCardsSubscriber` to the subscribers at the top, and then implement the `receiveEditCards` method. You'll know you did it right if you don't have any errors.
 
 ```java
 public class MyMod implements
-        EditCardsSubscriber,
+        EditCardsSubscriber, //up at the top
         EditStringsSubscriber,
 ```
 
 ```java
     @Override
-    public void receiveEditCards() {
+    public void receiveEditCards() { //somewhere in the class
         
     }
 ```
