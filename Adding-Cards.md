@@ -278,7 +278,9 @@ If you're not sure how to do something, look at a basegame card that does what y
 
 For wording choices, use base game examples where possible.
 
-All keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
+Small errors and strange wording in the text of your cards may not ruin the gameplay, but they have a notable effect on how "polished" your mod seems.
+
+The first letters of keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
 
 **Important**: Your custom keywords *must* be prefixed. If your mod id (in pom.xml) is all lowercase, you can just use `${modID}:YourKeyword`. Otherwise, you'll have to type it yourself. Just like other modded content, keywords are prefixed with your mod id to avoid having them show up on cards from other mods that use the same word. Due to how keywords are checked, the prefix has to be all lowercase. This is also the reason the tutorial says to avoid any spaces in your mod id, as that would also break this with how descriptions are processed by Slay the Spire.
 
@@ -286,8 +288,22 @@ Block is a keyword, damage is not, don't capitalize it.
 
 !D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
 
+NL is used to go to the next line. It must have a space on either side. Most phrases are separated by new lines, but feel free to omit them for the sake of saving space on the card. But try to at least give keywords like Exhaust and Ethereal their own lines.
+
+For energy icons in text, use [E].
+
+Text can be colored using a `*` before a word `*Like *This`, which will cause them to be highlighted like keywords. You can also use `[#rrggbb]red/green/blue[]` hex color codes to color text whatever color you want. Be aware that coloring text this way will prevent keywords from being detected.
+
+For cards that generate other cards, you can use the `cardsToPreview` variable (feature added in the Watcher update). The name is plural, but it only holds one card. It's possible that the devs were considering supporting multiple cards but ended up sticking with just one. Since the names of cards aren't keywords, you should use `*` to highlight the name. Look at any Shiv generating card like Blade Dance to see how to set up `cardsToPreview`.
+
 Try to keep your card descriptions relatively short. If you're reaching 6 or 7+ lines, there's a decent chance that your card is doing too many things. If you're fine with that, it's not a problem, but try to avoid having too many complicated cards. Most people don't like reading that much.
 
+Keyword ordering:
+Innate.
+Retain/Ethereal. (Retain overrides ethereal, so don't put both on one card.)
+Card Description.
+Exhaust.
 
+In general, "passive" effects such as Innate and Retain go at the start of the card's text and things that happen on play go at the end. You can treat it like happening in order; `Innate` happens at the start of the combat, so it goes first. `Retain` and `Ethereal` are always happening, so they go next. The card is `Exhausted` after you play it, so it goes at the end.
 
-(incomplete)
+BaseMod also provides an additional feature not found in the base game that allows for text that is automatically changed based on certain variables. [The details for this can be found here](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Text-Blocks).
