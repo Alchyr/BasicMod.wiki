@@ -256,6 +256,8 @@ If you package and test again, you should be able to see your new card descripti
 
 Much better.
 
+[A full explanation of writing card descriptions](#card-descriptions) can be found at the bottom of this page.
+
 # Card Images
 
 Last step. Find a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
@@ -271,3 +273,9 @@ Your card is now complete.
 Copy the class, edit things, add localization and an image. Usually I go through and do images later.
 
 If you're not sure how to do something, look at a basegame card that does what you want. If there's no example in the basegame, you might have to write it yourself- but don't do it right away. StSlib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
+
+***
+
+## Card Descriptions
+
+wip
