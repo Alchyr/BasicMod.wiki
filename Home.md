@@ -16,6 +16,10 @@
 
 ***
 
+[Infodump](https://github.com/Alchyr/BasicMod/wiki/Infodump) - Just contains a lot of short pieces of information about various parts of the game.
+
+***
+
 ### Other Useful Things
 
 * [Github Setup](https://github.com/Gremious/StS-DefaultModBase/wiki/Step-4:-Git(Hub)-Integration) - Slightly out of date, but not impossible to follow.
