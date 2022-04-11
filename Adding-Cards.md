@@ -280,8 +280,14 @@ For wording choices, use base game examples where possible.
 
 All keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
 
-Block is a keyword. Damage is not, don't capitalize it.
+**Important**: Your custom keywords *must* be prefixed. If your mod id (in pom.xml) is all lowercase, you can just use `${modID}:YourKeyword`. Otherwise, you'll have to type it yourself. Just like other modded content, keywords are prefixed with your mod id to avoid having them show up on cards from other mods that use the same word. Due to how keywords are checked, the prefix has to be all lowercase. This is also the reason the tutorial says to avoid any spaces in your mod id, as that would also break this with how descriptions are processed by Slay the Spire.
+
+Block is a keyword, damage is not, don't capitalize it.
 
 !D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
+
+Try to keep your card descriptions relatively short. If you're reaching 6 or 7+ lines, there's a decent chance that your card is doing too many things. If you're fine with that, it's not a problem, but try to avoid having too many complicated cards. Most people don't like reading that much.
+
+
 
 (incomplete)
