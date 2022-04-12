@@ -262,17 +262,17 @@ Much better.
 
 Last step. Find a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
-`BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead.
+`BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
+
+The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
 
 So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
 
-Your card is now complete.
-
 ## More Cards
 
-Copy the class, edit things, add localization and an image. Usually I go through and do images later.
+Copy the class, edit as necessary, add localization, and an image. Usually I go through and do images later.
 
-If you're not sure how to do something, look at a basegame card that does what you want. If there's no example in the basegame, you might have to write it yourself- but don't do it right away. StSlib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
+If you're not sure how to do something, look at a base game card that does what you want. If there's no example in the base game, you might have to write it yourself- but don't do it right away. StSLib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
 
 ***
 
