@@ -14,6 +14,7 @@
 * [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character)
 * [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards)
 * [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics)
+* [Powers](https://github.com/Alchyr/BasicMod/wiki/Powers)
 
 ***
 
