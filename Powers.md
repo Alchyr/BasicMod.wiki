@@ -48,3 +48,35 @@ In `PowerStrings.json`:
 Numbers in power descriptions are always blue, which is what the `#b` is for.
 
 `BasePower` loads its images from the `modid/powers` folder in resources. For this power, you would need a 32x32 image at `modid/powers/NotStrength.png`, and an optional 84x84 higher resolution version at `modid/powers/large/NotStrength.png`. The large version is used for an image flash vfx that occurs when a power is applied. If it is not provided, it will just scale up the lower resolution version, which can look quite pixelated.
+
+
+## Using Powers
+
+Regardless of whether a power is a buff or debuff, or intended to be applied to the player or an enemy, powers are always applied using an `ApplyPowerAction`.
+
+The constructor of `ApplyPowerAction` you'll be using most often is
+
+`public ApplyPowerAction(AbstractCreature target, AbstractCreature source, AbstractPower powerToApply)`
+
+Target and source are relatively self-explanatory; if a player uses a card to buff themselves, the target and source would both be the player. If the player uses a card to debuff an enemy, the target would be the enemy and the source would be the player.
+
+Next is the power to be applied. This will just be a new instance of whatever power you want to apply. The only thing to remember is that the power's owner *must* match the target of the action.
+
+For a card that says "Gain !M! NotStrength." the code would be
+
+```java
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        addToBot(new ApplyPowerAction(p, p, new NotStrengthPower(p, magicNumber)));
+    }
+```
+
+`ApplyPowerAction` has longer constructors. You won't need these often, but you should still know what they're for.
+
+The next parameter is `stackAmount`. When applying a power to a target, if the target doesn't already have that power, then the instance you give to the action is directly applied to the target. If the target already has that power, instead, the already existing power's amount will be adjusted by `stackAmount`.When `stackAmount` is not provided, `ApplyPowerAction` will just use the amount of the power you're applying, which is why it isn't necessary most of the time. A case where you might want it to be different is for certain powers that can't be stacked, such as Barricade. In cases like this, you can use 0 or -1, or even just check if the player has the power before adding the `ApplyPowerAction` to the queue. Non-stacking powers generally use -1 for their amount, as negative numbers are normally not displayed unless `canGoNegative` is set to true in the power's constructor.
+
+After `stackAmount`, the next parameter is either `boolean isFast` or `AttackEffect effect`.
+
+`isFast` simply makes the `ApplyPowerAction` faster, with less delay before the next action will happen. This is used if you're applying many powers at the same time, such as debuffing all enemies.
+
+`effect` causes the `ApplyPowerAction` to use an `AttackEffect` which are generally used by the `DamageAction` class as a visual/sound effect.
