@@ -9,6 +9,7 @@
 
 ### Adding Content
 
+* [The Main Mod File](https://github.com/Alchyr/BasicMod/wiki/The-Main-Mod-File)
 * [General Advice](https://github.com/Alchyr/BasicMod/wiki/Adding-Content)
 * [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character)
 * [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards)
