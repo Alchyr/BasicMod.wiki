@@ -4,6 +4,8 @@ Before working on relics, I would recommend making sure you understand the [acti
 
 If you've already read the tutorial on cards, this section will likely seem very similar.
 
+---
+
 ### Registering Your Relics
 
 The process of making relics has two steps.
@@ -16,7 +18,7 @@ Step 2: Register the relic.
 
 ## Setting up AutoAdd for relics
 
-First, in your main mod file, add `EditCardsSubscriber` to the subscribers at the top, and then implement the `receiveEditCards` method. You'll know you did it right if you don't have any errors.
+First, in your main mod file, add `EditRelicsSubscriber` to the subscribers at the top, and then implement the `receiveEditRelics` method.
 
 ```java
 public class MyMod implements
