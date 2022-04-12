@@ -37,3 +37,8 @@ ALL - Cards that affect everyone.
 
 In terms of functionality, only ENEMY and SELF_AND_ENEMY are different from the rest, adding a targeting arrow and passing the targeted monster to the `use` method of the card. The rest of the targeting types are identical other than displaying a targeting reticle on their targets. All of them will just pass `null` for the monster target of the `use` method, and the player parameter of `use` is *always* the same as `AbstractDungeon.player`.
 
+---
+
+## @Override
+
+You'll probably see the `@Override` annotation in front of quite a few methods in your code. What does `@Override` do? Nothing at all- your code will work exactly the same whether it's there or not. `@Override` isn't there for the code, it's there for you. When a method has the `@Override` annotation, that tells the compiler that you're trying to override a method. If a method has the annotation but doesn't override anything, the compiler will give you an error to let you know that there's something wrong.
