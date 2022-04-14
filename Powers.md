@@ -47,6 +47,8 @@ In `PowerStrings.json`:
 ```
 Numbers in power descriptions are always blue, which is what the `#b` is for.
 
+The base game generally does all its descriptions in parts like this, and putting them together in the description based on certain conditions.
+
 `BasePower` loads its images from the `modid/powers` folder in resources. For this power, you would need a 32x32 image at `modid/powers/NotStrength.png`, and an optional 84x84 higher resolution version at `modid/powers/large/NotStrength.png`. The large version is used for an image flash vfx that occurs when a power is applied. If it is not provided, it will just scale up the lower resolution version, which can look quite pixelated.
 
 
