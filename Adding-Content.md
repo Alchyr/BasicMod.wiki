@@ -18,6 +18,12 @@ libGDX is the framework used by Slay the Spire. This wiki can help you understan
 
 If you know what you want to make but can't find the information you need, I would recommend going to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and asking around in the #modding-technical channel.
 
+## Mod-Prefixed IDs
+
+For the sake of avoiding conflicts when multiple mods try to add things with the same name, the mod's ID is used as a prefix on content you create. If your mod's ID is "Beans", a "Strike" card would have the ID "Beans:Strike". A "Jar" relic would be "Beans:Jar". BasicMod is designed to handle a lot of this without too much manual work, but it's important to be aware of. When you give `BaseCard` a card name, it automatically adds your mod ID as a prefix. The localization files are setup so that `${modID}` will be replaced with your mod ID, which is guaranteed to match the `modID` defined in the main mod file. In cases where the prefix is not added automatically, you should use the `makeID` method defined in the main mod file to add it.
+
+The single slightly different case is keywords, where the prefix will always be entirely lowercase. With the example of "Beans" as the mod ID, the prefix for keywords would be "beans:". More information [here](https://github.com/Alchyr/BasicMod/wiki/Infodump#keywords) and [here](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#card-descriptions).
+
 ## More Specific
 
 If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
