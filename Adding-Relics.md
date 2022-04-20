@@ -155,4 +155,90 @@ public class MyRelic extends BaseRelic {
 }
 ```
 
-wip
+To see how to give the player Strength, you can look at quite a few options, like Vajra, Girya, or Inflame. You'll need to use an [ApplyPowerAction](https://github.com/Alchyr/BasicMod/wiki/Powers#using-powers) to give the player Strength.
+
+```java
+    @Override
+    public void onUseCard(AbstractCard targetCard, UseCardAction useCardAction) {
+        addToBot(new ApplyPowerAction(AbstractDungeon.player, AbstractDungeon.player, new StrengthPower(AbstractDungeon.player, STRENGTH)));
+    }
+```
+
+The relic is now functional and will give the player 10 Strength whenever they play a card.
+
+## Text
+
+For relics, you _must_ add their text to the localization file at `localization/eng/RelicStrings.json` or the game will crash, unlike with cards where you'll just get a missing title/description. For this example, the relic's name is `MyRelic` so the localization would look like this.
+
+```json
+  "${modID}:MyRelic": {
+    "NAME": "My Relic",
+    "FLAVOR": "I followed a tutorial!",
+    "DESCRIPTIONS": [
+      "Whenever you play a card, gain #b",
+      " #yStrength."
+    ]
+  }
+```
+
+You could just use `Whenever you play a card, gain #b10 #yStrength.` in the localization file, but that would make it more inconvenient to change the value later. Instead, you'll create the final description by overriding the `getUpdatedDescription` method in your relic.
+
+```java
+    @Override
+    public String getUpdatedDescription() {
+        return DESCRIPTIONS[0] + STRENGTH + DESCRIPTIONS[1];
+    }
+```
+
+Slay the Spire tends to construct relic descriptions using string concatenation like this, but you can also use the `String.format` method. In this case, you would use `%d` in the relic's description text for where the number should go.
+
+```json
+    "DESCRIPTIONS": [
+      "Whenever you play a card, gain #b%d #yStrength."
+    ]
+```
+
+Then in `getUpdatedDescription`, you would use `String.format`.
+
+```java
+    @Override
+    public String getUpdatedDescription() {
+        return String.format(DESCRIPTIONS[0], STRENGTH);
+    }
+```
+
+You should now be able to test the relic, though it won't have an image. [A full explanation of how relic text should be formatted will be at the end.](#relic-descriptions)
+
+![image](https://user-images.githubusercontent.com/39511935/164274071-49422873-461d-4dcd-af2e-88d1da3138c5.png)
+
+## Adding an Image
+
+A relic has up to 3 images, but only one of them is required.
+
+First is the base relic image. This is a 128x128 image, but only the center 64x64 area should be used. You can find an example template in the `powers` folder of the resources. The image for your relic should be named `RelicName.png`.
+
+Next is the large relic image. This is just a 256x256 (twice the size) version of the base relic image. You can make this one first, and then scale it down to create the base relic image. This one should use the same name, but it should go in the `relics/large` folder.
+
+Last of all is the outline. This should be a 128x128 image very similar to the base relic image, but entirely white and slightly larger. This is rendered underneath the relic in a color based on what character the relic is for.
+
+The large relic image and outline are optional.
+
+---
+
+## Relic Descriptions
+
+For wording choices, use base game examples where possible.
+
+The first letters of keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
+
+All keywords must have #y placed in front of them. [Keywords from your mod must also be prefixed with your mod ID.]()
+
+Numbers are colored blue by putting #b in front of them. Numbers are shown numerically (0123456789), not by name.
+
+For energy icons in text, use [E].
+
+You can use `[#rrggbb]red/green/blue[]` hex color codes to color text whatever color you want. Be aware that coloring text this way will prevent keywords from being detected.
+
+You can use ` NL ` to add a new line, but this is usually not necessary for relic descriptions.
+
+For a starter relic, try to keep the description short. If it's too long, it might not fit on the character select screen.
