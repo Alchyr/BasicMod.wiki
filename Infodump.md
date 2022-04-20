@@ -1,3 +1,5 @@
+This page is for smaller chunks of information that are helpful but where an individual page would be excessive.
+
 ## Keywords
 
 Keywords should always be capitalized. Base game keywords can be used directly as-is. Keywords from your mod must be prefixed with your mod's id, converted to lowercase. Keywords in card text are automatically detected. For relics, keywords must be prefixed with #y to be handled properly. For powers, there is no keyword detection. Power descriptions are only seen as tooltips when hovering over the player, and if tooltips could generate other tooltips that could cause a lot of problems.
