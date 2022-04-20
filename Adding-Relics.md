@@ -1,5 +1,3 @@
-[Placeholder](https://github.com/daviscook477/BaseMod/wiki/Custom-Relics)
-
 Before working on relics, I would recommend making sure you understand the [action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
 
 If you've already read the tutorial on cards, this section will likely seem very similar.
@@ -51,6 +49,8 @@ AutoAdd for relics is a bit more complicated than AutoAdd for cards. All cards a
 ```
 
 You may need to use `Alt+Enter` to import some classes. Any relics you make should now be added automatically, as long as they're in the same package as `BaseRelic`. This includes sub-packages. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup and will require changes if you are not using BasicMod.
+
+If you make relics that don't extend the `BaseRelic` class, they will not be registered by this AutoAdd. You can register them manually with `BaseMod.addRelic/addRelicToCustomPool(new YourRelic(), pool)` or set up AutoAdd differently.
 
 ## Making Relics
 
