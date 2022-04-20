@@ -235,7 +235,7 @@ All keywords must have #y placed in front of them. [Keywords from your mod must 
 
 Numbers are colored blue by putting #b in front of them. Numbers are shown numerically (0123456789), not by name.
 
-For energy icons in text, use [E].
+For energy icons in text, use `[E]`.
 
 You can use `[#rrggbb]red/green/blue[]` hex color codes to color text whatever color you want. Be aware that coloring text this way will prevent keywords from being detected.
 
