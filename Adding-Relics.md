@@ -231,7 +231,7 @@ For wording choices, use base game examples where possible.
 
 The first letters of keywords are capitalized. The word `ALL` is fully capitalized in most cases, such as referring to ALL enemies, or ALL cards in your deck (Apotheosis).
 
-All keywords must have #y placed in front of them. [Keywords from your mod must also be prefixed with your mod ID.]()
+All keywords must have #y placed in front of them. [Keywords from your mod must also be prefixed with your mod ID.](https://github.com/Alchyr/BasicMod/wiki/Infodump#keywords)
 
 Numbers are colored blue by putting #b in front of them. Numbers are shown numerically (0123456789), not by name.
 
