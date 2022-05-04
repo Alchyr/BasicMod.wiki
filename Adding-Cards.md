@@ -89,7 +89,7 @@ Next are a few constants, which will also be used to set up the card.
     //With this, you can just use 'MyCard.ID'. Without it, you'd have to type out
     //'yourModID:MyCard' and make sure you don't make any mistakes, and you'd also have to update it
     //if you decided to change the card's ID.
-    public static final String ID = makeID(cardInfo.cardName);
+    public static final String ID = makeID(cardInfo.baseId);
 
     //These will be used in the constructor. Technically you can just use the values directly, 
     //but constants at the top of the file are easy to adjust.
@@ -170,7 +170,7 @@ public class MyCard extends BaseCard {
             CardRarity.COMMON,
             MyCharacter.Enums.CARD_COLOR);
 
-    public static final String ID = makeID(cardInfo.cardName);
+    public static final String ID = makeID(cardInfo.baseId);
 
     private static final int DAMAGE = 5;
     private static final int UPG_DAMAGE = 2;
@@ -264,7 +264,7 @@ Last step. Find a nice image, and crop it down/resize it to 500x380 (that's the 
 
 `BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
 
-The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
+The 500x380 images should saved as `baseId_p.png`, and then a 50% size (250x190) should be saved as `baseId.png`. The larger image is used when viewing a single card in detail.
 
 So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
 
