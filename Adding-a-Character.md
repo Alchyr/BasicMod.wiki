@@ -272,7 +272,7 @@ https://github.com/daviscook477/BaseMod/blob/1a8a344ecfde07613d29f39ff52b380cf50
 
 ### Colors
 
-Of the colors defined in the character class, `cardRenderColor`, `cardTrailColor`, and `slashAttackColor`, `cardTrailColor` is probably the most visible one. But you should probably change all three regardless.
+Of the colors defined in the character class, `cardRenderColor`, `cardTrailColor`, and `slashAttackColor`, `cardTrailColor` is the most visible one. But you should probably change all three regardless.
 
 ### Energy Font
 
