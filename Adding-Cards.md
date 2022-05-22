@@ -260,7 +260,7 @@ Much better.
 
 # Card Images
 
-Last step. Find a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
+Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
 `BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
 
