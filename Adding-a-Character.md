@@ -2,7 +2,7 @@ A character in Slay the Spire has a lot of separate parts which are all required
 
 To make things easier, you should download [this set of example assets](https://drive.google.com/file/d/11zxk28RH0Y6lNoiGfaReVclpUEoeJ_SQ/view?usp=sharing). A character needs a large number of images, and it's easier to add them all at once so you can adjust them to your liking later rather than to have you make them step-by-step during the tutorial.
 
-The main goal of this tutorial is just for you to have a rough understanding of everything that's necessary, so code and resources are provided and explained rather than just explaining how to set everything up.
+The main goal of this tutorial is just for you to have a rough understanding of everything that's necessary, so code and resources are provided and explained, rather than stating what you'll need to make.
 
 After downloading them, extract the files to `resources/yourmod/character`. It should look like this.
 
