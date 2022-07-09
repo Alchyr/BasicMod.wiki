@@ -286,6 +286,8 @@ The first letters of keywords are capitalized. The word `ALL` is fully capitaliz
 
 **Important**: Your custom keywords *must* be prefixed. If your mod id (in pom.xml) is all lowercase, you can just use `${modID}:YourKeyword`. Otherwise, you'll have to type it yourself. Just like other modded content, keywords are prefixed with your mod id to avoid having them show up on cards from other mods that use the same word. Due to how keywords are checked, the prefix has to be all lowercase. This is also the reason the tutorial says to avoid any spaces in your mod id, as that would also break this with how descriptions are processed by Slay the Spire.
 
+[Details about keywords.](https://github.com/Alchyr/BasicMod/wiki/Keywords)
+
 Block is a keyword, damage is not, don't capitalize it.
 
 !D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
