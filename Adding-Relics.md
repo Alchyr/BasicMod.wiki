@@ -34,6 +34,8 @@ public class MyMod implements
 AutoAdd for relics is a bit more complicated than AutoAdd for cards. All cards are normally registered with the same method, but relics are registered differently depending on their type. Specifically, character-specific relics have to be registered differently from general relics. This code utilizes information stored in the BaseRelic class to register the relic appropriately.
 
 ```java
+    @Override
+    public void receiveEditRelics() { //somewhere in the class
         new AutoAdd(modID) //Loads files from this mod
             .packageFilter(BaseRelic.class) //In the same package as this class
             .any(BaseRelic.class, (info, relic) -> { //Run this code for any classes that extend this class
@@ -42,10 +44,12 @@ AutoAdd for relics is a bit more complicated than AutoAdd for cards. All cards a
                 else
                     BaseMod.addRelic(relic, relic.relicType); //Register a shared or base game character specific relic
 
-                if (info.seen) { //If the class is annotated with @AutoAdd.Seen, it will be marked as seen, making it visible in the relic library.
+                //If the class is annotated with @AutoAdd.Seen, it will be marked as seen, making it visible in the relic library.
+                //If you want all your relics to be visible by default, just remove this if statement.
+                if (info.seen) 
                     UnlockTracker.markRelicAsSeen(relic.relicId);
-                }
             });
+    }
 ```
 
 You may need to use `Alt+Enter` to import some classes. Any relics you make should now be added automatically, as long as they're in the same package as `BaseRelic`. This includes sub-packages. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup and will require changes if you are not using BasicMod.
