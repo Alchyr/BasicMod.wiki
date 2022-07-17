@@ -135,6 +135,8 @@ While this would work, it would be pretty annoying to type them all out. In addi
     private static final String SMALL_ORB = characterPath("cardback/small_orb.png");
 ```
 
+This goes around the top of the main mod class (the one with `@SpireInitializer) next to the other stuff defined with `static` at the top.
+
 ### Color (Colour?)
 
 The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color.
