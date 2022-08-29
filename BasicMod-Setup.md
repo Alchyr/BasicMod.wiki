@@ -12,7 +12,7 @@ Starting from the top:
 
 ![image](https://user-images.githubusercontent.com/39511935/162574792-64d80480-6557-4ef2-9dad-955129cae168.png)
 
-`modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.**
+`modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.** For ease of use, I would also recommend making it entirely lowercase, but this isn't required.
 
 You can set the `modID` and `author` at this time.
 
