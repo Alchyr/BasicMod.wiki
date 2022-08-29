@@ -135,7 +135,7 @@ While this would work, it would be pretty annoying to type them all out. In addi
     private static final String SMALL_ORB = characterPath("cardback/small_orb.png");
 ```
 
-This goes around the top of the main mod class (the one with `@SpireInitializer) next to the other stuff defined with `static` at the top.
+This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top.
 
 ### Color (Colour?)
 
