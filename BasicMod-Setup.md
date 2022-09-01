@@ -57,7 +57,7 @@ Name and description can be whatever you like. For version, you'll want to updat
 
 # Reloading your pom.xml
 
-Though you've edited the file, until you load the changes, it won't actually do anything. If you've updated your `pom.xml` correctly, there should be no errors, and there will be this small popup.
+Though you've edited the file, until you load the changes, it won't actually do anything. If you've updated your `pom.xml` correctly, there should be no errors in the file, and there will be this small popup.
 
 ![](https://i.imgur.com/UX5lZzm.png)
 
