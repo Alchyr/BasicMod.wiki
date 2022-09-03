@@ -62,6 +62,8 @@ public class MyCard extends BaseCard {
 }
 ```
 
+You will have errors until you finish the majority of this process.
+
 ### CardInfo
 
 The first thing to put inside your class will be the card's general information. The id, the rarity, the type, etc. For the `BaseCard` class, this is done using a `CardInfo`.
@@ -275,6 +277,28 @@ So, take the image you've made and put it in the correct location. Make sure you
 Copy the class, edit as necessary, add localization, and an image. Usually I go through and do images later.
 
 If you're not sure how to do something, look at a base game card that does what you want. If there's no example in the base game, you might have to write it yourself- but don't do it right away. StSLib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
+
+## Commonly Required Information
+
+For basic Strike and Defend cards to work properly with things like Pandora's Box, they have to be tagged. In the constructor (the chunk of code with the same name as the class), use `tags.add` to add the tag. For example, the constructor of a Strike might look like:
+
+```java
+    public Strike() {
+        super(cardInfo);
+        setDamage(DAMAGE, UPG_DAMAGE);
+        tags.add(CardTags.STARTER_STRIKE); //This tag marks it as a basic Strike
+        tags.add(CardTags.STRIKE); //This tag marks it as a Strike card for the purposes of Perfected Strike and any similar modded effects
+    }
+```
+
+Other tags to be aware of are:
+* `CardTags.STARTER_DEFEND`: for your basic defend
+* `BaseModCardTags.FORM`: for a Form card, used for the My True Form custom run modifier
+* `CardTags.HEALING`: for any card that gives permanent benefits to prevent it from being obtained through random card generation, to discourage stalling
+
+If a card gives block and deals damage, block always comes first. This makes the card more usable against enemies with Thorns.
+
+If a card has an effect when played that scales with Strength and any other damage modifiers, it's an Attack. Try not to make cards that scale but aren't played/aren't attacks. These will have awkward interactions with things like Pen Nib.
 
 ***
 
