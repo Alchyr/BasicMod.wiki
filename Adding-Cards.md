@@ -272,6 +272,14 @@ The 500x380 images should saved as `baseId_p.png`, and then a 50% size (250x190)
 
 So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
 
+## Details of the BaseCard class
+
+Most things can be setup in the constructor. This includes cost damage, block, magicNumber, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L100). These handle both the base value and a single upgrade.
+
+For cards that change their description upon upgrade, adjust the constructor from using `super(cardInfo);` to `super(cardInfo, true);`.
+
+If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
+
 ## More Cards
 
 Copy the class, edit as necessary, add localization, and an image. Usually I go through and do images later.
