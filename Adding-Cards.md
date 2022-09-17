@@ -203,9 +203,17 @@ public class MyCard extends BaseCard {
 ```
 
 With that, you have a finished card... almost.
-While your card should appear in-game and should also work, it's missing its description, and the image is just a default image that comes with the mod.
+While your card should appear in-game in the compendium and should also work, it's missing its description, and the image is just a default image that comes with the mod.
 
 ![image](https://user-images.githubusercontent.com/39511935/162578747-603c42e5-c754-466b-9fbb-7893b519555b.png)
+
+# Using the Console to Test Your Card
+
+If you don't have it enabled, you'll have to do that first. This is done in the in-game "Mods" option from the main menu, choosing BaseMod and opening the Config.
+
+The command to add a card is `hand add [id] {cardcount} {upgrades}`
+
+In the case of your card, the ID is your mod's ID followed the card's ID, with a colon between. For example, `modid:MyCard`.
 
 # Card Text
 
