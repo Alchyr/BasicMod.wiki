@@ -209,7 +209,7 @@ While your card should appear in-game in the compendium and should also work, it
 
 # Using the Console to Test Your Card
 
-If you don't have it enabled, you'll have to do that first. This is done in the in-game "Mods" option from the main menu, choosing BaseMod and opening the Config.
+If you don't have it enabled, you'll have to do that first. This is done in the in-game "Mods" option from the main menu, choosing BaseMod and opening the Config. [BaseMod Console](https://github.com/daviscook477/BaseMod/wiki/Console)
 
 The command to add a card is `hand add [id] {cardcount} {upgrades}`
 
