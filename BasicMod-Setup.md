@@ -35,6 +35,8 @@ All you should have to do is change this line to match wherever you have Steam i
 ![](https://i.imgur.com/gBWvJSr.png)
 ![](https://i.imgur.com/75t0k8g.png)
 
+The file path should end with `steamapps`.
+
 ### If you are not using Steam:
 
 A bit further down in the pom.xml file is this section.
