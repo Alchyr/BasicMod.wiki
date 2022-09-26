@@ -224,15 +224,17 @@ That's no good. To fix this, you'll have to edit the `localization/eng/CardStrin
   "${modID}:ExampleCard": {
     "NAME": "Name",
     "DESCRIPTION": "Description.",
+    "UPGRADE_DESCRIPTION": "If you change the constructor of your card to use super(cardInfo, true); this will be the card's description when it is upgraded.",
     "EXTENDED_DESCRIPTION": [
       "You can put more text in here.",
       "If you need to use it for stuff.",
       "Blizzard is a good example for this."
     ]
-  },
+  }
   "${modID}:ExampleCard": {
     "NAME": "Name",
     "DESCRIPTION": "Description.",
+    "UPGRADE_DESCRIPTION": "If you change the constructor of your card to use super(cardInfo, true); this will be the card's description when it is upgraded.",
     "EXTENDED_DESCRIPTION": [
       "You can put more text in here.",
       "If you need to use it for stuff.",
@@ -242,13 +244,14 @@ That's no good. To fix this, you'll have to edit the `localization/eng/CardStrin
 }
 ```
 
-It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID is `modID:MyCard`, but that bit is already handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `EXTENDED_DESCRIPTION`, you don't need it for this card.
+It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID is `modID:MyCard`, but that bit is already handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `UPGRADE_DESCRIPTION` and `EXTENDED_DESCRIPTION`, you don't need it for this card.
 
 ```json
 {
   "${modID}:ExampleCard": {
     "NAME": "Name",
     "DESCRIPTION": "Description.",
+    "UPGRADE_DESCRIPTION": "If you change the constructor of your card to use super(cardInfo, true); this will be the card's description when it is upgraded.",
     "EXTENDED_DESCRIPTION": [
       "You can put more text in here.",
       "If you need to use it for stuff.",
