@@ -109,7 +109,7 @@ Next you'll need to define the character's color. Each character in Slay the Spi
 
 ### Images
 
-The method you need to call is [`BaseMod.addColor`](https://github.com/daviscook477/BaseMod/wiki/Custom-Colors). The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same.
+The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same.
 
 Go up to where some other constants are defined and get some empty space. To define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
 
