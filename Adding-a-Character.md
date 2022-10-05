@@ -238,7 +238,7 @@ If it does, congratulations! This is one of the harder steps of the process.
 
 ### What Next
 
-From here, all that's left is adding more content like [cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and maybe some potions. If you're feeling extra creative, maybe some events? It's up to you.
+From here, all that's left is adding more content like [cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and maybe some potions. And of course, all the details like the visuals (see below for more details on that). If you're feeling extra creative, maybe some events? It's up to you.
 
 Standard characters have a pool of 75 cards, in a ratio of approximately 1:2:1 Common:Uncommon:Rare.
 
