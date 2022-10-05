@@ -272,6 +272,10 @@ You don't have to use CustomOrb, though. You can make your own class that `imple
 
 https://github.com/daviscook477/BaseMod/blob/1a8a344ecfde07613d29f39ff52b380cf50196f9/mod/src/main/java/basemod/abstracts/CustomPlayer.java#L156
 
+### Cards
+
+The character's cards are displayed using the images in the `cardback` folder. To change how they look, you'll have to edit these images. `energy_orb.png` is the orb on the top left of the card where cost is displayed. `energy_orb_p.png` is the same, but when viewing a single card in the larger view. `small_orb.png` is used in card text to represent energy. The various `bg_` images are the backgrounds for the various card types, with the `_p` versions for portrait (single card) view. Note that all cards other than attacks and powers use the skill background (curses, statuses).
+
 ### Colors
 
 Of the colors defined in the character class, `cardRenderColor`, `cardTrailColor`, and `slashAttackColor`, `cardTrailColor` is the most visible one. But you should probably change all three regardless.
