@@ -299,6 +299,20 @@ If you're not sure how to do something, look at a base game card that does what 
 
 ## Commonly Required Information
 
+### Types
+
+Attack: Use this *only* if you card deals damage that's affected by damage modifiers *when* the card is played. If it works differently, you'll end up with weird interactions with relics like Pen Nib, or powers like Vigor.
+Power: Generally for cards that apply a permanent buff. Removed from combat on play.
+Skill: Anything else.
+
+### Rarities
+
+STARTER: For basic Strikes, Defends, any cards that appear in your starter deck. Functionally, cards with this rarity will not appear in card rewards.
+COMMON, UNCOMMON, RARE: As named, these are for cards that you want in card rewards.
+SPECIAL: For cards that are generated, such as Shivs. Normally, these will also be colorless.
+
+### Tags
+
 For basic Strike and Defend cards to work properly with things like Pandora's Box, they have to be tagged. In the constructor (the chunk of code with the same name as the class), use `tags.add` to add the tag. For example, the constructor of a Strike might look like:
 
 ```java
