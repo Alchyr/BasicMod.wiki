@@ -301,15 +301,15 @@ If you're not sure how to do something, look at a base game card that does what 
 
 ### Types
 
-Attack: Use this *only* if you card deals damage that's affected by damage modifiers *when* the card is played. If it works differently, you'll end up with weird interactions with relics like Pen Nib, or powers like Vigor.
-Power: Generally for cards that apply a permanent buff. Removed from combat on play.
-Skill: Anything else.
+* Attack: Use this *only* if you card deals damage that's affected by damage modifiers *when* the card is played. If it works differently, you'll end up with weird interactions with relics like Pen Nib, or powers like Vigor.
+* Power: Generally for cards that apply a permanent buff. Removed from combat on play.
+* Skill: Anything else.
 
 ### Rarities
 
-STARTER: For basic Strikes, Defends, any cards that appear in your starter deck. Functionally, cards with this rarity will not appear in card rewards.
-COMMON, UNCOMMON, RARE: As named, these are for cards that you want in card rewards.
-SPECIAL: For cards that are generated, such as Shivs. Normally, these will also be colorless.
+* STARTER: For basic Strikes, Defends, any cards that appear in your starter deck. Functionally, cards with this rarity will not appear in card rewards.
+* COMMON, UNCOMMON, RARE: As named, these are for cards that you want in card rewards.
+* SPECIAL: For cards that are generated, such as Shivs. Normally, these will also be colorless.
 
 ### Tags
 
@@ -362,10 +362,12 @@ For cards that generate other cards, you can use the `cardsToPreview` variable (
 Try to keep your card descriptions relatively short. If you're reaching 6 or 7+ lines, there's a decent chance that your card is doing too many things. If you're fine with that, it's not a problem, but try to avoid having too many complicated cards. Most people don't like reading that much.
 
 Keyword ordering:
+```
 Innate.
 Retain/Ethereal. (Retain overrides ethereal, so don't put both on one card.)
 Card Description.
 Exhaust.
+```
 
 In general, "passive" effects such as Innate and Retain go at the start of the card's text and things that happen on play go at the end. You can treat it like happening in order; `Innate` happens at the start of the combat, so it goes first. `Retain` and `Ethereal` are always happening, so they go next. The card is `Exhausted` after you play it, so it goes at the end.
 
