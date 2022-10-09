@@ -30,7 +30,7 @@ The `pom.xml` file is set up to find the necessary files where they are download
 
 ![](https://i.imgur.com/WAYMIvc.png)
 
-All you should have to do is change this line to match wherever you have Steam installed. If you aren't sure where this is: go to any game in your Steam Library, access its properties, and browse local files.
+All you should have to do is change this line to match wherever you have Steam installed. If you aren't sure where this is: go to Slay the Spire in your Steam Library, access its properties, and browse local files.
 
 ![](https://i.imgur.com/gBWvJSr.png)
 ![](https://i.imgur.com/75t0k8g.png)
