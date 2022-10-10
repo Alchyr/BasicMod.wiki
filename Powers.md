@@ -60,7 +60,7 @@ This results in the description made by
 
  `Attacks deal #b? additional damage.`
 
-Numbers in power descriptions are always blue, which is what the `#b` is for, which colors the text it's attached to.
+Numbers in power descriptions are always blue, which is what the `#b` is for, which colors the text it's attached to. Keywords should be capitalized and colored yellow using `#y`.
 
 The base game generally does all its descriptions in parts like this, and putting them together in the description based on certain conditions.
 
