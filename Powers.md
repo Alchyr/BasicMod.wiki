@@ -45,7 +45,18 @@ In `PowerStrings.json`:
     ]
   }
 ```
-Numbers in power descriptions are always blue, which is what the `#b` is for.
+
+The text for powers is loaded from `PowerStrings.json`, and accessed using the `DESCRIPTIONS` array. In this example, 
+```
+    "DESCRIPTIONS": [
+      "Attacks deal #b", <- This is DESCRIPTIONS[0]
+      " additional damage." <- DESCRIPTIONS[1]
+    ]
+```
+
+This results in the description made by `this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1];` resulting in `Attacks deal #b? additional damage.`
+
+Numbers in power descriptions are always blue, which is what the `#b` is for, which colors the text it's attached to.
 
 The base game generally does all its descriptions in parts like this, and putting them together in the description based on certain conditions.
 
