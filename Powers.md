@@ -54,7 +54,11 @@ The text for powers is loaded from `PowerStrings.json`, and accessed using the `
     ]
 ```
 
-This results in the description made by `this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1];` resulting in `Attacks deal #b? additional damage.`
+This results in the description made by 
+
+`this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1];` being
+
+ `Attacks deal #b? additional damage.`
 
 Numbers in power descriptions are always blue, which is what the `#b` is for, which colors the text it's attached to.
 
