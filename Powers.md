@@ -2,7 +2,7 @@
 
 All powers extend from the `AbstractPower` class. The `BasePower` class extends from `AbstractPower` and provides some additional utility to make it easier to set up.
 
-An example of a power that increases damage of attacks (basically Strength):
+An example of a power that increases the damage of attacks (basically Strength):
 
 ```java
 public class NotStrengthPower extends BasePower implements CloneablePowerInterface {
