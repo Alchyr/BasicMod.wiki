@@ -4,7 +4,7 @@ Keywords from your mod must be prefixed with your mod's id, in lowercase. Keywor
 
 ---
 
-Example of a mod with the id "Hello" using the keyword "world" and the keyword Strength. If your mod's ID is entirely lowercase, you can use `${modID}:World` instead of `hello:World`.
+Example of a mod with the id "Hello" using the keyword "World" and the keyword Strength. If your mod's ID is entirely lowercase, you can use `${modID}:World` instead of `hello:World`.
 
 In `Keywords.json`:
 
