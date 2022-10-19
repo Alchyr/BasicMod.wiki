@@ -307,7 +307,7 @@ If you're not sure how to do something, look at a base game card that does what 
 
 ### Rarities
 
-* STARTER: For basic Strikes, Defends, any cards that appear in your starter deck. Functionally, cards with this rarity will not appear in card rewards.
+* BASIC: For basic Strikes, Defends, any cards that appear in your starter deck. Functionally, cards with this rarity will not appear in card rewards.
 * COMMON, UNCOMMON, RARE: As named, these are for cards that you want in card rewards.
 * SPECIAL: For cards that are generated, such as Shivs. Normally, these will also be colorless.
 
