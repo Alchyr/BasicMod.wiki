@@ -102,7 +102,7 @@ Make sure you're changing the package (folder), and not the mod's files!
 
 ![](https://i.imgur.com/xbyKSzb.png)
 
-Doing so should give you this warning. Make sure to choose `In Whole Project`.
+Doing so should give you this or a similar warning. Make sure to choose `In Whole Project` or `All Directories`.
 
 ![](https://i.imgur.com/QeCpku6.png)
 
