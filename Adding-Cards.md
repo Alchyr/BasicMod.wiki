@@ -160,7 +160,7 @@ This last part is completely optional. It's technically more efficient, but your
     }
 ```
 
-The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to.
+The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to. If you do include it, make sure to update it if you make new cards by copying your old ones.
 
 # The result
 
