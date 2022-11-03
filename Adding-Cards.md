@@ -297,6 +297,10 @@ Copy the class, edit as necessary, add localization, and an image. Usually I go 
 
 If you're not sure how to do something, look at a base game card that does what you want. If there's no example in the base game, you might have to write it yourself- but don't do it right away. StSLib has a lot of card-related features. If you're not sure how to do something and can't find an example, try asking in the #modding-technical channel of the Slay the Spire discord.
 
+## Card Back
+
+The general appearance of a card (everything besides the card-specific image) is based on the card's color. If you're using a custom color, you can change this by adjusting the images in the `cardback` folder. `energy_orb.png` is the orb on the top left of the card where cost is displayed. `energy_orb_p.png` is the same, but when viewing a single card in the larger view. `small_orb.png` is used in card text to represent energy. The various `bg_` images are the backgrounds for the various card types, with the `_p` versions for portrait (single card) view. Note that all cards other than attacks and powers use the skill background (curses, statuses).
+
 ## Commonly Required Information
 
 ### Types
