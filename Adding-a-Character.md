@@ -135,7 +135,7 @@ While this would work, it would be pretty annoying to type them all out. In addi
     private static final String SMALL_ORB = characterPath("cardback/small_orb.png");
 ```
 
-This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
+This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards)).
 
 ### Color (Colour?)
 
@@ -162,7 +162,7 @@ Next comes the actual color.
         BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, );
 ```
 
-You can call the method with a larger number of colors to set a bunch of specific variables, but only one of them actually does anything, so calling it with one color is fine. These colors used to be used to control the entire appearance of the card, but they changed to separate images for each card color later.
+You can call the method with a larger number of colors to set a bunch of specific variables, but only one of them actually does anything, so calling it with one color is fine.
 
 Next are all the images.
 
