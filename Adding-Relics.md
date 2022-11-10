@@ -225,9 +225,9 @@ First is the base relic image. This is a 128x128 image, but only the center 64x6
 
 Next is the large relic image. This is just a 256x256 (twice the size) version of the base relic image. You can make this one first, and then scale it down to create the base relic image. This one should use the same name, but it should go in the `relics/large` folder.
 
-Last of all is the outline. This should be a 128x128 image very similar to the base relic image, but entirely white and slightly larger. This is rendered underneath the relic in a color based on what character the relic is for. Providing a large outline is generally unnecessary, as it's just a plain white image and doesn't lose much from being scaled up.
+Last of all is the outline. This should be a 128x128 image very similar to the base relic image, but entirely white and slightly larger. This is rendered underneath the relic in a color based on what character the relic is for. This image goes in the `relics` folder and should have the same name as the relic image, but with `Outline` added. For this example, it would be `MyRelicOutline.png`.
 
-The large relic image and outline are optional.
+The large relic image and outline are optional. If the large relic image is excluded, the smaller one will be scaled up instead, which will result in a blurry image. Not having an outline will just result in the relic not having an outline.
 
 ---
 
