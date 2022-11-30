@@ -50,11 +50,7 @@ You could also organize your cards using packages, such as having a package for 
 
 All cards in Slay the Spire extend from `AbstractCard`, the class used as the base for every card. For example, the player's hand is a list of `AbstractCard`s. If something doesn't extend `AbstractCard`, it can't be in the player's hand. And of course, everywhere else in the game that holds cards.
 
-All custom cards have to extend the class `CustomCard`, as this class has a lot of functionality that is required for custom cards to be displayed properly. `CustomCard` extends `AbstractCard`, so all classes that extend `CustomCard` also extend `AbstractCard`.
-
-`BaseCard` is an abstract class with some useful quality-of-life functionality to make it easier to make cards. `BaseCard` extends from `CustomCard`.
-
-Your cards will extend `BaseCard`.
+Your cards will extend the class `BaseCard`. `BaseCard` is an abstract class with some useful quality-of-life functionality to make it easier to make cards. `BaseCard` extends from `CustomCard`, which extends from `AbstractCard`. The `CustomCard` class has a lot of functionality that is required for custom cards to be displayed properly.
 
 ```java
 public class MyCard extends BaseCard {
