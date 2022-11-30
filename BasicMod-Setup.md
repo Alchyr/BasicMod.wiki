@@ -90,6 +90,8 @@ Click `Ok` to confirm your changes.
 ---
 # Renaming your mod
 
+**Do not skip this step.**
+
 With this, setup is almost done. All that's left is to rename some of the code packages (folders) to whatever you'd like. This step is very important, as if there are multiple mods with their folders left as `basicmod`, they'll replace each others' files if people use both of them.
 
 Start by expanding the folders in the left sidebar.
