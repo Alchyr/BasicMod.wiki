@@ -10,7 +10,7 @@
 * isMultiDamage/multiDamage - `isMultiDamage` should be set to true for cards that `deal damage to ALL enemies`. Then, `multiDamage` should be used for `DamageAllEnemies` action(s). This affects how damage is calculated, calculating it individually for each enemy.
 * block/baseBlock/isBlockModified - The card's block. Works effectively the same as damage/baseDamage/isDamageModified, though it is calculated in the `applyPowersToBlock` method. Displayed using `!B!` in the card description.
 * magicNumber/baseMagicNumber/isMagicNumberModified - For any other values besides damage and block. `magicNumber` is never modified by outside effects in any way in the base game. Any dynamic calculation will have to be handled by you.
-* retain - Retains the card *once* at the end of the turn.
+* retain - Retains the card *once* at the end of the turn. Used by effects such as Well-Laid Plans.
 * selfRetain - The card *always* retains. This is for cards with the Retain keyword. For BasicMod, you can use the `setRetain` method in your card's constructor.
 * isInnate - Makes the card innate. Using the `setInnate` method is recommended for BasicMod.
 * isEthereal - Makes the card ethereal. Using the `setEthereal` method is recommended for BasicMod.
