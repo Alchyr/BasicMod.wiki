@@ -287,6 +287,8 @@ For cards that change their description upon upgrade, adjust the constructor fro
 
 If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
 
+### [AbstractCard documentation](AbstractCard)
+
 ## More Cards
 
 Copy the class, edit as necessary, add localization, and an image. Usually I go through and do images later.
@@ -329,9 +331,15 @@ Other tags to be aware of are:
 * `BaseModCardTags.FORM`: for a Form card, used for the My True Form custom run modifier
 * `CardTags.HEALING`: for any card that gives permanent benefits to prevent it from being obtained through random card generation, to discourage stalling
 
+(Custom Tags)[https://github.com/daviscook477/BaseMod/wiki/Card-Tags#custom-tags]
+
+### Effect Ordering
+
 If a card gives block and deals damage, block always comes first. This makes the card more usable against enemies with Thorns.
 
 If a card has an effect when played that scales with Strength and any other damage modifiers, it's an Attack. Try not to make cards that scale but aren't played/aren't attacks. These will have awkward interactions with things like Pen Nib.
+
+Try to make sure the order in which your cards effects are applied matches the order of the description.
 
 ***
 
