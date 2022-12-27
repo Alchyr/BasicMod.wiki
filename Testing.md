@@ -20,7 +20,7 @@ Double-click `package` to `package` your mod. An area should appear at the botto
 
 ![image](https://user-images.githubusercontent.com/39511935/162560962-73e9ca2e-7c51-4320-8a83-c1330256fadc.png)
 
-Now, you can test your mod. If you've played Slay the Spire modded before, that's all you have to do. Click Play from the Steam library page of Slay the Spire, which should give you the option of playing with mods. When ModTheSpire opens, find your new mod and enable it, and launch the game. You'll also have to enable BaseMod and stslib. For testing, I recommend disabling everything else. You can make a new profile in ModTheSpire using the `+` button underneath the folder button.
+Now, you can test your mod. If you've played Slay the Spire modded before, that's all you have to do. Click Play from the Steam library page of Slay the Spire, which should give you the option of playing with mods. When ModTheSpire opens, find your new mod in the mod list and enable it, and launch the game. You'll also have to enable BaseMod and stslib. For testing, I recommend disabling everything else. You can make a new profile in ModTheSpire using the `+` button underneath the folder button.
 
 If you've done everything correctly, Slay the Spire should launch, and from the `Mods` option of the in-game main menu, you should be able to see your mod.
 
