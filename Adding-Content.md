@@ -1,6 +1,6 @@
 From here, what exactly to do depends entirely on what you want to make, but regardless of the specifics, there's some useful general advice.
 
-For most things you'll make, there will be something similar in the base game or in another mod you can learn from. You can view base game code using IntelliJ's built-in decompiler, Fernflower, or an external decompiler like jd-gui.
+For most things you'll make, there will be something similar in the base game or in another mod you can learn from. You can view base game code using IntelliJ's built-in decompiler, Fernflower, or an external decompiler like jd-gui. ([Decompiling](https://github.com/daviscook477/BaseMod/wiki/Decompiling-Your-Game))
 
 For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it. You can also `Ctrl+Click` on things to view their definition, but this doesn't work in decompiled code. If you really want to explore the game's code and not just view specific pieces, I would recommend going with an external decompiler.
 
