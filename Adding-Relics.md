@@ -103,18 +103,20 @@ I recommend always having the name and ID defined as constants, but for these ne
 
 ```java
 public class MyRelic extends BaseRelic {
-    private static final String NAME = "MyRelic";
-    public static final String ID = makeID(NAME);
+    private static final String NAME = "MyRelic"; //The name will be used for determining the image file as well as the ID.
+    public static final String ID = makeID(NAME); //This adds the mod's prefix to the relic ID, resulting in modID:MyRelic
+    private static final RelicTier RARITY = RelicTier.COMMON; //The relic's rarity.
+    private static final LandingSound SOUND = LandingSound.CLINK; //The sound played when the relic is clicked.
 
     public MyRelic() {
-        super(ID, NAME, MyCharacter.Enums.CARD_COLOR, RelicTier.COMMON, LandingSound.CLINK);
+        super(ID, NAME, MyCharacter.Enums.CARD_COLOR, RARITY, SOUND);
     }
 }
 ```
 
 This example is using the constructor for a character-specific relic. The third parameter is the card color of the character the relic is for. For an Ironclad only relic, it would be `AbstractCard.CardColor.RED`. If you want to make a general relic, just omit that parameter. In this case, it would look like:
 
-`super(ID, NAME, RelicTier.COMMON, LandingSound.CLINK);`
+`super(ID, NAME, RARITY, SOUND);`
 
 `BaseRelic` will use `NAME` to determine the relic's image files. We'll go over setting up the relic's images at the end.
 
