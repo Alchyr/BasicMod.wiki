@@ -40,7 +40,7 @@ public class NotStrengthPower extends BasePower implements CloneablePowerInterfa
 The text for powers is loaded from `PowerStrings.json`, and accessed using the `DESCRIPTIONS` array. In this example, you would put something like this
 
 ```json
-  "${ModID}:NotStrength": {
+  "${modID}:NotStrength": {
     "NAME": "Not Strength",
     "DESCRIPTIONS": [
       "Attacks deal #b",
