@@ -34,6 +34,8 @@ With this done, the character class itself should be error-free. Right click its
 
 ## Contents
 
+This is a quick review of the contents of the character class file.
+
 ```java
     //Stats
     public static final int ENERGY_PER_TURN = 3;
@@ -109,9 +111,9 @@ Next you'll need to define the character's color. Each character in Slay the Spi
 
 ### Images
 
-The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same.
+The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. I recommend placing these file paths in your main mod file.
 
-Go up to where some other constants are defined and get some empty space. To define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
+As an example of how these are defined (you don't have to do it yourself): to define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
 
 ![image](https://user-images.githubusercontent.com/39511935/162574310-2ff026a1-1db8-48ed-b4af-8317d9f39bb3.png)
 
@@ -121,7 +123,7 @@ In the left sidebar, expand the `resources` folder and find `resources/yourmod/c
 private static final String BG_ATTACK = "yourmod/character/cardback/bg_attack.png";
 ```
 
-While this would work, it would be pretty annoying to type them all out. In addition, the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/character/`, reducing the necessary repetition. It also handles the fact that different mods will have different names, since when you `Refactor`->`Rename` your resources folder it will also update the `private static final String resourcesFolder = "yourmod";` line near the top of the main mod file. Thanks to that, you can just copy and paste this chunk of code instead of typing them all yourself.
+While you could include the full file path for every image, it's not really necessary since the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/character/`, reducing the necessary repetition. So, you can just copy and paste this chunk of constants.
 
 ```java
     private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
@@ -139,7 +141,7 @@ This goes around the top of the main mod class (the one with `@SpireInitializer`
 
 ### Color (Colour?)
 
-The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails.
+The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails. This doesn't affect how the cards themselves look!
 
 ```java
     private static final Color cardColor = new Color(128f/255f, 128f/255f, 128f/255f, 1f);
