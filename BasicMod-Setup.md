@@ -100,7 +100,7 @@ Start by expanding the folders in the left sidebar.
 
 Right click the `basicmod` package (under `java`), and choose `Refactor`->`Rename...`
 
-Make sure you're changing the package (folder), and not the mod's files!
+Make sure you're changing the package (folder), and not any of the Java files themselves!
 
 ![](https://i.imgur.com/xbyKSzb.png)
 
