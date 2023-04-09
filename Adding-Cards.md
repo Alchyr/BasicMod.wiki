@@ -98,7 +98,9 @@ Next are a few constants, which will also be used to set up the card.
     private static final int UPG_BLOCK = 2;
 ```
 
-After this, you can move onto the constructor.
+### Constructor
+
+The constructor of the card is what actually "makes" it. The values you've defined so far won't do anything unless you actually use them in the constructor.
 
 ```java
     public MyCard() {
