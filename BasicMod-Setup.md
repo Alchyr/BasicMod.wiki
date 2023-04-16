@@ -16,21 +16,23 @@ Starting from the top:
 
 You can set the `modID` and `author` at this time.
 
+After that come the Steam paths. These will be used to load the dependencies. You only need to adjust the one for your system. Keep reading for more details.
+
 ### Dependencies
 
 For a mod to work, it needs to interact with existing code, such as Slay the Spire itself, ModTheSpire, BaseMod, and possibly others. Dependencies are how the IDE knows what you need.
 
 First, you'll need to make sure you have all of the dependencies downloaded.
 1. Make sure Slay the Spire is installed.
-2. Subscribe to ModTheSpire, BaseMod, and stslib on the Steam Workshop if you haven't already. If you don't have the game on Steam, [these instructions](https://www.reddit.com/r/slaythespire/comments/gwn9b5/how_do_i_mod_the_gog_version_of_this_game/) may be helpful. If you don't have the game on Steam, you won't be able to upload to the workshop, which will greatly limit how many people will see your mod.
+2. Subscribe to `ModTheSpire`, `BaseMod`, and `StSLib` on the Steam Workshop if you haven't already. If you don't have the game on Steam, [these instructions](https://www.reddit.com/r/slaythespire/comments/gwn9b5/how_do_i_mod_the_gog_version_of_this_game/) may be helpful. If you don't have the game on Steam, you won't be able to upload to the workshop, which will greatly limit how many people will see your mod.
 
 ### If you are using Steam:
 
 The `pom.xml` file is set up to find the necessary files where they are downloaded from the Steam workshop.
 
-![](https://i.imgur.com/WAYMIvc.png)
+![image](https://user-images.githubusercontent.com/39511935/232289069-2adb4b07-c2d2-4cf9-8823-e0ea69088b34.png)
 
-All you should have to do is change this line to match wherever you have Steam installed. If you aren't sure where this is: go to Slay the Spire in your Steam Library, access its properties, and browse local files.
+All you should have to do is change the line for your operating system to match wherever you have Steam installed. If you aren't sure where this is: go to Slay the Spire in your Steam Library, access its properties, and browse local files.
 
 ![](https://i.imgur.com/gBWvJSr.png)
 ![](https://i.imgur.com/75t0k8g.png)
@@ -47,7 +49,7 @@ For each individual dependency, you'll have to update the `<systemPath>` to be t
 
 
 
-## Mod Information
+### Mod Information
 
 The last bits of information to change are the mod's name, version, and description.
 
@@ -69,7 +71,7 @@ Clicking it will make your changes actually take effect. If you do not see this 
 
 # Setting project JDK
 
-This step is necessary so that the IDE knows what version of Java your project is intended to use. Which in this case, is 1.8.
+This step is necessary so that the IDE knows what version of Java your project is intended to use. Which in this case, is `1.8`.
 
 ![](https://i.imgur.com/tjbjpIz.png)
 
@@ -116,7 +118,7 @@ Try not to rename anything manually when possible; use `Refactor`->`Rename` if p
 
 You can rename the `BasicMod` file now if you want, but it'll work fine even if you don't. If you do rename it, try to avoid naming it the same as another class you might make. For example, if you're making a character called `TheGuy`, avoiding calling this file `TheGuy` since you'll probably want to name your character's class that. Instead, you can just use `TheGuyMod` instead, to help signify that it's the main mod class.
 
-If you want to rename the base folder your mod is in, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has). This one *really* has no effect at all on the final product, only on your computer's file organization.
+If you want to rename the folder holding your entire mod, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has). This one *really* has no effect at all on the final product, only on your computer's file organization.
 
 And with that, you're done! (With setup). Your mod is now functional, though it doesn't change anything. You can move onto testing to make sure you've got everything set up correctly.
 
