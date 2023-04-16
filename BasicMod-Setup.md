@@ -10,13 +10,13 @@ The `pom.xml` file is the key to your project. It contains information such as t
 
 Starting from the top:
 
-![image](https://user-images.githubusercontent.com/39511935/162574792-64d80480-6557-4ef2-9dad-955129cae168.png)
+![image](https://user-images.githubusercontent.com/39511935/232288941-b4aa9084-4830-4f30-bf75-de216cbbc526.png)
 
 `modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.** For ease of use, I would also recommend making it entirely lowercase, but this isn't required.
 
 You can set the `modID` and `author` at this time.
 
-## Dependencies
+### Dependencies
 
 For a mod to work, it needs to interact with existing code, such as Slay the Spire itself, ModTheSpire, BaseMod, and possibly others. Dependencies are how the IDE knows what you need.
 
