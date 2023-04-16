@@ -8,7 +8,7 @@ If you have your own preferred IDE, you'll have to figure out how to import a Ma
 You can find the free community edition [here](https://www.jetbrains.com/idea/download/).
 Installation instructions are also on that page. You don't need any of the features provided by the paid version.
 
-### [Download BasicMod](https://github.com/Alchyr/BasicMod)
+### [Download BasicMod (Click here or do as the below image shows)](https://github.com/Alchyr/BasicMod/archive/refs/heads/master.zip)
 
 ![](https://i.imgur.com/JAGlX81.png)
 
