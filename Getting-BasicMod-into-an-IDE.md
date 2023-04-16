@@ -18,7 +18,7 @@ Unzip wherever you want to keep all your modding files. I **highly** recommend c
 
 ### Open in IntelliJ
 
-When you first open IntelliJ (after setup) you should be greeted with a screen like this. The color scheme will depend on what you chose.
+When you first open IntelliJ (after setup) you should be greeted with a screen like this. The color scheme will depend on what you chose during setup.
 
 ![](https://i.imgur.com/UTiDVXd.png)
 
