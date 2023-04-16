@@ -1,4 +1,4 @@
-I strongly recommend using IntelliJ over Eclipse. Having used both, I've found IntelliJ much easier to use/get started with. In addition, almost all the modders in the official Discord use it and will be more easily able to help you if you do as well.
+I strongly recommend using IntelliJ over Eclipse. Having used both, I've found IntelliJ much easier to use/get started with. In addition, almost all the modders in the official Slay the Spire Discord use it and will be more easily able to help you if you do as well.
 As such, this tutorial will be explaining how to setup with IntelliJ.
 
 If you have your own preferred IDE, you'll have to figure out how to import a Maven project into that IDE.
