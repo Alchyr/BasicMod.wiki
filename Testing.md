@@ -39,7 +39,7 @@ This will open the `Run/Debug Configurations` window. Click the `+` button to ad
 
 ![image](https://user-images.githubusercontent.com/39511935/162561347-fb1ce17d-c451-42ae-9387-31eb9ea4f9cc.png)
 
-You'll want to set it up as follows:
+You'll want to set it up as follows (for Windows):
 
 ![image](https://user-images.githubusercontent.com/39511935/162561650-083eea8c-c966-4e0f-bba8-ffd516e49288.png)
 
@@ -49,11 +49,13 @@ The name can be anything, I recommend `mts` or `ModTheSpire` or some variation o
 
 `Working Directory` should be wherever you have Slay the Spire installed. Specifically, the folder containing `desktop-1.0.jar` and files such as `SlayTheSpire.exe`. 
 
-Steam example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire`
+Windows example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire`
+Mac example: `Users/username/Library/Application Support/Steam/steamapps/common/SlayTheSpire/SlayTheSpire.app/Contents/Resources/`
 
 Last is `JRE`, which is the Java Runtime Environment, the version of java that will be used to run the game. Slay the Spire comes with the version of java intended to run it, so this will be *exactly* the same as your `Working Directory` with the addition of `\jre`.
 
 Steam example: `C:\Program Files (x86)\Steam\steamapps\common\SlayTheSpire\jre`
+Mac example: `Users/username/Library/Application Support/Steam/steamapps/common/SlayTheSpire/SlayTheSpire.app/Contents/Resources/jre`
 
 At this point, you have a functional debug setup, which will run `ModTheSpire` from inside IntelliJ. The next step will cause your mod to be packaged every time you launch ModTheSpire, which you may not want. If you're confident that you won't forget to package, you can skip this step.
 
