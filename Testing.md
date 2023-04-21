@@ -39,7 +39,7 @@ This will open the `Run/Debug Configurations` window. Click the `+` button to ad
 
 ![image](https://user-images.githubusercontent.com/39511935/162561347-fb1ce17d-c451-42ae-9387-31eb9ea4f9cc.png)
 
-You'll want to set it up as follows (for Windows):
+You'll want to set it up as follows (for Windows, continue reading for Mac):
 
 ![image](https://user-images.githubusercontent.com/39511935/162561650-083eea8c-c966-4e0f-bba8-ffd516e49288.png)
 
