@@ -107,9 +107,9 @@ The methods are ordered based on how likely you are to need to change them, with
 
 The two really important ones are `getStartingDeck()` and `getStartingRelic()`. As their names suggest, these are used to define your character's starting deck and starting relic. For now, they're using some existing content as a placeholder. Once you make some cards and a starting relic, you'll have to adjust these. The rest are less important, and well commented. Feel free to read them, and adjust some of them if you want.
 
-# Color
+# Card "Color"
 
-Next you'll need to define the character's color. Each character in Slay the Spire has their own color which is used to determine how their cards look and to organize their cards in the card library. Go to your main mod file and find the `initialize()` method. This is where you'll be adding the color.
+Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a set of images used to render the card. Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. Go to your main mod file and find the `initialize()` method. This is where you'll be adding the color.
 
 ![image](https://user-images.githubusercontent.com/39511935/162569613-1c2d1512-09b8-46a2-87e6-f1c8f8be5034.png)
 
@@ -143,9 +143,9 @@ While you could include the full file path for every image, it's not really nece
 
 This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards)).
 
-### Color (Colour?)
+### Actual Color
 
-The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails. This doesn't affect how the cards themselves look!
+The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails. This doesn't affect how the cards themselves look! For that, you have to modify the images used.
 
 ```java
     private static final Color cardColor = new Color(128f/255f, 128f/255f, 128f/255f, 1f);
@@ -196,11 +196,11 @@ With that, you've added the color. It should look something like
 
 # Adding the Character
 
-The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file.
+The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file and provide a few more images.
 
 ## Images
 
-First, you'll need to define a few more image paths. These are the character select button and portrait images, under `character/select`.
+First, you'll need to define the paths for those images. These are the character select button and portrait images, under `character/select`. This can go around the top of your main mod file.
 
 ```java
     private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
