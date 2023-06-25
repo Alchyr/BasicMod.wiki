@@ -4,7 +4,11 @@ To make things easier, you should download [this set of example assets](https://
 
 The main goal of this tutorial is just for you to have a rough understanding of everything that's necessary, so code and resources are provided and explained, rather than stating what you'll need to make.
 
-After downloading them, extract the files to `resources/yourmod/character`. It should look like this.
+After downloading them, extract the files to `resources/yourmod/character`. In IntelliJ, the resources folder will be below the `java` folder.
+
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/abe7223a-cb85-473f-bbd8-e339ae0671b6)
+
+It should look like this once you've added the files.
 
 ![image](https://user-images.githubusercontent.com/39511935/162574122-08b9edb0-a8c9-4a40-878f-69c2cc3bc859.png)
 
