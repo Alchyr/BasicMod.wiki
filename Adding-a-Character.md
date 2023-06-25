@@ -18,11 +18,11 @@ The character class requires many methods to be filled out, most of which are th
 
 ![image](https://user-images.githubusercontent.com/39511935/162568201-8b51b72e-1c7b-4084-9d79-b2aa924751b2.png)
 
-It should have a few errors; these are intentional. First, is the package.
+It should have a few errors; these are intentional. First, is the package. This may or may not be a problem, depending on how you added the files.
 
 ![image](https://user-images.githubusercontent.com/39511935/162568293-b4c1a875-15db-4c54-90ca-592fc60255af.png)
 
-Since the exact package depends on the mod, it can't be filled out beforehand. Use `Alt+Enter` and select `Set package name` to fix it. (If it is there and there's no error on the line, then you're good to go.)
+If you have this error, press `Alt+Enter` and select `Set package name` to fix it.
 
 Next are some unresolved methods. These are defined in the main mod file, and again would be different depending on the mod.
 
