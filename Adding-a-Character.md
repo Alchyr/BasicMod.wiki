@@ -22,7 +22,7 @@ It should have a few errors; these are intentional. First, is the package. This 
 
 ![image](https://user-images.githubusercontent.com/39511935/162568293-b4c1a875-15db-4c54-90ca-592fc60255af.png)
 
-If you have this error, press `Alt+Enter` and select `Set package name` to fix it.
+If you have this error, press `Alt+Enter` and select `Set package name` to fix it. The package should end up as the first line of the file, matching the location of it in the folder structure.
 
 Next are some unresolved methods. These are defined in the main mod file, and again would be different depending on the mod.
 
