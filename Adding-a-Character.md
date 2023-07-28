@@ -34,7 +34,7 @@ Next are some unresolved methods. These are defined in the main mod file, and ag
 
 Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine.
 
-With this done, the character class itself should be error-free. Right click its name and choose `Refactor`->`Rename` to name it as you desire.
+With this done, the character class itself should be error-free. We'll rename the class later, to make this setup easier (so the class name matches what's shown).
 
 ## Contents
 
@@ -233,7 +233,7 @@ If you don't like where it is, cut it and paste it somewhere else (in the same f
 ```java
     @Override
     public void receiveEditCharacters() {
-        BaseMod.addCharacter(new YourCharacter(),
+        BaseMod.addCharacter(new MyCharacter(),
                 CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT, MyCharacter.Enums.YOUR_CHARACTER);
     }
 ```
