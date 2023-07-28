@@ -241,6 +241,7 @@ If you don't like where it is, cut it and paste it somewhere else (in the same f
 Your character should now be selectable in-game. Test it and make sure everything is working. You'll crash at the end of combat, however, as your character doesn't have enough cards yet.
 
 If it does, congratulations! You've gotten through one of the harder steps of the process.
+Now that it's setup properly, feel free to right click your character class and choose Refactor->Rename to call it whatever you'd like.
 
 ### What Next
 
