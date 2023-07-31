@@ -2,7 +2,7 @@ In addition to the standard `!D!`, `!B!`, and `!M!`, BaseMod supports creating y
 
 
 
-First, decide the "name" for the variable. For this example, `"beep"` will be used.
+First, decide the name for the variable. For this example, `"beep"` will be used.
 
 ## Defining and Using the Variable in Code
 
