@@ -60,35 +60,37 @@ public class MyCard extends BaseCard {
 
 You will have errors until you finish the majority of this process.
 
-### CardInfo
+### Card Info
 
-The first thing to put inside your class will be the card's general information. The id, the rarity, the type, etc. For the `BaseCard` class, this is done using a `CardInfo`.
+The first thing to put inside your class will be the card's general information, starting with the ID. The ID is used to differentiate each card from others, and is used for saving the player's deck along with a variety of other checks. When making a mod, we add a prefix based on the mod's ID to the card's ID. This greatly decreases the likelihood of two different mods having content with the same ID.
 
 ```java
 public class MyCard extends BaseCard {
-    private final static CardInfo cardInfo = new CardInfo(
-            "MyCard", //Card ID. Will be prefixed with mod id, so the final ID will be "modID:MyCard" with whatever your mod's ID is.
-            1, //The card's base cost. -1 is X cost, -2 is no cost for unplayable cards like curses, or Reflex.
+    public static final String ID = makeID("MyCard"); //makeID adds the mod ID, so the final ID will be something like "modID:MyCard"
+```
+
+For naming cards, it's also common to use the class name, like `makeID(MyCard.class.getSimpleName())`. This results in more convenience, as when copying and renaming the class the ID will also be changed.
+
+Next, you'll need the card color, type, rarity, target, and cost. These are all contained in a single `CardInfo` object for the purposes of organization. You don't have to organize things this way; it's just how I prefer to do it. You can also define each value individually, and use them as parameters.
+
+```java
+public class MyCard extends BaseCard {
+    public static final String ID = makeID(MyCard.class.getSimpleName());
+    private static final CardInfo info = new CardInfo(
+            MyCharacter.Enums.CARD_COLOR, //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or something similar for a basegame character color.
             CardType.ATTACK, //The type. ATTACK/SKILL/POWER/CURSE/STATUS
-            CardTarget.ENEMY, //The target. Single target is ENEMY, all enemies is ALL_ENEMY. Look at cards similar to what you want to see what to use.
             CardRarity.COMMON, //Rarity. BASIC is for starting cards, then there's COMMON/UNCOMMON/RARE, and then SPECIAL and CURSE. SPECIAL is for cards you only get from events. Curse is for curses, except for special curses like Curse of the Bell and Necronomicurse.
-            MyCharacter.Enums.CARD_COLOR //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or something similar for a basegame character color.
+            CardTarget.ENEMY, //The target. Single target is ENEMY, all enemies is ALL_ENEMY. Look at cards similar to what you want to see what to use.
+            1 //The card's base cost. -1 is X cost, -2 is no cost for unplayable cards like curses, or Reflex.
     );
 }
 ```
 
-This `CardInfo` object will be used in the card's constructor to set the card up appropriately.
+The `ID` and `cardInfo` will be used in the card's constructor to set the card up appropriately.
 
-Next are a few constants, which will also be used to set up the card.
+Next are a few constants, which will also be used to set up the card. In this example, some constants are defined for damage and block values.
 
 ```java
-    //This is theoretically optional, but you'll want it. The ID is how you refer to the card.
-    //For example, to add a card to the starting deck, you need to use its ID.
-    //With this, you can just use 'MyCard.ID'. Without it, you'd have to type out
-    //'yourModID:MyCard' and make sure you don't make any mistakes, and you'd also have to update it
-    //if you decided to change the card's ID.
-    public static final String ID = makeID(cardInfo.baseId);
-
     //These will be used in the constructor. Technically you can just use the values directly, 
     //but constants at the top of the file are easy to adjust.
     private static final int DAMAGE = 5;
@@ -104,10 +106,10 @@ The constructor of the card is what actually "makes" it. The values you've defin
 
 ```java
     public MyCard() {
-        super(cardInfo); //Pass the cardInfo to the BaseCard constructor.
+        super(ID, info); //Pass the cardInfo to the BaseCard constructor.
 
-        setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it increases when upgraded.
-        setBlock(BLOCK, UPG_BLOCK); //Sets the card's Block and how much it increases when upgraded.
+        setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it changes when upgraded.
+        setBlock(BLOCK, UPG_BLOCK); //Sets the card's Block and how much it changes when upgraded.
     }
 ```
 
@@ -158,19 +160,20 @@ This last part is completely optional. It's technically more efficient, but your
     }
 ```
 
-The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to. If you do include it, make sure to update it if you make new cards by copying your old ones.
+The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (Java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to. If you do include it, make sure to update it if you make new cards by copying your old ones.
 
 # The result
 
 ```java
 public class MyCard extends BaseCard {
-    private final static CardInfo cardInfo = new CardInfo(
-            "MyCard",
-            1,
+    public static final String ID = makeID(MyCard.class.getSimpleName());
+    private static final CardInfo info = new CardInfo(
+            MyCharacter.Enums.CARD_COLOR,
             CardType.ATTACK,
-            CardTarget.ENEMY,
             CardRarity.COMMON,
-            MyCharacter.Enums.CARD_COLOR);
+            CardTarget.ENEMY,
+            1
+    );
 
     public static final String ID = makeID(cardInfo.baseId);
 
@@ -181,7 +184,7 @@ public class MyCard extends BaseCard {
     private static final int UPG_BLOCK = 2;
 
     public MyCard() {
-        super(cardInfo);
+        super(ID, info);
 
         setDamage(DAMAGE, UPG_DAMAGE);
         setBlock(BLOCK, UPG_BLOCK);
@@ -242,7 +245,7 @@ That's no good. To fix this, you'll have to edit the `localization/eng/CardStrin
 }
 ```
 
-It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID is `modID:MyCard`, but that bit is already handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `UPGRADE_DESCRIPTION` and `EXTENDED_DESCRIPTION`, you don't need it for this card.
+It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID includes whatever your mod's ID is, but that bit is handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `UPGRADE_DESCRIPTION` and `EXTENDED_DESCRIPTION`, you don't need it for this card.
 
 ```json
 {
@@ -257,7 +260,7 @@ It's nice to leave the example in for later. Next, edit the copy you've made. Yo
     ]
   },
   "${modID}:MyCard": {
-    "NAME": "My Card",
+    "NAME": "Not Iron Wave",
     "DESCRIPTION": "Gain !B! Block. NL Deal !D! damage."
   }
 }
@@ -275,17 +278,15 @@ Much better.
 
 Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
-`BaseCard` loads images from the resources folder based on their type and id. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
+`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
 
-The 500x380 images should saved as `baseId_p.png`, and then a 50% size (250x190) should be saved as `baseId.png`. The larger image is used when viewing a single card in detail.
+The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
 
 So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
 
 ## Details of the BaseCard class
 
-Most things can be setup in the constructor. This includes cost damage, block, magicNumber, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L100). These handle both the base value and a single upgrade.
-
-For cards that change their description upon upgrade, adjust the constructor from using `super(cardInfo);` to `super(cardInfo, true);`.
+Most things can be setup in the constructor. This includes cost, card variables, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L100). These handle both the base value and a single upgrade.
 
 If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
 
@@ -321,7 +322,7 @@ For basic Strike and Defend cards to work properly with things like Pandora's Bo
 
 ```java
     public Strike() {
-        super(cardInfo);
+        super(ID, info);
         setDamage(DAMAGE, UPG_DAMAGE);
         tags.add(CardTags.STARTER_STRIKE); //This tag marks it as a basic Strike
         tags.add(CardTags.STRIKE); //This tag marks it as a Strike card for the purposes of Perfected Strike and any similar modded effects
