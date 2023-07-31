@@ -121,7 +121,7 @@ Ctrl+Click on `BaseCard` to see everything it offers. For example, to make a car
 
 By default, cards have three number variables for you to use. These are `damage`, `block`, and `magicNumber`. `damage` is used for damage, `block` is used for block, and `magicNumber` is used for anything else that changes on upgrade, like card draw, or number of orbs channeled, or strength gained. These variables each come paired with "base" variables, which are `baseDamage`, `baseBlock`, and `baseMagicNumber`. While cards are in your hand, the `applyPowers` method of AbstractCard is used to calculate their `damage` and `block` based on `baseDamage` and `baseBlock`, applying things like Strength, Dexterity, and Frail. When targeting an enemy with a card, the `calculateCardDamage` method is used instead, which also applies the targeted enemy's effects, such as Vulnerable.
 
-In card text, these numbers are displayed using `!D!` for damage, `!B!` for block, and `!M!` for magicNumber respectively. You can make additional variables if necessary. See [this page](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables) and/or [this example](https://github.com/Gremious/StS-DefaultModBase/blob/master/theDefault/src/main/java/theDefault/variables/DefaultCustomVariable.java).
+In card text, these numbers are displayed using `!D!` for damage, `!B!` for block, and `!M!` for magicNumber respectively. You can make additional variables if necessary. See [this page](Quick Custom Card Variables) for details.
 
 You don't need to use a variable for every number, but it's nice to do so when possible. Using `magicNumber` on your cards instead of fixed numbers allows for more "interesting" interactions with certain other mods.
 
