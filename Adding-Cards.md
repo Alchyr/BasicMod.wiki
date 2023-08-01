@@ -71,12 +71,12 @@ public class MyCard extends BaseCard {
 
 For naming cards, it's also common to use the class name, like `makeID(MyCard.class.getSimpleName())`. This results in more convenience, as when copying and renaming the class the ID will also be changed.
 
-Next, you'll need the card color, type, rarity, target, and cost. These are all contained in a single `CardInfo` object for the purposes of organization. You don't have to organize things this way; it's just how I prefer to do it. You can also define each value individually, and use them as parameters.
+Next, you'll need the card color, type, rarity, target, and cost. These are all contained in a single `CardStats` object for the purposes of organization. You don't have to organize things this way; it's just how I prefer to do it. You can also define each value individually, and use them as parameters.
 
 ```java
 public class MyCard extends BaseCard {
     public static final String ID = makeID(MyCard.class.getSimpleName());
-    private static final CardInfo info = new CardInfo(
+    private static final CardStats info = new CardStats(
             MyCharacter.Enums.CARD_COLOR, //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or something similar for a basegame character color.
             CardType.ATTACK, //The type. ATTACK/SKILL/POWER/CURSE/STATUS
             CardRarity.COMMON, //Rarity. BASIC is for starting cards, then there's COMMON/UNCOMMON/RARE, and then SPECIAL and CURSE. SPECIAL is for cards you only get from events. Curse is for curses, except for special curses like Curse of the Bell and Necronomicurse.
@@ -86,7 +86,7 @@ public class MyCard extends BaseCard {
 }
 ```
 
-The `ID` and `cardInfo` will be used in the card's constructor to set the card up appropriately.
+The `ID` and `info` will be used in the card's constructor to set the card up appropriately.
 
 Next are a few constants, which will also be used to set up the card. In this example, some constants are defined for damage and block values.
 
@@ -106,7 +106,7 @@ The constructor of the card is what actually "makes" it. The values you've defin
 
 ```java
     public MyCard() {
-        super(ID, info); //Pass the cardInfo to the BaseCard constructor.
+        super(ID, info); //Pass the required information to the BaseCard constructor.
 
         setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it changes when upgraded.
         setBlock(BLOCK, UPG_BLOCK); //Sets the card's Block and how much it changes when upgraded.
@@ -167,15 +167,13 @@ The `makeCopy` method makes a new copy of your card. That's all. It's optional b
 ```java
 public class MyCard extends BaseCard {
     public static final String ID = makeID(MyCard.class.getSimpleName());
-    private static final CardInfo info = new CardInfo(
+    private static final CardStats info = new CardStats(
             MyCharacter.Enums.CARD_COLOR,
             CardType.ATTACK,
             CardRarity.COMMON,
             CardTarget.ENEMY,
             1
     );
-
-    public static final String ID = makeID(cardInfo.baseId);
 
     private static final int DAMAGE = 5;
     private static final int UPG_DAMAGE = 2;
