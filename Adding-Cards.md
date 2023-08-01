@@ -1,3 +1,6 @@
+Recent changenote: CardInfo renamed to CardStats
+
+
 Before working on cards, I would recommend making sure you understand the [action queue](https://github.com/Alchyr/BasicMod/wiki/Action-Queue).
 
 ### Registering Your Cards
