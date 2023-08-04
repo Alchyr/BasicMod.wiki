@@ -1,4 +1,4 @@
-If you run into any issues following this tutorial, feel free to ask questions/give feedback to `@Alchyr#3696` in the #modding-technical channel of the Slay the Spire discord.
+If you run into any issues following this tutorial, feel free to ask questions/give feedback to `@alchyr` in the #modding-technical channel of the Slay the Spire discord.
 
 ### Setup (Start Here)
 
