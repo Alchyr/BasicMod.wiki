@@ -109,13 +109,11 @@ The two really important ones are `getStartingDeck()` and `getStartingRelic()`. 
 
 # Card "Color"
 
-Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a set of images used to render the card. Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. Go to your main mod file and find the `initialize()` method. This is where you'll be adding the color.
-
-![image](https://user-images.githubusercontent.com/39511935/162569613-1c2d1512-09b8-46a2-87e6-f1c8f8be5034.png)
+Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a set of images used to render the card. Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. This will be defined in the main mod file.
 
 ### Images
 
-The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. I recommend placing these file paths in your main mod file.
+The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. I recommend placing these file paths in your main mod file, since this is where you'll be using them.
 
 As an example of how these are defined (you don't have to do it yourself): to define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
 
@@ -156,7 +154,9 @@ The parameters are all numbers between 0 and 1. Most color pickers will give you
 
 ### Calling the method
 
-Back to the `initialize()` method.
+Go to your main mod file and find the `initialize()` method. This is where you'll actually be adding the color.
+
+![image](https://user-images.githubusercontent.com/39511935/162569613-1c2d1512-09b8-46a2-87e6-f1c8f8be5034.png)
 
 The first parameter is the `CardColor` enum. This is defined in the example character class, which is why you had to do that first.
 
