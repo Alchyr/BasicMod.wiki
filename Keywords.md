@@ -18,10 +18,10 @@ In `Keywords.json`:
   },
 ```
 
-In card text: `"Gain 1 Strength. NL Next turn, gain 1 ${modID}:World."`
+In card text: `"Gain 1 Strength. NL Next turn, gain 1 ${modID}:Hello."`
 
-In a relic: `"At the start of each combat, gain #b1 #yStrength and #b1 #y${modID}:World."` (Numbers are also colored blue in relics and powers.)
+In a relic: `"At the start of each combat, gain #b1 #yStrength and #b1 #y${modID}:Hello."` (Numbers are also colored blue in relics and powers.)
 
-In a power: `"At the start of each turn, gain #b1 #yStrength and #b1 #yWorld."`
+In a power: `"At the start of each turn, gain #b1 #yStrength and #b1 #yHello."`
 
 Since the keywords in a power description aren't detected, you just write what you want the player to see.
