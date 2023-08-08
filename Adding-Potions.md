@@ -61,7 +61,7 @@ public class MyPotion extends BasePotion {
 }
 ```
 
-First, you'll need to define the relic's ID.
+First, you'll need to define the potion's ID.
 
 ```java
 public class MyPotion extends BasePotion {
