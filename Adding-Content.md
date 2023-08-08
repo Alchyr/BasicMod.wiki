@@ -26,6 +26,8 @@ The single slightly different case is keywords, where the prefix will always be 
 
 ## More Specific
 
+Feel free to delete any of the `Base____` classes if you're 100% confident you're not going to be using them.
+
 If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
 
 If you want to just add content to existing characters, just go straight to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
