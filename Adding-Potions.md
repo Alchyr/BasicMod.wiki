@@ -47,6 +47,8 @@ You may need to use `Alt+Enter` to import some classes. Any potions you make sho
 
 If you make potions that don't extend the `BasePotion` class, they will not be registered by this AutoAdd. You can register them manually with `BaseMod.addPotion` or set up AutoAdd differently.
 
+The `BasePotion` class has a lot of code to simplify the potion creation process. If looking at other potions as examples, look primarily at their constructors and `use` methods.
+
 ## Making Potions
 
 The first step is to make a new class in the `potions` package.
