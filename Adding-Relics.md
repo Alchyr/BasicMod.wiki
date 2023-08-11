@@ -221,7 +221,7 @@ You should now be able to test the relic, though it won't have an image. [A full
 
 ## Adding an Image
 
-A relic has up to 3 images, but only one of them is required. The outline image is strongly recommended for character-specific relics.
+A relic has up to 3 images, but only one of them is required. The outline image is strongly recommended, especially for character-specific relics. Without them the relics tend to look a bit mismatched stylistically.
 
 The example filenames here are based on a relic with `private static final String NAME = "MyRelic";`.
 
