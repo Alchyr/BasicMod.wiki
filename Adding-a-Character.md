@@ -198,8 +198,6 @@ With that, you've added the color. It should look something like
 
 The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file and provide a few more images.
 
-## Images
-
 First, you'll need to define the paths for those images. These are the character select button and portrait images, under `character/select`. This can go around the top of your main mod file.
 
 ```java
