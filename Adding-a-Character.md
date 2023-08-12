@@ -14,7 +14,7 @@ It should look like this once you've added the files.
 
 # The Character Class
 
-The first step for making your character is to make the file for your character's class. I recommend creating a separate package for it first. Be sure you're not still in the resources folder.
+The first step for making your character is to make the file for your character's class. I recommend creating a new `character` package in your mod's package for it first. Be sure you're not still in the resources folder.
 
 ![image](https://user-images.githubusercontent.com/39511935/162566369-27ed6246-5f10-402e-a147-3e312de8276f.png)
 
