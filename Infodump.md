@@ -4,9 +4,9 @@ This page is for smaller chunks of information that are helpful but where an ind
 
 ## Card Type
 
-Any card that deals damage to an enemy and is affected by damage modifiers should be an attack. If a card is affected by damage modifiers and is not an attack, that results in strange interactions with relics like Pen Nib.
+Any card that has effects when used that are affected by damage modifiers (Strength, Weakness) should be an attack. If a card is affected by damage modifiers and is not an attack or triggers on something other than being played, that results in strange interactions with relics like Pen Nib, and is not recommended.
 
-If a card gives the player a long-term benefit for the combat or run, it should likely be a power. Especially if it applies a power to the player. If it has to target an enemy, it's a Skill.
+If a card gives the player a long-term benefit for the combat or run, it should likely be a Power. Especially if it applies a power to the player. If it has to target an enemy, it's a Skill.
 
 Permanent card with negative effects: Curse.
 
