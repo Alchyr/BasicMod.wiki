@@ -147,7 +147,7 @@ Choose it. In the window appears, just leave it as-is and click `Ok`.
 This should create two empty methods inside the class, `getDescription` and `use`.
 
 
-**PAGE INCOMPLETE**
+**PAGE INCOMPLETE** - The remainder are very concise explanations.
 
 
 ## Text
