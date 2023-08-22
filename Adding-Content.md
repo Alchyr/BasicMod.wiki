@@ -6,7 +6,7 @@ For in-IntelliJ decompiling, double-tap shift and click the check box to enable 
 
 For other mods, a large portion of them are available on github, though it make take some searching to find them. You can also try asking in the `#modding-technical` channel of the Slay the Spire Discord server.
 
-For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), [StSLib](https://github.com/kiooeht/StSLib/wiki), and [libGDX](https://libgdx.com/wiki/) wikis.
+For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), and [StSLib](https://github.com/kiooeht/StSLib/wiki) wikis.
 
 The BaseMod wiki explains how to add various types of content using the hooks it provides, along with other features that you may find helpful for the content you're trying to create. I would recommend this one first.
 
@@ -14,9 +14,9 @@ The ModTheSpire wiki explains patching, which will be necessary for more complic
 
 StSLib provides some commonly-used features, mainly for cards and relics.
 
-libGDX is the framework used by Slay the Spire. This wiki can help you understand how the game works, along with having useful lower-level information.
+There's also the wiki for [libGDX](https://libgdx.com/wiki/), the framework used by Slay the Spire. This wiki can help you understand how the game works, along with having useful lower-level information. You probably won't need this for making a mod, though.
 
-If you know what you want to make but can't find the information you need, I would recommend going to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and asking around in the #modding-technical channel.
+If you know what you want to make but can't find the information you need, I would recommend going to the [Slay the Spire discord](https://discord.com/invite/slaythespire) and asking around in the `#modding-technical` channel.
 
 ## Mod-Prefixed IDs
 
