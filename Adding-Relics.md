@@ -225,7 +225,7 @@ A relic has up to 3 images, but only one of them is required. The outline image 
 
 The example filenames here are based on a relic with `private static final String NAME = "MyRelic";`.
 
-First is the base relic image. This is a 128x128 image, but only the center 64x64 area should be used. You can find an example template in the `relics` folder of the resources. The image for your relic should be named `MyRelic.png`.
+First is the base relic image. This is a 128x128 image, but only the center 64x64 area should be used. You can find an example template in the `images/relics` folder of the resources. The image for your relic should be named `MyRelic.png`.
 
 Next is the large relic image. This is just a 256x256 (twice the size) version of the base relic image. You can make this one first, and then scale it down to create the base relic image. This one should use the same name, but it should go in the `relics/large` folder.
 
