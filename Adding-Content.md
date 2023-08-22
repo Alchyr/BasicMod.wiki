@@ -4,7 +4,7 @@ For most things you'll make, there will be something similar in the base game or
 
 For in-IntelliJ decompiling, double-tap shift and click the check box to enable `Include non-project items`. You can tap shift 4 times to accomplish the same thing. Then just search for whatever you want to look at and open it. You can also `Ctrl+Click` on things to view their definition, but this doesn't work in decompiled code. If you really want to explore the game's code and not just view specific pieces, I would recommend going with an external decompiler.
 
-For other mods, a large portion of them are available on github, though it make take some searching to find them. You can also try asking in the #modding-technical channel of the Slay the Spire Discord server.
+For other mods, a large portion of them are available on github, though it make take some searching to find them. You can also try asking in the `#modding-technical` channel of the Slay the Spire Discord server.
 
 For references, the most useful will likely be the [BaseMod](https://github.com/daviscook477/BaseMod/wiki), [ModTheSpire](https://github.com/kiooeht/ModTheSpire/wiki), [StSLib](https://github.com/kiooeht/StSLib/wiki), and [libGDX](https://libgdx.com/wiki/) wikis.
 
