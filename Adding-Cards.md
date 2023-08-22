@@ -219,7 +219,15 @@ In the case of your card, the ID is your mod's ID followed the card's ID, with a
 
 # Card Text
 
-That's no good. To fix this, you'll have to edit the `localization/eng/CardStrings.json` file. Take the contents, and make a quick copy (not including the outer brackets).
+You probably want your card to actually have a name and description. To fix this, you'll have to edit the `localization/eng/CardStrings.json` file. Take the contents starting from 
+`"${modID}:ExampleCard": {`
+and ending at
+```json
+      "Blizzard is a good example for this."
+    ]
+  } <<< this one specifically. There's another one after this, you don't want to copy it.
+```
+and make a copy.
 
 ```json
 {
@@ -232,7 +240,7 @@ That's no good. To fix this, you'll have to edit the `localization/eng/CardStrin
       "If you need to use it for stuff.",
       "Blizzard is a good example for this."
     ]
-  }
+  },
   "${modID}:ExampleCard": {
     "NAME": "Name",
     "DESCRIPTION": "Description.",
@@ -279,7 +287,7 @@ Much better.
 
 Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
-`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/cards/curse/Illness.png`.
+`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/images/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/images/cards/skill/Illness.png`. Because Curse and Status cards use the same image shape as Skills, they will just use the Skills folder.
 
 The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
 
@@ -287,7 +295,7 @@ So, take the image you've made and put it in the correct location. Make sure you
 
 ## Details of the BaseCard class
 
-Most things can be setup in the constructor. This includes cost, card variables, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L100). These handle both the base value and a single upgrade.
+Most things can be setup in the constructor. This includes cost, card variables, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L91). These handle both the base value and a single upgrade.
 
 If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
 
@@ -307,7 +315,7 @@ The general appearance of a card (everything besides the card-specific image) is
 
 ### Types
 
-* Attack: Use this *only* if you card deals damage that's affected by damage modifiers *when* the card is played. If it works differently, you'll end up with weird interactions with relics like Pen Nib, or powers like Vigor.
+* Attack: Use this *only* if you card has an effect that's affected by damage modifiers *when* the card is played. If it works differently, you'll end up with weird interactions with relics like Pen Nib, or powers like Vigor.
 * Power: Generally for cards that apply a permanent buff. Removed from combat on play.
 * Skill: Anything else.
 
