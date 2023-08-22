@@ -28,8 +28,8 @@ The single slightly different case is keywords, where the prefix will always be 
 
 Feel free to delete any of the `Base____` classes if you're 100% confident you're not going to be using them.
 
-If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+If you plan on making a character, start from [Adding a Character](https://github.com/Alchyr/BasicMod/wiki/Adding-a-character) and then move on to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and [Potions]((https://github.com/Alchyr/BasicMod/wiki/Adding-Potions)).
 
-If you want to just add content to existing characters, just go straight to [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards) and [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics).
+If you want to just add content to existing characters, just go straight to whichever relevant page for the type of content you want to add.
 
-If you're making something else, you'll probably need a lot more than a short tutorial can give you. You can find documentation for various types of projects elsewhere, but as previously mentioned, the easiest way to find out what you need will be to look at mods that do something similar- and to find those, the easiest way will probably again be #modding-technical.
+If you're making something else entirely, you'll probably need a lot more than a short tutorial can give you. You can find documentation for various types of projects elsewhere, but as previously mentioned, the easiest way to find out what you need will be to look at mods that do something similar- and to find those, the easiest way will probably again be `#modding-technical`.
