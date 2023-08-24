@@ -146,11 +146,9 @@ Choose it. In the window appears, just leave it as-is and click `Ok`.
 
 This should create two empty methods inside the class, `getDescription` and `use`.
 
-
-**PAGE INCOMPLETE** - The remainder are very concise explanations.
-
-
 ## Text
+
+The text for potions is loaded from `PotionStrings.json`, and accessed using the `DESCRIPTIONS` array. You can use this method, defining the text in parts:
 
 ```json
   "${modID}:MyPotion": {
@@ -162,6 +160,8 @@ This should create two empty methods inside the class, `getDescription` and `use
   }
 ```
 
+And then put the description together in the `getDescription` method. `#b` is used to color the number that will be added there blue.
+
 ```java
     @Override
     public String getDescription() {
@@ -169,12 +169,15 @@ This should create two empty methods inside the class, `getDescription` and `use
     }
 ```
 
-Slay the Spire tends to construct descriptions using string concatenation like this, but you can also use the `String.format` method. In this case, you would use `%d` in the potion's description text for where the number should go.
+Slay the Spire tends to put descriptions together like this, but you can also use the `String.format` method. In this case, you would use `%d` in the potion's description text for where the number should go.
 
 ```json
+  "${modID}:MyPotion": {
+    "NAME": "Some Kind of Potion",
     "DESCRIPTIONS": [
       "Gain #b%d #yStrength."
     ]
+  }
 ```
 
 Then in `getDescription`, you would use `String.format`.
@@ -188,12 +191,13 @@ Then in `getDescription`, you would use `String.format`.
 
 ## Functionality
 
+In the `use` method, you queue actions to do whatever you want the potion to do. In this case, gaining Strength. Since this potion doesn't target an enemy, `target` is unused.
+
 ```java
     @Override
     public void use(AbstractCreature target) {
         if (AbstractDungeon.getCurrRoom().phase == AbstractRoom.RoomPhase.COMBAT) {
-            target = AbstractDungeon.player; //This potion just gives Strength to yourself. You don't need to use target if you don't want to.
-            addToBot(new ApplyPowerAction(target, AbstractDungeon.player, new StrengthPower(target, potency), potency));
+            addToBot(new ApplyPowerAction(AbstractDungeon.player, AbstractDungeon.player, new StrengthPower(target, potency), potency));
         }
     }
 ```
