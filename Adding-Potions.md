@@ -197,7 +197,7 @@ In the `use` method, you queue actions to do whatever you want the potion to do.
     @Override
     public void use(AbstractCreature target) {
         if (AbstractDungeon.getCurrRoom().phase == AbstractRoom.RoomPhase.COMBAT) {
-            addToBot(new ApplyPowerAction(AbstractDungeon.player, AbstractDungeon.player, new StrengthPower(target, potency), potency));
+            addToBot(new ApplyPowerAction(AbstractDungeon.player, AbstractDungeon.player, new StrengthPower(AbstractDungeon.player, potency), potency));
         }
     }
 ```
@@ -206,8 +206,18 @@ The in-combat check `if (AbstractDungeon.getCurrRoom().phase == AbstractRoom.Roo
 
 ## Additional Tooltips
 
-Potions do not generate keyword tooltips on their own. If required, override the `getAdditionalTips` method.
+Potions do not generate keyword tooltips on their own. If you need them (or any other additional tooltip), override the `addAdditionalTips` method and add the tooltips to the "tips" `ArrayList`.
+
+```java
+    @Override
+    public void addAdditionalTips() {
+        //Adding a tooltip for Strength
+        this.tips.add(new PowerTip(TipHelper.capitalize(GameDictionary.STRENGTH.NAMES[0]), GameDictionary.keywords.get(GameDictionary.STRENGTH.NAMES[0])));
+    }
+```
+
+When Slay the Spire starts and loads its localization, it stores most of its keyword text in the GameDictionary class. If you want to get some text from one of your custom keywords, [this is how I recommend doing it for BasicMod](https://github.com/Alchyr/BasicMod/wiki/Infodump#saving-keyword-text).
 
 ## Custom Appearance
 
-Utilize the `set____Img` methods.
+Utilize the `setLiquidImg`/`setHybridImg`/`setSpotsImg` methods, along with `TextureLoader.getTexture`. Use methods like `imagePath` (defined in the main mod file) to create the path to the image in your resource files.
