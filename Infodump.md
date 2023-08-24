@@ -30,3 +30,51 @@ In terms of functionality, only ENEMY and SELF_AND_ENEMY are different from the 
 ## @Override
 
 You'll probably see the `@Override` annotation in front of quite a few methods in your code. What does `@Override` do? Nothing at all- your code will work exactly the same whether it's there or not. `@Override` isn't there for the code, it's there for you. When a method has the `@Override` annotation, that tells the compiler that you're trying to override a method. If a method has the annotation but doesn't override anything, the compiler will give you an error to let you know that there's something wrong.
+
+---
+
+### Saving Keyword Text
+
+On occasion, you may want to have easy access to the text of your keywords, such as for adding tooltips for potions. To do this, you can add an `ID` to your keywords, and then save them when they are loaded.
+
+ex. in `Keywords.json`:
+
+```json
+  {
+    "ID": "bloink",
+    "PROPER_NAME": "Bloink",
+    "NAMES": [
+      "bloink"
+    ],
+    "DESCRIPTION": "Does something."
+  }
+```
+
+The purpose of the `ID` field is to have a consistent identification that won't be changed when translated. When keywords are registered, the keywords with an ID defined will be saved in the `keywords` Map in your main mod file. (as of latest version.)
+
+The `registerKeyword` method in your main mod file should look like this.
+
+```java
+    private void registerKeyword(KeywordInfo info) {
+        BaseMod.addKeyword(modID.toLowerCase(), info.PROPER_NAME, info.NAMES, info.DESCRIPTION);
+        if (info.ID != null)
+        {
+            keywords.put(info.ID, info);
+        }
+    }```
+
+If it does not (an older version of BasicMod), you can modify it to match. You'll just need to add `public static final Map<String, KeywordInfo> keywords = new HashMap<>();` to the main mod file, along with updating the `registerKeyword` method.
+
+```java
+    private static String getLangString()
+    {
+        return Settings.language.name().toLowerCase();
+    }
+    private static final String defaultLanguage = "eng";
+
+    public static final Map<String, KeywordInfo> keywords = new HashMap<>();
+```
+
+After doing this, you should be able to access any keywords you add an ID to using `MainModFile.keywords.get("keywordID")`. In this example, `.get("bloink")`.
+
+The main relevant information if you're creating a tooltip will be `.PROPER_NAME` and `.DESCRIPTION`.
