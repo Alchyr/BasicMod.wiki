@@ -12,7 +12,7 @@ Installation instructions are also on that page. You (probably) don't need any o
 
 ![](https://i.imgur.com/JAGlX81.png)
 
-_Do not clone or fork unless you really want to go through the hassle of changing git things later._
+_Do not clone or fork unless you really want to go through the hassle of changing git things later if you want to upload it to your own separate repository._
 
 Unzip wherever you want to keep all your modding files. I **highly** recommend creating a dedicated folder for modding, as well as an individual folder within it for each mod you create.
 
