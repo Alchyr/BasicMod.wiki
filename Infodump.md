@@ -61,7 +61,8 @@ The `registerKeyword` method in your main mod file should look like this.
         {
             keywords.put(info.ID, info);
         }
-    }```
+    }
+```
 
 If it does not (an older version of BasicMod), you can modify it to match. You'll just need to add `public static final Map<String, KeywordInfo> keywords = new HashMap<>();` to the main mod file, along with updating the `registerKeyword` method.
 
