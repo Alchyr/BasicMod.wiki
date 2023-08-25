@@ -79,3 +79,5 @@ If it does not (an older version of BasicMod), you can modify it to match. You'l
 After doing this, you should be able to access any keywords you add an ID to using `MainModFile.keywords.get("keywordID")`. In this example, `.get("bloink")`.
 
 The main relevant information if you're creating a tooltip will be `.PROPER_NAME` and `.DESCRIPTION`.
+
+`tips.add(new PowerTip(MainModFile.keywords.get("bloink").PROPER_NAME, MainModFile.keywords.get("bloink").DESCRIPTION));`
