@@ -16,7 +16,7 @@ If you run into any issues following this tutorial, feel free to ask questions/g
 * [Adding Cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards)
 * [Adding Relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics)
 * [Adding Potions](https://github.com/Alchyr/BasicMod/wiki/Adding-Potions)
-* [Powers](https://github.com/Alchyr/BasicMod/wiki/Powers)
+* [Powers](https://github.com/Alchyr/BasicMod/wiki/Powers-(Buffs))
 
 ***
 
