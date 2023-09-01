@@ -71,7 +71,7 @@ Clicking it will make your changes actually take effect. If you do not see this 
 
 # Setting project JDK
 
-This step is necessary so that the IDE knows what version of Java your project is intended to use. Which in this case, is `1.8`.
+This step is necessary to make sure the IDE knows what version of Java your project is intended to use, which in this case, is `1.8`. It starts on a default setting, which may not be correct.
 
 ![](https://i.imgur.com/tjbjpIz.png)
 
