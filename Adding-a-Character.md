@@ -279,7 +279,10 @@ To just use a static image:
                     }
                 });
         
-        img = TextureLoader.getTexture(characterPath("image.png")); //Set img to an image of your choice.
+        initializeClass(characterPath("image.png"),
+                SHOULDER_2,
+                SHOULDER_1,
+                CORPSE,
 ```
 
 This example loads `resources/yourmod/images/character/image.png` as the character image.
