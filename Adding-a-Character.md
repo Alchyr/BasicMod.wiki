@@ -267,6 +267,24 @@ These are the big energy orb in the bottom left and the animation of your charac
 
 For the animation, you can view [this page](https://github.com/daviscook477/BaseMod/wiki/Custom-Character-Animations) for details on what kind of animations you can use.
 
+To just use a static image:
+
+```java
+        super(NAMES[0], Enums.YOUR_CHARACTER,
+                new CustomEnergyOrb(null, null, null), //Energy Orb
+                new AbstractAnimation() { //Change the animation line to this.
+                    @Override
+                    public Type type() {
+                        return Type.NONE; //A NONE animation results in img being used instead.
+                    }
+                });
+        
+        img = TextureLoader.getTexture(characterPath("image.png")); //Set img to an image of your choice.
+```
+
+This example loads `resources/yourmod/images/character/image.png` as the character image.
+
+
 ### Orb
 
 For the orb, there's much less framework.
