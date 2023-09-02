@@ -141,6 +141,14 @@ While you could include the full file path for every image, it's not really nece
 
 This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards)).
 
+```java
+    private static final String resourcesFolder = "yourmod";
+
+    private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
+    private static final String BG_ATTACK_P = characterPath("cardback/bg_attack_p.png");
+    //etc.
+```
+
 ### Actual Color
 
 The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails. This doesn't affect how the cards themselves look! For that, you have to modify the images used.
