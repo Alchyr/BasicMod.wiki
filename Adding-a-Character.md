@@ -170,15 +170,9 @@ The first parameter is the `CardColor` enum. This is defined in the example char
 
 ![image](https://user-images.githubusercontent.com/39511935/162573167-fa61f6d0-b687-4470-9510-638c6ece3166.png)
 
-Next comes the actual color.
+The next parameter is the actual color that you defined, the `cardColor` variable. You can call the method with multiple colors to set a bunch of specific variables, but only one of them actually does anything, so just using one color is fine.
 
-```java
-        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, );
-```
-
-You can call the method with a larger number of colors to set a bunch of specific variables, but only one of them actually does anything, so calling it with one color is fine.
-
-Next are all the images.
+Following `cardColor` will be all the images. It should look like this:
 
 ```java
         BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, 
@@ -189,7 +183,7 @@ Next are all the images.
 
 First are the regular images, then the `_P` images, which are twice as large and used when viewing a single card in the detailed view (known as SingleCardView in code). Then there's `SMALL_ORB`, which is used to display the energy icon in card text, such as `Gain [E] [E] .`
 
-With that, you've added the color. It should look something like
+With that, you've added the color. Including where it's defined, it should look similar to this.
 
 ```java
     public static void initialize() {
