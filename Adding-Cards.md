@@ -286,7 +286,7 @@ Most things can be setup in the constructor. This includes cost, card variables,
 
 A list of all methods for constructor use:
 
-```java
+```
 setDamage
 setBlock
 setMagic
