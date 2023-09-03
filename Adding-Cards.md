@@ -284,6 +284,20 @@ So, take the image you've made and put it in the correct location. Make sure you
 
 Most things can be setup in the constructor. This includes cost, card variables, Ethereal, Exhaust, Innate, and Retain. You can find the methods for doing this [near the top of the class](https://github.com/Alchyr/BasicMod/blob/master/src/main/java/basicmod/cards/BaseCard.java#L91). These handle both the base value and a single upgrade.
 
+A list of all methods for constructor use:
+
+```java
+setDamage
+setBlock
+setMagic
+setCustomVar (see the "Quick Custom Card Variables" page)
+setCostUpgrade (the cost to upgrade to, not how much to change it by)
+setExhaust
+setEthereal
+setInnate
+setSelfRetain
+```
+
 If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
 
 ### [AbstractCard documentation](AbstractCard)
