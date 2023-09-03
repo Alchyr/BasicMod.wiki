@@ -118,7 +118,7 @@ The constructor of the card is what actually "makes" it. The values you've defin
 
 `setDamage` and `setBlock` are methods provided by `BaseCard`. Normally, you would need to set `baseDamage = DAMAGE;` and `baseBlock = BLOCK`, then override the `upgrade` method to handle adjusting these values correctly when the card is upgraded. `BaseCard` handles upgrade code for you, so all you have to do is set this information up in the constructor.
 
-Ctrl+Click on `BaseCard` to see everything it offers. For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
+Ctrl+Click on `BaseCard` to see everything it offers, or find the details [here at the bottom of this page](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#details-of-the-basecard-class). For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
 
 # How Cards Work
 
