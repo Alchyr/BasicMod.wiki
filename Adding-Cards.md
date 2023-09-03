@@ -152,19 +152,6 @@ There are three types of damage in the game. `NORMAL`, `THORNS`, and `HP_LOSS`. 
 
 Finally, the last parameter of `DamageAction` is an `AttackEffect`. This is just the visual/sound effect that will be used for the damage. This supports a number of basic effects that are used for the majority of attacks. For fancier effects, `AttackEffect.NONE` is used and visual/sound effects are added separately. See `Bludgeon` for an example of this.
 
-## makeCopy
-
-This last part is completely optional. It's technically more efficient, but your mod will work perfectly fine whether you include this in your cards or not.
-
-```java
-    @Override
-    public AbstractCard makeCopy() {
-        return new MyCard();
-    }
-```
-
-The `makeCopy` method makes a new copy of your card. That's all. It's optional because `CustomCard` utilizes Reflection (Java stuff) to do this automatically, but it's a bit less efficient. Include it if you want, or don't if you don't want to. If you do include it, make sure to update it if you make new cards by copying your old ones.
-
 # The result
 
 ```java
