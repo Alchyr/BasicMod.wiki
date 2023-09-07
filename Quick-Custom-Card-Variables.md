@@ -19,7 +19,7 @@ In the constructor of a card that extends `BaseCard`, you can use the `setCustom
 
 To use the variable later, use `customVar("beep")` to get the value of the variable.
 
-If you want your variable to have some special calculations applied to it, such as being increased by certain buffs, you can use the `setVarCalculation` method.
+If you want your variable to have some special calculations applied to it, such as being increased by certain buffs, you can use the `setVarCalculation` method or the other overloads of `setCustomVar`.
 
 ```java
         setCustomVar("beep", 6, 3); //Setting a custom variable with a base value of 6, increased by 3 on upgrade
@@ -29,6 +29,10 @@ If you want your variable to have some special calculations applied to it, such 
             }
             return base; //Otherwise, just the original value.
         });
+
+        setCustomVar("damage2", VariableType.DAMAGE, 10, 5); //A variable that will be calculated as damage.
+        //Options are DAMAGE, BLOCK, and MAGIC. This constructor is generally not useful for the MAGIC type as this just applies no calculation.
+        //You can also add extra calculation to be done before and/or after the chosen calculation type, to mimic effects like Heavy Blade.
 ```
 
 This will result in the value obtained using `customVar("beep")` being modified.
