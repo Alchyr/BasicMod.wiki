@@ -119,13 +119,13 @@ As an example of how these are defined (you don't have to do it yourself): to de
 
 ![image](https://user-images.githubusercontent.com/39511935/162574310-2ff026a1-1db8-48ed-b4af-8317d9f39bb3.png)
 
-In the left sidebar, expand the `resources` folder and find `resources/yourmod/character/cardback`. This folder contains the images you need. For the file `bg_attack.png`, the full path would be `yourmod/character/cardback/bg_attack.png`. You don't have to worry about the `resources/` part, it doesn't exist once your mod is packaged.
+In the left sidebar, expand the `resources` folder and find `resources/yourmod/images/character/cardback`. This folder contains the images you need. For the file `bg_attack.png`, the full path would be `yourmod/images/character/cardback/bg_attack.png`. You don't have to worry about the `resources/` part, it doesn't exist once your mod is packaged.
 
 ```java
-private static final String BG_ATTACK = "yourmod/character/cardback/bg_attack.png";
+private static final String BG_ATTACK = "yourmod/images/character/cardback/bg_attack.png";
 ```
 
-While you could include the full file path for every image, it's not really necessary since the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/character/`, reducing the necessary repetition. So, you can just copy and paste this chunk of constants.
+While you could include the full file path for every image, it's not really necessary since the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/images/character/`, reducing the necessary repetition. So, you can just copy and paste this chunk of constants.
 
 ```java
     private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
