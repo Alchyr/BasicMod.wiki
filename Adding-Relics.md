@@ -217,7 +217,7 @@ Then in `getUpdatedDescription`, you would use `String.format`.
 
 You should now be able to test the relic, though it won't have an image. [A full explanation of how relic text should be formatted will be at the end.](#relic-descriptions)
 
-![image](https://user-images.githubusercontent.com/39511935/164274071-49422873-461d-4dcd-af2e-88d1da3138c5.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/31330731-d7cb-4011-b354-f46717a19244)
 
 ## Adding an Image
 
