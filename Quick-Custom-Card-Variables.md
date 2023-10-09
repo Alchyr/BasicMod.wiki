@@ -59,3 +59,9 @@ The variable is used in card text similarly to `!D!` or `!M!`; it will be an ID 
     "DESCRIPTION": "Deal !D! damage. NL Enemy loses !${modID}:beep! HP. Byrds lose twice as much."
   }
 ```
+
+## Extras
+
+After setting a custom variable, you can use `colorCustomVar` to change the color the number will be rendered in.
+
+The normal colors for card text are `Settings.CREAM_COLOR`, `Settings.GREEN_TEXT_COLOR`, and `Settings.RED_TEXT_COLOR`. `cpy()` does not need to be used on the colors used in this method.
