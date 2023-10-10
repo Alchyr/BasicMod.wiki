@@ -38,7 +38,7 @@ If `isMultiDamage` is set to true, the variable will also be calculated for each
 ```
 
 This will result in the value obtained using `customVar("beep")` being modified.
-For convenience, you can use the `calculateVarAsDamage` and `calculateVarAsBlock` methods to quickly have your variable be calculated like `damage` and `block` are. The only exception is that AOE damage isn't supported, as calculating AOE damage requires storing the result in an array. The variable works like `magicNumber` by default, not modified by anything.
+For convenience, you can use the `calculateVarAsDamage` and `calculateVarAsBlock` methods to quickly have your variable be calculated like `damage` and `block` are. The variable works like `magicNumber` by default, not modified by anything.
 
 ```java
     @Override
