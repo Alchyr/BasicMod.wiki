@@ -220,4 +220,6 @@ When Slay the Spire starts and loads its localization, it stores most of its key
 
 ## Custom Appearance
 
-Utilize the `setLiquidImg`/`setHybridImg`/`setSpotsImg` methods, along with `TextureLoader.getTexture`. Use methods like `imagePath` (defined in the main mod file) to create the path to the image in your resource files.
+Utilize the `setContainerImg`/`setOutlineImg`/`setLiquidImg`/`setHybridImg`/`setSpotsImg` methods, along with `TextureLoader.getTexture`. Use methods like `imagePath` (defined in the main mod file) to create the path to the image in your resource files.
+
+Images are rendered in the order `outlineImg`, `liquidImg`, `hybridImg`, `spotsImg`, `containerImg`. `liquidImg`, `hybridImg`, and `spotsImg` are rendered in the provided colors, if those colors are not null. `containerImg` will appear the same as the original image. These images are expected to be 64x64.
