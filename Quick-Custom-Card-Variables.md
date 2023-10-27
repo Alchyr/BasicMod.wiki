@@ -21,7 +21,7 @@ To use the variable later, use `customVar("beep")` to get the value of the varia
 
 If you want your variable to have some special calculations applied to it, such as being increased by certain buffs, you can use the `setVarCalculation` method or the other overloads of `setCustomVar`.
 
-If `isMultiDamage` is set to true, the variable will also be calculated for each individual enemy and stored in an array based on the enemy's index in the `AbstractDungeon.getMonsters().monsters` group, similar to `multiDamage`. This can be accessed using `customVarMulti("variable key")`. (Added September 19 2023, if using an earlier version you may not have this feature.)
+If `isMultiDamage` is set to true, the variable will also be calculated for each individual enemy and stored in an array, similar to `multiDamage`. This can be accessed using `customVarMulti("variable key")`. This includes non-damage variables. (Added September 19 2023, if using an earlier version you may not have this feature.)
 
 ```java
         setCustomVar("beep", 6, 3); //Setting a custom variable with a base value of 6, increased by 3 on upgrade
