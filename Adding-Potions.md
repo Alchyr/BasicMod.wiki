@@ -67,7 +67,7 @@ First, you'll need to define the potion's ID.
 
 ```java
 public class MyPotion extends BasePotion {
-    private static final String ID = makeID("MyPotion");
+    public static final String ID = makeID("MyPotion");
 
 }
 ```
