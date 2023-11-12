@@ -36,7 +36,7 @@ You can find a bit more explanation of AutoAdd in the pages for adding cards and
                 .any(BasePotion.class, (info, potion) -> { //Run this code for any classes that extend this class
                     //These three null parameters are colors.
                     //If they're not null, they'll overwrite whatever color is set in the potions themselves.
-                    //This is because setting colors to whatever you want in the potion itself wasn't possible before.
+                    //This is an old feature added before having potions determine their own color was possible.
                     BaseMod.addPotion(potion.getClass(), null, null, null, potion.ID, potion.playerClass);
                     //playerClass will make a potion character-specific. By default, it's null and will do nothing.
                 });
