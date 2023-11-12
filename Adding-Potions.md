@@ -225,3 +225,9 @@ Utilize the `setContainerImg`/`setOutlineImg`/`setLiquidImg`/`setHybridImg`/`set
 Images are rendered in the order `outlineImg`, `liquidImg`, `hybridImg`, `spotsImg`, `containerImg`. `liquidImg`, `hybridImg`, and `spotsImg` are rendered in the provided colors, if those colors are not null. `containerImg` will appear the same as the original image. These images are expected to be 64x64.
 
 To use a fixed image, you can pass null for `hybridColor` and `spotsColor`, use a blank image for `liquidImg`, and then set `containerImg` to the desired appearance. You should also set `outlineImg` to an outline of that appearance.
+
+## Additional Details
+
+### Sacred Bark
+
+If your potion uses potency, Sacred Bark will work with no additional changes. If your potion does not use potency, you can manually check for Sacred Bark if you want or just don't if doubling the effect doesn't make sense.
