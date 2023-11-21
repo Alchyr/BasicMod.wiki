@@ -126,7 +126,7 @@ If you want the potion to be only for a specific character, add
     }
 ```
 
-to the constructor. This would make this potion exclusive to the Ironclad.
+to the constructor. This would make this potion exclusive to the Ironclad (note that this is set up through the AutoAdd checking this field; normally you have to set the character when registering the potion instead).
 
 If your potion is going to be thrown at an enemy, set `isThrown = true;` and `targetRequired = true;`. If it's just thrown but doesn't need a target (eg. Explosive Potion) just set `isThrown` to true.
 
