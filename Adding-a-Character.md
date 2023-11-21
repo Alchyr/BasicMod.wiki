@@ -80,6 +80,8 @@ You should also adjust the rest of the contents of `CharacterStrings.json`.
 
 These are the file paths to some of the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `Ctrl+Click` the `characterPath` method to see how it creates the file path.
 
+### Enums
+
 ```java
     public static class Enums {
         //These are used to identify your character, as well as your character's card color.
