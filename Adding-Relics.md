@@ -172,7 +172,7 @@ To see how to give the player Strength, you can look at quite a few options, lik
     }
 ```
 
-The relic is now functional and will give the player 10 Strength whenever they play a card.
+This will cause the relic to give the player the specified amount of Strength whenever they play a card.
 
 ## Text
 
