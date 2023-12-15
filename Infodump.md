@@ -50,7 +50,7 @@ ex. in `Keywords.json`:
   }
 ```
 
-The purpose of the `ID` field is to have a consistent identification that won't be changed when translated. When keywords are registered, the keywords with an ID defined will be saved in the `keywords` Map in your main mod file. (as of latest version.)
+The purpose of the `ID` field is to have a consistent identification that won't be changed when translated. When keywords are registered, the keywords with an ID defined will be saved in the `keywords` Map in your main mod file.
 
 The `registerKeyword` method in your main mod file should look like this.
 
@@ -65,16 +65,6 @@ The `registerKeyword` method in your main mod file should look like this.
 ```
 
 If it does not (an older version of BasicMod), you can modify it to match. You'll just need to add `public static final Map<String, KeywordInfo> keywords = new HashMap<>();` to the main mod file, along with updating the `registerKeyword` method.
-
-```java
-    private static String getLangString()
-    {
-        return Settings.language.name().toLowerCase();
-    }
-    private static final String defaultLanguage = "eng";
-
-    public static final Map<String, KeywordInfo> keywords = new HashMap<>();
-```
 
 After doing this, you should be able to access any keywords you add an ID to using `MainModFile.keywords.get("keywordID")`. In this example, `.get("bloink")`.
 
