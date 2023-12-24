@@ -67,7 +67,7 @@ If you look at the `resources/localization/eng/CharacterStrings.json` file, you 
 
 This is the identifier for the text that follows. Adjust "CharacterID" in both places to be whatever you'd like your character to be called. If you were making the Ironclad, you would have
 
-`private static final String ID = makeID("Ironclad");` and `"${modID}:Ironclad": {`.
+`private static final String ID = makeID("Ironclad");` in the character class and `"${modID}:Ironclad": {` in the json.
 
 You should also adjust the rest of the contents of `CharacterStrings.json`.
 
