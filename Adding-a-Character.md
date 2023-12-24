@@ -28,11 +28,11 @@ It should have a few errors; these are intentional. First, is the package. This 
 
 If you have this error, press `Alt+Enter` and select `Set package name` to fix it. The package should end up as the first line of the file, matching the location of it in the folder structure.
 
-Next are some unresolved methods. These are defined in the main mod file, and again would be different depending on the mod.
+Next are some unresolved methods. These are defined in the main mod file, and so they aren't imported as the specifics would depend on the mod's package.
 
 ![image](https://user-images.githubusercontent.com/39511935/162568368-167bceb9-c28b-405d-ae25-e8325288113b.png)
 
-Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine.
+Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine. This should include the `characterPath` and `makeID` methods.
 
 With this done, the character class itself should be error-free. We'll rename the class later, to make this setup easier (so the class name matches what's shown).
 
