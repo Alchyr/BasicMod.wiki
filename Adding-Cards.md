@@ -274,7 +274,7 @@ Much better.
 
 Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
-`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/images/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/images/cards/skill/Illness.png`. Because Curse and Status cards use the same image shape as Skills, they will just use the Skills folder.
+`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/images/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/images/cards/curse/Illness.png`.
 
 The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
 
