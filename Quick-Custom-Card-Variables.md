@@ -27,8 +27,16 @@ If `isMultiDamage` is set to true, the variable will also be calculated for each
         setCustomVar("beep", 6, 3); //Setting a custom variable with a base value of 6, increased by 3 on upgrade
         setVarCalculation("beep", (m, base)->{ //For the "beep" variable, given some monster target and the base value:
             if (m instanceof Byrd) {
-                return base * 2; //Double it if targeting a Byrd
+                base *= 2; //Double it if targeting a Byrd
             }
+            /* Some extra examples:
+            AbstractPower p = AbstractDungeon.player.getPower(DexterityPower.POWER_ID);
+            if (p != null) base += p.amount; //Increased damage by player's dexterity
+            
+            p = m.getPower(WeakPower.POWER_ID);
+            if (p != null) base += p.amount; //Increased damage by the target's weak
+            */
+
             return base; //Otherwise, just the original value.
         });
 
