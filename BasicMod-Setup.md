@@ -10,7 +10,7 @@ The `pom.xml` file is the key to your project. It contains information such as t
 
 Starting from the top:
 
-![image](https://user-images.githubusercontent.com/39511935/232288941-b4aa9084-4830-4f30-bf75-de216cbbc526.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/0a8bac51-0ee9-4638-ae1a-5fb28ab3af63)
 
 `modID` is the ID of your mod. It should (hopefully) be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`.**
 
