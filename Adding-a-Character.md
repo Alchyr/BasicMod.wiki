@@ -245,6 +245,8 @@ Your character should now be selectable in-game. Test it and make sure everythin
 If it does, congratulations! You've gotten through one of the harder steps of the process.
 Now that it's setup properly, feel free to right click your character class and choose Refactor->Rename to call it whatever you'd like.
 
+Note that you will crash at the end of combats for now (more details below).
+
 ### What Next
 
 From here, all that's left is adding more content like [cards](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards), [relics](https://github.com/Alchyr/BasicMod/wiki/Adding-Relics), and maybe some potions. And of course, all the details like the visuals (see below for more details on that). If you're feeling extra creative, maybe some events? It's up to you.
