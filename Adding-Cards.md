@@ -310,7 +310,7 @@ If you're not sure how to do something, look at a base game card that does what 
 
 ## Card Appearance
 
-The general appearance of a card (everything besides the card-specific image) is based on the card's color. If you're using a custom color, you can change this by adjusting the images in the `cardback` folder. `energy_orb.png` is the orb on the top left of the card where cost is displayed. `energy_orb_p.png` is the same, but when viewing a single card in the larger view. `small_orb.png` is used in card text to represent energy. The various `bg_` images are the backgrounds for the various card types, with the `_p` versions for portrait (single card) view. Note that all cards other than attacks and powers use the skill background (curses, statuses).
+The general appearance of a card (everything besides the card-specific image) is based on the card's color enum value. If you're using a custom color, you can change this by adjusting the images in the `cardback` folder. Changing the name/color variables in the player class will have no effect on the appearance. `energy_orb.png` is the orb on the top left of the card where cost is displayed. `energy_orb_p.png` is the same, but when viewing a single card in the larger view. `small_orb.png` is used in card text to represent energy. The various `bg_` images are the backgrounds for the various card types, with the `_p` versions for portrait (single card) view. Note that all cards other than attacks and powers use the skill background (curses, statuses).
 
 ## Commonly Required Information
 
