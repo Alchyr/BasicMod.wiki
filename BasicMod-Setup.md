@@ -98,7 +98,7 @@ With this, setup is almost done. All that's left is to rename some of the code p
 
 Start by expanding the folders in the left sidebar.
 
-![](https://i.imgur.com/857mivB.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/bf6c4a4e-5e5a-4929-ae5e-946b5ce287de)
 
 Right click the `basicmod` package (under `java`), and choose `Refactor`->`Rename...`
 
