@@ -12,7 +12,7 @@ Starting from the top:
 
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/0a8bac51-0ee9-4638-ae1a-5fb28ab3af63)
 
-`modID` is the ID of your mod. It should be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`; they will cause problems if you do.** This should be the only place you need to set the mod ID. In `.json` files, `${modID}` will be replaced by your actual mod ID by Maven, when you package your mod. In code, `makeID` should be used (you will see this later).
+`modID` is the ID of your mod. It should be unique to your mod to avoid any unintended interactions with other mods. **Avoid putting any spaces in your `modID`; they will cause problems if you do.** This should be the only place you need to set the mod ID. In the localization files, `${modID}` will be replaced by your actual mod ID by Maven, when you package your mod. In code, `makeID` should be used (you will see this later).
 
 You can set the `modID` and `author` at this time.
 
