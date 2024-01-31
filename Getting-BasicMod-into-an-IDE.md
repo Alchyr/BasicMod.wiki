@@ -30,6 +30,7 @@ Open it. This will give you a popup saying that `pom.xml is a project file. Woul
 
 Choose `Open as Project`. It may also ask if you trust the project. Hopefully you do.
 After a brief period of importing, you should have something like this. The README may or may not be open.
+(Note: IntelliJ has released a new UI update, so things may look different. However, the general placement of things is mostly the same.)
 
 ![](https://i.imgur.com/kcLAmzg.png)
 
