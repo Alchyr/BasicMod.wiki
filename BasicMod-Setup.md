@@ -106,7 +106,7 @@ Make sure you're changing the package (folder), and not any of the Java files th
 
 ![](https://i.imgur.com/xbyKSzb.png)
 
-Doing so should give you the warning below or something similar. If you don't see this, you're probably renaming the resources folder and not the one under `java`. Make sure to choose `In Whole Project` or `All Directories`. It should change the name in three places; the code package, the resources folder, and the `resourcesFolder` String defined in the main mod file (`BasicMod`).
+Doing so should give you the warning below or something similar. If you don't see this, you're probably renaming the resources folder and not the one under `java`. Make sure to choose `In Whole Project`/`All Directories` (depending on IntelliJ setup). It should change the name of the code package (folder under `java` that you should be right clicking) and the name of the folder under `resources`.
 
 ![](https://i.imgur.com/QeCpku6.png)
 
