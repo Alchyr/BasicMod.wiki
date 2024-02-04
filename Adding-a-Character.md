@@ -144,11 +144,9 @@ While you could include the full file path for every image, it's not really nece
 This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards)).
 
 ```java
-    private static final String resourcesFolder = "yourmod";
-
-    private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
-    private static final String BG_ATTACK_P = characterPath("cardback/bg_attack_p.png");
-    //etc.
+    //Add the new stuff below these lines.
+    private static final String resourcesFolder = checkResourcesPath();
+    public static final Logger logger = LogManager.getLogger(modID); //Used to output to the console.
 ```
 
 ### Actual Color
@@ -202,7 +200,7 @@ With that, you've added the color. Including where it's defined, it should look 
 
 The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file and provide a few more images.
 
-First, you'll need to define the paths for those images. These are the character select button and portrait images, under `character/select`. This can go around the top of your main mod file.
+First, you'll need to define the paths for those images. These are the character select button and portrait images, under `character/select`. These can go right next to all the card images in the main mod file.
 
 ```java
     private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
