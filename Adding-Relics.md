@@ -114,7 +114,7 @@ public class MyRelic extends BaseRelic {
 }
 ```
 
-This example is using the constructor for a character-specific relic. The third parameter is the card color of the character the relic is for. For an Ironclad only relic, it would be `AbstractCard.CardColor.RED`. If you want to make a general relic, just omit that parameter. In this case, it would look like:
+This example is using the constructor for a character-specific relic. The third parameter is the card color of the character the relic is for. For an Ironclad only relic, it would be `AbstractCard.CardColor.RED`. If you aren't making a relic for a specific character, just omit that parameter. In that case, it would look like:
 
 `super(ID, NAME, RARITY, SOUND);`
 
