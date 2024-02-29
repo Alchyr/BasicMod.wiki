@@ -317,4 +317,14 @@ https://github.com/Alchyr/sumireko/blob/master/src/main/java/sumireko/patches/En
 
 https://github.com/Alchyr/sumireko/blob/master/src/main/java/sumireko/character/Sumireko.java#L220
 
+### Heart Kill Cutscene
+
+To change this from the default Ironclad cutscene, override the `getCutscenePanels` method in your player class.
+
+[An example. The `glow_fade` can be ignored, as that is specific to this example.](https://github.com/erasels/PackmasterCharacter/blob/main/src/main/java/thePackmaster/ThePackmaster.java#L424)
+
+It should return a list of `CutscenePanel`, each of which has one image and an optional sound effect to play when that image appears. The images should be 1920x1200, placed to fit within the cutscene border. [Example images](https://github.com/erasels/PackmasterCharacter/tree/main/src/main/resources/anniv5Resources/images/ending)
+
+
+
 If you've read all the comments and still have questions, go to the #modding-technical channel in the Slay the Spire discord.
