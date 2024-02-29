@@ -183,7 +183,7 @@ Following `cardColor` will be all the images. It should look like this:
 
 First are the regular images, then the `_P` images, which are twice as large and used when viewing a single card in the detailed view (known as SingleCardView in code). Then there's `SMALL_ORB`, which is used to display the energy icon in card text, such as `Gain [E] [E] .`
 
-With that, you've added the color. Including where it's defined, it should look similar to this.
+With that, you've added the color. Including where it's defined, it should look similar to this (`MyMod` and `MyCharacter` are what should be different).
 
 ```java
     public static void initialize() {
@@ -233,8 +233,7 @@ If you don't like where it is, cut it and paste it somewhere else (in the same f
 ```java
     @Override
     public void receiveEditCharacters() {
-        BaseMod.addCharacter(new MyCharacter(),
-                CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT, MyCharacter.Enums.YOUR_CHARACTER);
+        BaseMod.addCharacter(new MyCharacter(), CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT);
     }
 ```
 
@@ -292,7 +291,7 @@ This example loads `resources/yourmod/images/character/image.png` as the charact
 
 ### Orb
 
-For the orb, there's much less framework.
+For the energy orb, there's much less framework.
 
 `CustomOrb` is the default energy orb for custom players. You can give it an array of images along with numbers representing their rotation speed, and it'll render those images on top of each other spinning at those speeds. `orbVfxPath` is the file for an image that will expand out and fade when the player gains energy.
 
