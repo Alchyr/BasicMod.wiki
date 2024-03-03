@@ -295,7 +295,11 @@ setInnate
 setSelfRetain
 ```
 
-If a card can be upgraded multiple times or has some other unique change on upgrade that requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java)
+### Upgrades
+
+While you can override the `upgrade` method and use the same method as basegame cards, the `upgrade` method of `BaseCard` will handle almost everything you could need. Just setting their upgrade values using the `set____` methods in the constructor will be enough. The upgrade description will be used if one is provided in the card strings.
+
+If a card can be upgraded multiple times or has some other unique change on upgrade that isn't supported by the `set` methods and requires overriding the `upgrade` method, make sure to call `super.upgrade()` if you don't intend to fully change the upgrade behavior. [An example of overriding `upgrade` to add a tag to the card.](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/Cards/Basic/Defend.java#L44) [An example of an infinite upgrade attack.](https://github.com/Alchyr/ExampleMod/blob/master/src/main/java/examplemod/cards/examples/InfiniteUpgradeAttack.java) Completely overriding and handling the upgrades yourself is also an option.
 
 ### [AbstractCard documentation](AbstractCard)
 
