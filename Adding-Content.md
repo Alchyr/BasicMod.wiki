@@ -32,7 +32,7 @@ When you give `BaseCard` a card name, it automatically adds your mod ID as a pre
 
 Related:
 [Keywords](https://github.com/Alchyr/BasicMod/wiki/Keywords)
-[Card Descriptions](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#card-descriptions).
+[Card Descriptions](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#card-descriptions)
 
 ## More Specific
 
