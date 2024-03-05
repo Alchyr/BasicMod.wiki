@@ -1,4 +1,4 @@
-In addition to the standard `!D!`, `!B!`, and `!M!`, BaseMod supports creating your own [custom dynamic variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables). BasicMod is set up to allow quick and easy creation of these variables without manually creating classes for them.
+In addition to the standard `!D!`, `!B!`, and `!M!` used to display card values in their text, BaseMod supports creating your own [custom dynamic variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables). BasicMod is set up to allow quick and easy creation of these variables without manually creating classes for them.
 
 
 
