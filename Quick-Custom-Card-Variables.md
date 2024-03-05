@@ -17,11 +17,11 @@ In the constructor of a card that extends `BaseCard`, you can use the `setCustom
     }
 ```
 
-To use the variable later, use `customVar("beep")` to get the value of the variable.
+To get the variable current value in the `use` method or elsewhere, use `customVar("beep")`.
 
 If you want your variable to have some special calculations applied to it, such as being increased by certain buffs, you can use the `setVarCalculation` method or the other overloads of `setCustomVar`.
 
-If `isMultiDamage` is set to true, the variable will also be calculated for each individual enemy and stored in an array, similar to `multiDamage`. This can be accessed using `customVarMulti("variable key")`. This includes non-damage variables. (Added September 19 2023, if using an earlier version you may not have this feature.)
+If `isMultiDamage` is set to true on a card, the variable will also be calculated for each individual enemy and stored in an array, similar to `multiDamage`. This can be accessed using `customVarMulti("variable key")`. This includes non-damage variables.
 
 ```java
         setCustomVar("beep", 6, 3); //Setting a custom variable with a base value of 6, increased by 3 on upgrade
@@ -33,7 +33,7 @@ If `isMultiDamage` is set to true, the variable will also be calculated for each
             AbstractPower p = AbstractDungeon.player.getPower(DexterityPower.POWER_ID);
             if (p != null) base += p.amount; //Increased damage by player's dexterity
             
-            p = m.getPower(WeakPower.POWER_ID);
+            p = m != null ? m.getPower(WeakPower.POWER_ID) : null; //The monster will be null when not actively targeting an enemy.
             if (p != null) base += p.amount; //Increased damage by the target's weak
             */
 
@@ -46,7 +46,6 @@ If `isMultiDamage` is set to true, the variable will also be calculated for each
 ```
 
 This will result in the value obtained using `customVar("beep")` being modified.
-For convenience, you can use the `calculateVarAsDamage` and `calculateVarAsBlock` methods to quickly have your variable be calculated like `damage` and `block` are. The variable works like `magicNumber` by default, not modified by anything.
 
 ```java
     @Override
