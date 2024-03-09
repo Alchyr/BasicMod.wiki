@@ -1,3 +1,5 @@
+Some documentation of the AbstractCard class.
+
 # Fields
 
 * type - The card's type, including ATTACK, SKILL, POWER, STATUS, and CURSE. Generally should be read from but not changed outside of a card's constructor.
