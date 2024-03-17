@@ -5,6 +5,7 @@ To do so, you'll first learn how it's done in general, and then how to make it e
 ## Packaging and Testing Your Mod
 
 At the top right of your IDE, there should be a tab labeled `Maven`. If it isn't there, click on `View`->`Tool Windows`->`Maven`.
+(New IntelliJ UI: A button at the top of the right sidebar with an `m` symbol.)
 
 ![image](https://user-images.githubusercontent.com/39511935/162560645-c1e2fbb2-6a52-4ba6-a5b9-3f02a949676f.png)
 
