@@ -297,7 +297,11 @@ For the energy orb, there's much less framework.
 
 These images should be 128x128, except for the vfx image which should be 256x256. You can find an example of using this in DefaultMod: [files](https://github.com/Gremious/StS-DefaultModBase/tree/master/theDefault/src/main/resources/theDefaultResources/images/char/defaultCharacter/orb), [setup](https://github.com/Gremious/StS-DefaultModBase/blob/master/theDefault/src/main/java/theDefault/characters/TheDefault.java#L85)
 
-You don't have to use CustomOrb, though. You can make your own class that `implements EnergyOrbInterface` and do anything you want with it. No detailed instructions here, since what you do at that point is up to your own creativity. Note that if you aren't using CustomOrb, you **must** override this method in your character class.
+You don't have to use CustomOrb, though. You can make your own class that `implements EnergyOrbInterface` and do anything you want with it. No detailed instructions here, since what you do at that point is up to your own creativity. 
+
+[Example](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/UI/AstrologerOrb.java)
+
+Note that if you aren't using CustomOrb, you **must** override this method in your character class.
 
 https://github.com/daviscook477/BaseMod/blob/1a8a344ecfde07613d29f39ff52b380cf50196f9/mod/src/main/java/basemod/abstracts/CustomPlayer.java#L156
 
