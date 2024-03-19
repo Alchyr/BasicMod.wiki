@@ -95,7 +95,7 @@ These are the file paths to some of the images used by the character. If you put
     }
 ```
 
-These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally it is not possible to add on to. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#card-appearance).
+These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally it is not possible to add on to. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
 
 Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
 
@@ -111,7 +111,7 @@ The two really important ones are `getStartingDeck()` and `getStartingRelic()`. 
 
 # Card "Color"
 
-Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a set of images used to render the card. Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. This will be defined in the main mod file.
+Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a [set of images used to render the card](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards). Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. This will be defined in the main mod file.
 
 ### Images
 
