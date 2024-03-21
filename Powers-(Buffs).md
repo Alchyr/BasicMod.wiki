@@ -5,7 +5,7 @@ All powers extend from the `AbstractPower` class. The `BasePower` class extends 
 An example of a power that increases the damage of attacks (basically Strength):
 
 ```java
-public class NotStrengthPower extends BasePower implements CloneablePowerInterface {
+public class NotStrengthPower extends BasePower {
     public static final String POWER_ID = makeID("NotStrength");
     private static final AbstractPower.PowerType TYPE = AbstractPower.PowerType.BUFF;
     private static final boolean TURN_BASED = false;
@@ -25,12 +25,6 @@ public class NotStrengthPower extends BasePower implements CloneablePowerInterfa
 
     public void updateDescription() {
         this.description = DESCRIPTIONS[0] + amount + DESCRIPTIONS[1];
-    }
-
-    //Optional, for CloneablePowerInterface.
-    @Override
-    public AbstractPower makeCopy() {
-        return new NotStrengthPower(owner, amount);
     }
 }
 ```
