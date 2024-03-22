@@ -64,7 +64,7 @@ The base game generally does all its descriptions in parts like this, and puttin
 
 ### Icon
 
-`BasePower` loads its images from the `modid/images/powers` folder in resources. For this example power with the ID being `makeID("NotStrength")`, you would need an ~28x28 image at `modid/images/powers/NotStrength.png`, and an optional ~84x84 higher resolution version at `modid/images/powers/large/NotStrength.png`. The large version is used for an image flash vfx that occurs when a power is applied. If it is not provided, it will just scale up the lower resolution version, which can look quite pixelated. The sizes of these images don't have to be exact. A 32x32 image with an empty margin is around the size you want. For 28x28 there's almost no margin.
+`BasePower` loads its images from the `modid/images/powers` folder in resources. For this example power with the ID being `makeID("NotStrength")`, you would need an ~30x30 image at `modid/images/powers/NotStrength.png`, and an optional ~84x84 higher resolution version at `modid/images/powers/large/NotStrength.png`. The large version is used for an image flash vfx that occurs when a power is applied. If it is not provided, it will just scale up the lower resolution version, which can look quite pixelated. The sizes of these images don't have to be exact. A 32x32 image with an empty margin is around the size you want for the icon. The filled space should be around 28x28.
 
 If you want to check the power (using AbstractDungeon.player.getPower/hasPower), use the `POWER_ID` field. Typing the ID yourself is prone to errors and also wouldn't be changed if you adjusted the power's ID later.
 
