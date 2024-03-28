@@ -25,7 +25,7 @@ If `isMultiDamage` is set to true on a card, the variable will also be calculate
 
 ```java
         setCustomVar("beep", 6, 3); //Setting a custom variable with a base value of 6, increased by 3 on upgrade
-        setVarCalculation("beep", (m, base)->{ //For the "beep" variable, given some monster target and the base value:
+        setVarCalculation("beep", (card, m, base)->{ //For the "beep" variable, given some monster target and the base value:
             if (m instanceof Byrd) {
                 base *= 2; //Double it if targeting a Byrd
             }
@@ -43,6 +43,23 @@ If `isMultiDamage` is set to true on a card, the variable will also be calculate
         setCustomVar("damage2", VariableType.DAMAGE, 10, 5); //A variable that will be calculated as damage.
         //Options are DAMAGE, BLOCK, and MAGIC. This constructor is generally not useful for the MAGIC type as this just applies no calculation.
         //You can also add extra calculation to be done before and/or after the chosen calculation type, to mimic effects like Heavy Blade.
+        /*
+        setCustomVar("heavyblade", VariableType.DAMAGE, 6, 3,
+                (card, m, val)->{ //Pre-damage calc
+                    AbstractPower strength = AbstractDungeon.player.getPower(StrengthPower.POWER_ID);
+                    if (strength != null) {
+                        strength.amount *= card.magicNumber;
+                    }
+                    return val;
+                },
+                (card, m, val)->{ //Post-damage calc
+                    AbstractPower strength = AbstractDungeon.player.getPower(StrengthPower.POWER_ID);
+                    if (strength != null) {
+                        strength.amount /= card.magicNumber;
+                    }
+                    return val;
+                });
+        */
 ```
 
 This will result in the value obtained using `customVar("beep")` being modified.
