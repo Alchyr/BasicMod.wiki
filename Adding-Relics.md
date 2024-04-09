@@ -89,11 +89,11 @@ public class MyRelic extends BaseRelic {
 
 Every relic has to have a unique ID. By adding a prefix based on the mod id to your relic's name, it greatly reduces the likelihood of issues with other mods having relics with the same ID. Since the ID is used in various places, such as to define the player's starting relic, having the ID as a public constant is useful.
 
-I recommend always having the name and ID defined as constants, but for these next two it's fine to just use them directly in the constructor. They're defined here to make it easier to explain what they're for.
+I recommend always having the name and ID defined as constants, as they're useful to reference elsewhere, but for `RARITY` and `SOUND` it's fine to just use them directly in the constructor instead of defining them as constants. They're defined here to make it easier to explain what they're for.
 
-`RARITY` is the relic's rarity. 
+`RARITY` is the relic's rarity:
 
-`RelicTier.STARTER` is for starting relics. `COMMON`, `UNCOMMON`, and `RARE` are self-explanatory. `SHOP` relics can only be obtained from the third relic slot in a shop, which is always a `SHOP` relic. `BOSS` is for boss relics. `SPECIAL` is for relics that are only obtained from events/cannot be normally obtained. 
+`RelicTier.STARTER` is for starting relics. `COMMON`, `UNCOMMON`, and `RARE` are self-explanatory. `SHOP` relics can only be obtained from the third relic slot in a shop, which is always a `SHOP` relic. `BOSS` is for relics found in the boss chest. `SPECIAL` is for relics that are only obtained from events/cannot be normally obtained. 
 
 `SOUND` is the sound played when the relic is picked up/clicked. The names somewhat describe the sound, so just use whichever is most fitting for your relic.
 
