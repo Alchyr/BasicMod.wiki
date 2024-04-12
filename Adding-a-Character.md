@@ -228,7 +228,7 @@ This will make an empty method.
     }
 ```
 
-If you don't like where it is, cut it and paste it somewhere else (in the same file). In this method, you need to register your character using the method `BaseMod.addCharacter`. The necessary parameters are an instance of your class, the button image file path, the portrait image file path, and the character enum.
+If you don't like where it is, cut it and paste it somewhere else (in the same file). In this method, you need to register your character using the method `BaseMod.addCharacter`. The necessary parameters are an instance of your class, the button image file path, and the portrait image file path.
 
 ```java
     @Override
