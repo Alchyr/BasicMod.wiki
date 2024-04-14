@@ -22,19 +22,19 @@ The character class requires many methods to be filled out, most of which are th
 
 ![image](https://user-images.githubusercontent.com/39511935/162568201-8b51b72e-1c7b-4084-9d79-b2aa924751b2.png)
 
-It should have a few errors; these are intentional. First, is the package. This may or may not be a problem, depending on how you added the files.
+It should have a few errors; these are intentional. First, is the package. If you don't see this error, that just means IntelliJ fixed it already.
 
 ![image](https://user-images.githubusercontent.com/39511935/162568293-b4c1a875-15db-4c54-90ca-592fc60255af.png)
 
 If you have this error, press `Alt+Enter` and select `Set package name` to fix it. The package should end up as the first line of the file, matching the location of it in the folder structure.
 
-Next are some unresolved methods. These are defined in the main mod file, and so they aren't imported as the specifics would depend on the mod's package.
+Next are some unresolved methods. These are defined in the main mod file, and weren't set up to be imported ahead of time as the specifics would change depending on what you've named your mod.
 
-![image](https://user-images.githubusercontent.com/39511935/162568368-167bceb9-c28b-405d-ae25-e8325288113b.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/b2ad1031-5294-4849-9a7f-4af9d508501f)
 
 Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine. This should include the `characterPath` and `makeID` methods.
 
-With this done, the character class itself should be error-free. We'll rename the class later, to make this setup easier (so the class name matches what's shown).
+With this done, the character class itself should be error-free. I suggest renaming the class later, to make this setup easier (so the class name matches what's shown in the tutorial).
 
 ## Contents
 
@@ -54,9 +54,10 @@ For the majority of characters, max HP is the only value that is adjusted. These
 ```java
     //Strings
     private static final String ID = makeID("CharacterID"); //This should match whatever you have in the CharacterStrings.json file
-    private static final CharacterStrings characterStrings = CardCrawlGame.languagePack.getCharacterString(ID);
-    private static final String[] NAMES = characterStrings.NAMES;
-    private static final String[] TEXT = characterStrings.TEXT;
+    private static String getName() { return CardCrawlGame.languagePack.getCharacterString(ID).NAMES[0]; }
+    private final CharacterStrings characterStrings = CardCrawlGame.languagePack.getCharacterString(ID);
+    private final String[] NAMES = characterStrings.NAMES;
+    private final String[] TEXT = characterStrings.TEXT;
 ```
 
 This is the text information required for the character, which is loaded from localization files. The first two lines perform that loading process.
@@ -72,13 +73,19 @@ This is the identifier for the text that follows. Adjust "CharacterID" in both p
 You should also adjust the rest of the contents of `CharacterStrings.json`.
 
 ```java
-    //Image file paths
+    //Character select images
+    private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
+    private static final String CHAR_SELECT_PORTRAIT = characterPath("select/portrait.png");
+
+    //In-game images
     private static final String SHOULDER_1 = characterPath("shoulder.png"); //Shoulder 1 and 2 are used at rest sites.
     private static final String SHOULDER_2 = characterPath("shoulder2.png");
     private static final String CORPSE = characterPath("corpse.png"); //Corpse is when you die.
+
+    etc, more images
 ```
 
-These are the file paths to some of the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `Ctrl+Click` the `characterPath` method to see how it creates the file path.
+These are the file paths to the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `Ctrl+Click` the `characterPath` method to see how it creates the file path. Changing the appearance of your character's cards and many other bits will require changing these images, which should exist under `resources` in the left sidebar at `resources/yourmod/images/character/`.
 
 ### Enums
 
@@ -95,9 +102,25 @@ These are the file paths to some of the images used by the character. If you put
     }
 ```
 
-These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally it is not possible to add on to. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
+These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally cannot be modified. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
 
 Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
+
+```
+    //Methods that will be used in the main mod file
+    public static void registerColor() {
+        BaseMod.addColor(Enums.CARD_COLOR, cardColor,
+                BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB,
+                BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
+                SMALL_ORB);
+    }
+
+    public static void registerCharacter() {
+        BaseMod.addCharacter(new MyCharacter(), CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT);
+    }
+```
+
+These methods will be used in the main mod file to perform the actual registration of the card color and character class with BaseMod. They don't need to be modified.
 
 ### Constructor
 
@@ -111,105 +134,21 @@ The two really important ones are `getStartingDeck()` and `getStartingRelic()`. 
 
 # Card "Color"
 
-Next you'll need to define the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a [set of images used to render the card](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards). Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. This will be defined in the main mod file.
-
-### Images
-
-The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. 
-
-These should be defined in your main mod file. If you want to place them elsewhere, *do not* place them in the character class directly, as this will cause the class to be loaded too early, resulting in errors.
-
-As an example of how these are defined (you don't have to do it yourself): to define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
-
-![image](https://user-images.githubusercontent.com/39511935/162574310-2ff026a1-1db8-48ed-b4af-8317d9f39bb3.png)
-
-In the left sidebar, expand the `resources` folder and find `resources/yourmod/images/character/cardback`. This folder contains the images you need. For the file `bg_attack.png`, the full path would be `yourmod/images/character/cardback/bg_attack.png`. You don't have to worry about the `resources/` part, it doesn't exist once your mod is packaged.
-
-```java
-private static final String BG_ATTACK = "yourmod/images/character/cardback/bg_attack.png";
-```
-
-While you could include the full file path for every image, it's not really necessary since the paths for these images are all almost the same. That's why you use methods to shorten it, like in the character template. The `characterPath` method takes a String and adds on `yourmod/images/character/`, reducing the necessary repetition. So, you can just copy and paste this chunk of constants.
-
-```java
-    private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
-    private static final String BG_ATTACK_P = characterPath("cardback/bg_attack_p.png");
-    private static final String BG_SKILL = characterPath("cardback/bg_skill.png");
-    private static final String BG_SKILL_P = characterPath("cardback/bg_skill_p.png");
-    private static final String BG_POWER = characterPath("cardback/bg_power.png");
-    private static final String BG_POWER_P = characterPath("cardback/bg_power_p.png");
-    private static final String ENERGY_ORB = characterPath("cardback/energy_orb.png");
-    private static final String ENERGY_ORB_P = characterPath("cardback/energy_orb_p.png");
-    private static final String SMALL_ORB = characterPath("cardback/small_orb.png");
-```
-
-This goes around the top of the main mod class (the one with `@SpireInitializer`) next to the other stuff defined with `static` at the top. These images are what determine the appearance of cards of this color (more details about this [below](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards)).
-
-```java
-    //Add the new stuff below these lines.
-    private static final String resourcesFolder = checkResourcesPath();
-    public static final Logger logger = LogManager.getLogger(modID); //Used to output to the console.
-```
-
-### Actual Color
-
-The last thing you need is a color, as in a red-green-blue kind of color. Pick a color that seems fitting for your character, and define it as such. Make sure you import the `com.badlogic.gdx.graphics` kind of Color, and not the `java.awt` or `org.lwjgl.util` Color. This is used for coloring a few things that depend on the character, such as the character's compendium tab, and card trails. This doesn't affect how the cards themselves look! For that, you have to modify the images used.
-
-```java
-    private static final Color cardColor = new Color(128f/255f, 128f/255f, 128f/255f, 1f);
-    //red, green, blue, alpha. alpha is transparency, which should just be 1.
-```
-
-The parameters are all numbers between 0 and 1. Most color pickers will give you a hex code and rgb (red/green/blue) values based on 255. This example divides by 255 to adjust those rgb values appropriately. The `f` after each number simply means that it's a `float` value (has decimals) and not an `int` value (doesn't have decimals).
-
-### Calling the method
+Next you'll need to register the character's cards' color. This isn't an actual color, just a categorization to define how they look. Each card color is defined by a [set of images used to render the card](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards). Every card in Slay the Spire is connected to a "color", such as Colorless, Curse, and the colors for each individual character. This registration is done in the main mod file.
 
 Go to your main mod file and find the `initialize()` method. This is where you'll actually be adding the color.
 
-![image](https://user-images.githubusercontent.com/39511935/162569613-1c2d1512-09b8-46a2-87e6-f1c8f8be5034.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/92e183bd-4fd4-4595-ab1a-ac46cb50bb49)
 
-The first parameter is the `CardColor` enum. This is defined in the example character class, which is why you had to do that first.
+You'll be calling the `registerColor` method, which is pre-defined in the character class for convenience.
 
-![image](https://user-images.githubusercontent.com/39511935/162573167-fa61f6d0-b687-4470-9510-638c6ece3166.png)
-
-The next parameter is the actual color that you defined, the `cardColor` variable. You can call the method with multiple colors to set a bunch of specific variables, but only one of them actually does anything, so just using one color is fine.
-
-Following `cardColor` will be all the images. It should look like this:
-
-```java
-        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor, 
-                BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB, 
-                BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
-                SMALL_ORB);
-```
-
-First are the regular images, then the `_P` images, which are twice as large and used when viewing a single card in the detailed view (known as SingleCardView in code). Then there's `SMALL_ORB`, which is used to display the energy icon in card text, such as `Gain [E] [E] .`
-
-With that, you've added the color. Including where it's defined, it should look similar to this (`MyMod` and `MyCharacter` are what should be different).
-
-```java
-    public static void initialize() {
-        new MyMod();
-
-        BaseMod.addColor(MyCharacter.Enums.CARD_COLOR, cardColor,
-                BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB,
-                BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
-                SMALL_ORB);
-    }
-```
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/cbe4f187-9159-41ad-a09e-5cc924c32af3)
 
 # Adding the Character
 
-The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file and provide a few more images.
+The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file.
 
-First, you'll need to define the paths for those images. These are the character select button and portrait images, under `character/select`. These can go right next to all the card images in the main mod file.
-
-```java
-    private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
-    private static final String CHAR_SELECT_PORTRAIT = characterPath("select/portrait.png");
-```
-
-## Subscriber
+### Subscriber
 
 Right up at the top of the class, after `implements`, add `EditCharactersSubscriber`. Don't forget the comma afterwards!
 
@@ -230,12 +169,12 @@ This will make an empty method.
     }
 ```
 
-If you don't like where it is, cut it and paste it somewhere else (in the same file). In this method, you need to register your character using the method `BaseMod.addCharacter`. The necessary parameters are an instance of your class, the button image file path, and the portrait image file path.
+If you don't like where it is, you can cut and paste it somewhere else (in the same file). In this method, you'll be registering your character using the `registerCharacter` method defined in the player class.
 
 ```java
     @Override
     public void receiveEditCharacters() {
-        BaseMod.addCharacter(new MyCharacter(), CHAR_SELECT_BUTTON, CHAR_SELECT_PORTRAIT);
+        MyCharacter.registerCharacter();
     }
 ```
 
