@@ -30,9 +30,9 @@ If you have this error, press `Alt+Enter` and select `Set package name` to fix i
 
 Next are some unresolved methods. These are defined in the main mod file, and weren't set up to be imported ahead of time as the specifics would change depending on what you've named your mod.
 
-![image](https://github.com/Alchyr/BasicMod/assets/39511935/b2ad1031-5294-4849-9a7f-4af9d508501f)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/4ab44bc5-332e-4d4f-9abc-d04ee24cc04d)
 
-Again, use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine. This should include the `characterPath` and `makeID` methods.
+Use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine. This should include the `characterPath` and `makeID` methods.
 
 With this done, the character class itself should be error-free. I suggest renaming the class later, to make this setup easier (so the class name matches what's shown in the tutorial).
 
@@ -54,13 +54,11 @@ For the majority of characters, max HP is the only value that is adjusted. These
 ```java
     //Strings
     private static final String ID = makeID("CharacterID"); //This should match whatever you have in the CharacterStrings.json file
-    private static String getName() { return CardCrawlGame.languagePack.getCharacterString(ID).NAMES[0]; }
-    private final CharacterStrings characterStrings = CardCrawlGame.languagePack.getCharacterString(ID);
-    private final String[] NAMES = characterStrings.NAMES;
-    private final String[] TEXT = characterStrings.TEXT;
+    private static String[] getNames() { return CardCrawlGame.languagePack.getCharacterString(ID).NAMES; }
+    private static String[] getText() { return CardCrawlGame.languagePack.getCharacterString(ID).TEXT; }
 ```
 
-This is the text information required for the character, which is loaded from localization files. The first two lines perform that loading process.
+This is the text information required for the character, which is loaded from localization files.
 
 If you look at the `resources/localization/eng/CharacterStrings.json` file, you should see
 
@@ -72,44 +70,52 @@ This is the identifier for the text that follows. Adjust "CharacterID" in both p
 
 You should also adjust the rest of the contents of `CharacterStrings.json`.
 
+Next, the `Meta` static class. As the comment states, it's necessary for reasons that are too complicated and not relevant for the scope of this tutorial.
+
 ```java
-    //Character select images
-    private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
-    private static final String CHAR_SELECT_PORTRAIT = characterPath("select/portrait.png");
-
-    //In-game images
-    private static final String SHOULDER_1 = characterPath("shoulder.png"); //Shoulder 1 and 2 are used at rest sites.
-    private static final String SHOULDER_2 = characterPath("shoulder2.png");
-    private static final String CORPSE = characterPath("corpse.png"); //Corpse is when you die.
-
-    etc, more images
+    //This static class is necessary to avoid certain quirks of Java classloading when registering the character.
+    public static class Meta {
 ```
-
-These are the file paths to the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `Ctrl+Click` the `characterPath` method to see how it creates the file path. Changing the appearance of your character's cards and many other bits will require changing these images, which should exist under `resources` in the left sidebar at `resources/yourmod/images/character/`.
 
 ### Enums
 
 ```java
-    public static class Enums {
-        //These are used to identify your character, as well as your character's card color.
-        //Library color is basically the same as card color, but you need both because that's how the game was made.
-        @SpireEnum
-        public static AbstractPlayer.PlayerClass YOUR_CHARACTER;
-        @SpireEnum(name = "CHARACTER_GRAY_COLOR") // These two MUST match. Change it to something unique for your character.
-        public static AbstractCard.CardColor CARD_COLOR;
-        @SpireEnum(name = "CHARACTER_GRAY_COLOR") @SuppressWarnings("unused")
-        public static CardLibrary.LibraryType LIBRARY_COLOR;
-    }
+    //These are used to identify your character, as well as your character's card color.
+    //Library color is basically the same as card color, but you need both because that's how the game was made.
+    @SpireEnum
+    public static PlayerClass YOUR_CHARACTER;
+    @SpireEnum(name = "CHARACTER_GRAY_COLOR") // These two MUST match. Change it to something unique for your character.
+    public static AbstractCard.CardColor CARD_COLOR;
+    @SpireEnum(name = "CHARACTER_GRAY_COLOR") @SuppressWarnings("unused")
+    public static CardLibrary.LibraryType LIBRARY_COLOR;
 ```
 
 These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally cannot be modified. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
 
 Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
 
+### Images
+
+```java
+    //Character select images
+    private static final String CHAR_SELECT_BUTTON = characterPath("select/button.png");
+    private static final String CHAR_SELECT_PORTRAIT = characterPath("select/portrait.png");
+
+    //Character card images
+    private static final String BG_ATTACK = characterPath("cardback/bg_attack.png");
+    private static final String BG_ATTACK_P = characterPath("cardback/bg_attack_p.png");
+    private static final String BG_SKILL = characterPath("cardback/bg_skill.png");
+    private static final String BG_SKILL_P = characterPath("cardback/bg_skill_p.png");
+    private static final String BG_POWER = characterPath("cardback/bg_power.png");
+    etc, more images
+```
+
+These are the file paths to the images used by the character. If you put the example assets in the correct folder, these shouldn't require any adjustments. You can `ctrl+click` the `characterPath` method to see how it creates the file path. Changing the appearance of your character's cards and many other bits will require changing these images, which should exist under `resources` in the left sidebar at `resources/yourmod/images/character/`.
+
 ```java
     //Methods that will be used in the main mod file
     public static void registerColor() {
-        BaseMod.addColor(Enums.CARD_COLOR, cardColor,
+        BaseMod.addColor(CARD_COLOR, cardColor,
                 BG_ATTACK, BG_SKILL, BG_POWER, ENERGY_ORB,
                 BG_ATTACK_P, BG_SKILL_P, BG_POWER_P, ENERGY_ORB_P,
                 SMALL_ORB);
@@ -142,7 +148,13 @@ Go to your main mod file and find the `initialize()` method. This is where you'l
 
 You'll be calling the `registerColor` method, which is pre-defined in the character class for convenience.
 
-![image](https://github.com/Alchyr/BasicMod/assets/39511935/cbe4f187-9159-41ad-a09e-5cc924c32af3)
+```java
+    public static void initialize() {
+        new MyMod();
+
+        MyCharacter.Meta.registerColor();
+    }
+```
 
 # Adding the Character
 
@@ -174,7 +186,7 @@ If you don't like where it is, you can cut and paste it somewhere else (in the s
 ```java
     @Override
     public void receiveEditCharacters() {
-        MyCharacter.registerCharacter();
+        MyCharacter.Meta.registerCharacter();
     }
 ```
 
@@ -212,7 +224,7 @@ For the animation, you can view [this page](https://github.com/daviscook477/Base
 To just use a static image:
 
 ```java
-        super(NAMES[0], Enums.YOUR_CHARACTER,
+        super(getNames()[0], Meta.YOUR_CHARACTER,
                 new CustomEnergyOrb(null, null, null), //Energy Orb
                 new AbstractAnimation() { //Change the animation line to this.
                     @Override
