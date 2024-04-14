@@ -106,7 +106,7 @@ These are [enum](https://www.w3schools.com/java/java_enums.asp) values, represen
 
 Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
 
-```
+```java
     //Methods that will be used in the main mod file
     public static void registerColor() {
         BaseMod.addColor(Enums.CARD_COLOR, cardColor,
