@@ -115,7 +115,9 @@ Next you'll need to define the character's cards' color. This isn't an actual co
 
 ### Images
 
-The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. I recommend placing these file paths in your main mod file, since this is where you'll be using them.
+The method you need to call is `BaseMod.addColor`. The method requires the file paths to a large number of images, so we'll start by defining those. Just as the character template defined some image file paths, you'll have to do the same. 
+
+These should be defined in your main mod file. If you want to place them elsewhere, *do not* place them in the character class directly, as this will cause the class to be loaded too early, resulting in errors.
 
 As an example of how these are defined (you don't have to do it yourself): to define a constant value in Java, you define it as `static final`. We only need these in this file, so you can make it `private`. And finally, the type is `String`.
 
