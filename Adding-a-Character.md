@@ -160,7 +160,7 @@ The last thing you need is a color, as in a red-green-blue kind of color. Pick a
     //red, green, blue, alpha. alpha is transparency, which should just be 1.
 ```
 
-The parameters are all numbers between 0 and 1. Most color pickers will give you a hex code and rgb (red/green/blue) values based on 255. This example divides by 255 to adjust those rgb values appropriately. The `f` after each number simply means that it's a `float` value and not an `int` value. If it was an `int`, it would perform integer division, where there are no decimals allowed, meaning you would either have a 0 or a 1, instead of a value somewhere in-between.
+The parameters are all numbers between 0 and 1. Most color pickers will give you a hex code and rgb (red/green/blue) values based on 255. This example divides by 255 to adjust those rgb values appropriately. The `f` after each number simply means that it's a `float` value (has decimals) and not an `int` value (doesn't have decimals).
 
 ### Calling the method
 
