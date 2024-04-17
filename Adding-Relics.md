@@ -109,7 +109,7 @@ public class MyRelic extends BaseRelic {
     private static final LandingSound SOUND = LandingSound.CLINK; //The sound played when the relic is clicked.
 
     public MyRelic() {
-        super(ID, NAME, MyCharacter.Enums.CARD_COLOR, RARITY, SOUND);
+        super(ID, NAME, MyCharacter.Meta.CARD_COLOR, RARITY, SOUND);
     }
 }
 ```
@@ -148,7 +148,7 @@ public class MyRelic extends BaseRelic {
     private static final int STRENGTH = 10; //For convenience of changing it later and clearly knowing what the number means instead of just having a 10 sitting around in the code.
 
     public MyRelic() {
-        super(ID, NAME, MyCharacter.Enums.CARD_COLOR, RARITY, SOUND);
+        super(ID, NAME, MyCharacter.Meta.CARD_COLOR, RARITY, SOUND);
     }
 
 
