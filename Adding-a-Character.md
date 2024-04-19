@@ -90,9 +90,11 @@ Next, the `Meta` static class. As the comment states, it's necessary for reasons
     public static CardLibrary.LibraryType LIBRARY_COLOR;
 ```
 
-These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally cannot be modified. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters. Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
+These are [enum](https://www.w3schools.com/java/java_enums.asp) values, representing your character's class and card color. Slay the Spire uses an enum to hold these, which normally cannot be modified. `@SpireEnum` is a feature of ModTheSpire which adds onto these enums. Enum values are generally named using all capital letters.
 
-Change `YOUR_CHARACTER` and `"CHARACTER_GRAY_COLOR"` to unique identifications fitting for your character. As the comment mentions, you must change `"CHARACTER_GRAY_COLOR"` in both places, and they must be identical. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
+Use Right Click->Refactor->Rename to change `YOUR_CHARACTER`. `CHARACTER_GRAY_COLOR` in quotation marks can be edited normally; just make sure both of them are given the same value. `CARD_COLOR` and `LIBRARY_COLOR` don't need to be changed.
+
+Note that these are just names; changing card appearance requires modifying [their image files](https://github.com/Alchyr/BasicMod/wiki/Adding-a-Character#cards).
 
 ### Images
 
