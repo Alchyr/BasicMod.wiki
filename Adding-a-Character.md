@@ -231,7 +231,7 @@ To just use a static image:
                 new AbstractAnimation() { //Change the animation line to this.
                     @Override
                     public Type type() {
-                        return Type.NONE; //A NONE animation results in img being used instead.
+                        return Type.NONE; //A NONE animation results in the image given in initializeClass being used
                     }
                 });
         
