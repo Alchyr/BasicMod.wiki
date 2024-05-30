@@ -236,7 +236,7 @@ To just use a static image:
                 });
         
         initializeClass(characterPath("image.png"),
-                SHOULDER_2,
+                SHOULDER_2, //rest of method is unchanged
                 SHOULDER_1,
                 CORPSE,
 ```
