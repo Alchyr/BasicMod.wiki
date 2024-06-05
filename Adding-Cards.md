@@ -42,44 +42,44 @@ You may need to use `Alt+Enter` to import some classes. And you're done! Any car
 
 You should make your first card from scratch to understand all the parts, but after that feel free to copy and paste it and just change what you need.
 
-The first step is to make a new class in the `cards` package.
+The first step is to make a new class in the `cards` package. For this, we'll start by making a Strike card, since every character *should* have one.
 
-![image](https://user-images.githubusercontent.com/39511935/162576931-9aedf831-0173-4468-b253-22a2729fa438.png)
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/ba2e9309-aef8-4ca7-baf6-c567c9fd7492)
 
-You could also organize your cards using packages, such as having a package for common, uncommon, and rare cards, or maybe organizing by type.
+You could also organize your cards using packages, such as having a package for basic, common, uncommon, and rare cards, or maybe organizing by type.
 
-All cards in Slay the Spire extend from `AbstractCard`, the class used as the base for every card. For example, the player's hand is a list of `AbstractCard`s. If something doesn't extend `AbstractCard`, it can't be in the player's hand. And of course, everywhere else in the game that holds cards.
+Every card class in Slay the Spire extends from `AbstractCard`. For example, the player's hand is a list of `AbstractCard`s. If something isn't an `AbstractCard`, it can't be in the player's hand. And of course, everywhere else in the game that holds cards.
 
-Your cards will extend the class `BaseCard`. `BaseCard` is an abstract class with some quality-of-life features to make card creation easier. `BaseCard` extends from `CustomCard`, which extends from `AbstractCard`. The `CustomCard` class has a lot of functionality that is required for custom cards to be displayed properly.
+Your cards will extend the class `BaseCard`. `BaseCard` is a class that extends `AbstractCard` with some quality-of-life features to make card creation easier. To be specific, `BaseCard extends CustomCard`, which `extends AbstractCard`. The `CustomCard` class has a lot of functionality that is required for custom cards to be displayed properly.
 
 ```java
-public class MyCard extends BaseCard {
+public class Strike extends BaseCard {
     
 }
 ```
 
-You will have errors until you finish the majority of this process.
+You will have errors until the class is mostly complete, so don't worry about them until then.
 
 ### Card Info
 
 The first thing to put inside your class will be the card's general information, starting with the ID. The ID is used to differentiate each card from others, and is used for saving the player's deck along with a variety of other checks. When making a mod, we add a prefix based on the mod's ID to the card's ID. This greatly decreases the likelihood of two different mods having content with the same ID.
 
 ```java
-public class MyCard extends BaseCard {
-    public static final String ID = makeID("MyCard"); //makeID adds the mod ID, so the final ID will be something like "modID:MyCard"
+public class Strike extends BaseCard {
+    public static final String ID = makeID("Strike"); //makeID adds the mod ID, so the final ID will be something like "modID:MyCard"
 ```
 
-For naming cards, it's also common to use the class name, like `makeID(MyCard.class.getSimpleName())`. This results in more convenience, as when copying and renaming the class the ID will also be changed.
+An alternative for this is to use the class name, like `makeID(Strike.class.getSimpleName())`. This is useful when copying and renaming the class, as the ID will also be changed.
 
 Next, you'll need the card color, type, rarity, target, and cost. These are all contained in a single `CardStats` object for the purposes of organization. You don't have to organize things this way; it's just how I prefer to do it. You can also define each value individually, and use them as parameters.
 
 ```java
-public class MyCard extends BaseCard {
-    public static final String ID = makeID(MyCard.class.getSimpleName());
+public class Strike extends BaseCard {
+    public static final String ID = makeID(Strike.class.getSimpleName());
     private static final CardStats info = new CardStats(
-            MyCharacter.Meta.CARD_COLOR, //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or something similar for a basegame character color.
+            MyCharacter.Meta.CARD_COLOR, //The card color. If you're making your own character, it'll look something like this. Otherwise, it'll be CardColor.RED or similar for a basegame character color.
             CardType.ATTACK, //The type. ATTACK/SKILL/POWER/CURSE/STATUS
-            CardRarity.COMMON, //Rarity. BASIC is for starting cards, then there's COMMON/UNCOMMON/RARE, and then SPECIAL and CURSE. SPECIAL is for cards you only get from events. Curse is for curses, except for special curses like Curse of the Bell and Necronomicurse.
+            CardRarity.BASIC, //Rarity. BASIC is for starting cards, then there's COMMON/UNCOMMON/RARE, and then SPECIAL and CURSE. SPECIAL is for cards you only get from events. Curse is for curses, except for special curses like Curse of the Bell and Necronomicurse.
             CardTarget.ENEMY, //The target. Single target is ENEMY, all enemies is ALL_ENEMY. Look at cards similar to what you want to see what to use.
             1 //The card's base cost. -1 is X cost, -2 is no cost for unplayable cards like curses, or Reflex.
     );
@@ -88,16 +88,13 @@ public class MyCard extends BaseCard {
 
 The `ID` and `info` will be used in the card's constructor to set the card up appropriately.
 
-Next are a few constants, which will also be used to set up the card. In this example, some constants are defined for damage and block values.
+Next are a few constants, which will also be used to set up the card.
 
 ```java
     //These will be used in the constructor. Technically you can just use the values directly, 
     //but constants at the top of the file are easy to adjust.
-    private static final int DAMAGE = 5;
-    private static final int UPG_DAMAGE = 2;
-
-    private static final int BLOCK = 5;
-    private static final int UPG_BLOCK = 2;
+    private static final int DAMAGE = 6;
+    private static final int UPG_DAMAGE = 3;
 ```
 
 ### Constructor
@@ -105,17 +102,37 @@ Next are a few constants, which will also be used to set up the card. In this ex
 The constructor of the card is what actually "makes" it. The values you've defined so far won't do anything unless you actually use them in the constructor.
 
 ```java
-    public MyCard() {
+    public Strike() {
         super(ID, info); //Pass the required information to the BaseCard constructor.
 
         setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it changes when upgraded.
-        setBlock(BLOCK, UPG_BLOCK); //Sets the card's Block and how much it changes when upgraded.
     }
 ```
 
-`setDamage` and `setBlock` are methods provided by `BaseCard`. Normally, you would need to set `baseDamage = DAMAGE;` and `baseBlock = BLOCK`, then override the `upgrade` method to handle adjusting these values correctly when the card is upgraded. `BaseCard` handles upgrade code for you, so all you have to do is set this information up in the constructor.
+`setDamage` is a methods provided by `BaseCard`. Normally, you would need to set `baseDamage = DAMAGE;`, then override the `upgrade` method to handle adjusting these values correctly when the card is upgraded. `BaseCard` handles upgrade code for you, so all you have to do is set this information up in the constructor. There are similar methods for block and magicNumber (anything other than damage and block), and other card properties.
 
 Ctrl+Click on `BaseCard` to see everything it offers, or find the details [here at the bottom of this page](https://github.com/Alchyr/BasicMod/wiki/Adding-Cards#details-of-the-basecard-class). For example, to make a card upgrade to innate, you would use `setInnate(false, true);`.
+
+Since this card is specifically a Strike, there's one more thing to add. Basic strikes and all strike cards are "tagged", so that the game knows what they are for the purposes of relics like Pandora's Box, or a card like Perfected Strike. These tags are added by calling `tags.add`.
+
+```java
+    public Strike() {
+        super(ID, info); //Pass the required information to the BaseCard constructor.
+        
+        setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it changes when upgraded.
+        
+        tags.add(CardTags.STARTER_STRIKE);
+        tags.add(CardTags.STRIKE);
+    }
+```
+
+There are only 4 tags you have to remember:
+* `STARTER_STRIKE` for this card
+* `STARTER_DEFEND` for your Defend
+* `STRIKE` for any cards with Strike in their name.
+* `HEALING` for any cards with "permanent" benefits, such as healing, or gaining gold. Cards with this tag cannot be randomly generated during combat.
+
+[You can also make your own tags if you need to mark cards as falling into certain categories.](https://github.com/daviscook477/BaseMod/wiki/Card-Tags#custom-tags)
 
 # How Cards Work
 
@@ -123,67 +140,62 @@ By default, cards have three number variables for you to use. These are `damage`
 
 In card text, these numbers are displayed using `!D!` for damage, `!B!` for block, and `!M!` for magicNumber respectively. You can make additional variables if necessary. See [this page](https://github.com/Alchyr/BasicMod/wiki/Quick-Custom-Card-Variables) for details.
 
-You don't need to use a variable for every number, but it's nice to do so when possible. Using `magicNumber` on your cards instead of fixed numbers allows for more "interesting" interactions with certain other mods.
+You don't need to use a variable for every number, but it's nice to do so when possible. Using `magicNumber` on your cards instead of fixed numbers allows for more interactions with certain other mods that might mess with these values.
 
 ## Making your card do something
 
-Right now, your card just sets some variables. For it to actually do anything, you need to override the `use` method. This is what is called when a card is played. In the use method, cards add actions to the action queue, which will then do whatever the card is supposed to do. This card is going to gain some block and deal some damage.
+Right now, your card just sets some variables. For it to actually do anything, you need to override the `use` method. This is what is called when a card is played. In the `use` method, cards add actions to the action queue, which will then do whatever the card is supposed to do. As a Strike, this card is just going to deal some damage.
 
 ```java
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        addToBot(new GainBlockAction(p, p, block));
         addToBot(new DamageAction(m, new DamageInfo(p, damage, DamageInfo.DamageType.NORMAL), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
     }
 ```
 
 The `addToBot` method adds whatever action it is given to the end of the action queue.
 
-`GainBlockAction` is an action that gives a creature (a player or an enemy) block. The parameters are the source, the target, and the amount. In this case, the player is giving themselves block, and the `block` variable is the amount.
-
 `DamageAction` is an action that deals damage. The first parameter is the target to deal damage to, which in this case is `m`. When `use` is called, `p` is always the player and `m` is the target enemy. For cards that don't target an enemy, `m` will be `null`. While this is fine in most cases, you have to be careful with certain actions, as this could result in a `NullPointerException` if you don't account for this.
 
 The second parameter of `DamageAction` is a `DamageInfo`. This has the required information about the damage to deal: the source (the player in this case), the amount (the card's `damage` variable), and the damage type.
 
-There are three types of damage in the game. `NORMAL`, `THORNS`, and `HP_LOSS`. Attacks deal `NORMAL` damage. Any blockable damage that isn't from an attack is `THORNS` damage (such as from Thorns). Damage that ignores block is `HP_LOSS`.
+There are three types of damage in the game. `NORMAL`, `THORNS`, and `HP_LOSS`. ALL attacks deal `NORMAL` damage. Any blockable damage that isn't from an attack is `THORNS` damage (such as from Thorns). Damage that ignores block is `HP_LOSS`.
 
 Finally, the last parameter of `DamageAction` is an `AttackEffect`. This is just the visual/sound effect that will be used for the damage. This supports a number of basic effects that are used for the majority of attacks. For fancier effects, `AttackEffect.NONE` is used and visual/sound effects are added separately. See `Bludgeon` for an example of this.
 
 # The result
 
 ```java
-public class MyCard extends BaseCard {
-    public static final String ID = makeID(MyCard.class.getSimpleName());
+public class Strike extends BaseCard {
+    public static final String ID = makeID(Strike.class.getSimpleName());
     private static final CardStats info = new CardStats(
             MyCharacter.Meta.CARD_COLOR,
             CardType.ATTACK,
-            CardRarity.COMMON,
+            CardRarity.BASIC,
             CardTarget.ENEMY,
             1
     );
 
-    private static final int DAMAGE = 5;
-    private static final int UPG_DAMAGE = 2;
+    private static final int DAMAGE = 6;
+    private static final int UPG_DAMAGE = 3;
 
-    private static final int BLOCK = 5;
-    private static final int UPG_BLOCK = 2;
-
-    public MyCard() {
+    public Strike() {
         super(ID, info);
-
-        setDamage(DAMAGE, UPG_DAMAGE);
-        setBlock(BLOCK, UPG_BLOCK);
+        
+        setDamage(DAMAGE, UPG_DAMAGE); //Sets the card's damage and how much it changes when upgraded.
+        
+        tags.add(CardTags.STARTER_STRIKE);
+        tags.add(CardTags.STRIKE);
     }
 
     @Override
     public void use(AbstractPlayer p, AbstractMonster m) {
-        addToBot(new GainBlockAction(p, p, block));
         addToBot(new DamageAction(m, new DamageInfo(p, damage, DamageInfo.DamageType.NORMAL), AbstractGameAction.AttackEffect.SLASH_VERTICAL));
     }
 
     @Override
     public AbstractCard makeCopy() { //Optional
-        return new MyCard();
+        return new Strike();
     }
 }
 ```
