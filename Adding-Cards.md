@@ -126,13 +126,7 @@ Since this card is specifically a Strike, there's one more thing to add. Basic s
     }
 ```
 
-There are only 4 tags you have to remember:
-* `STARTER_STRIKE` for this card
-* `STARTER_DEFEND` for your Defend
-* `STRIKE` for any cards with Strike in their name.
-* `HEALING` for any cards with "permanent" benefits, such as healing, or gaining gold. Cards with this tag cannot be randomly generated during combat.
-
-[You can also make your own tags if you need to mark cards as falling into certain categories.](https://github.com/daviscook477/BaseMod/wiki/Card-Tags#custom-tags)
+You can find more details about what these tags mean [at the bottom of this page](#tags).
 
 # How Cards Work
 
