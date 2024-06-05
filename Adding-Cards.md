@@ -215,15 +215,7 @@ In the case of your card, the ID is your mod's ID followed the card's ID, with a
 
 # Card Text
 
-You probably want your card to actually have a name and description. To fix this, you'll have to edit the `localization/eng/CardStrings.json` file. Take the contents starting from 
-`"${modID}:ExampleCard": {`
-and ending at
-```json
-      "Blizzard is a good example for this."
-    ]
-  } <<< this one specifically. There's another one after this, you don't want to copy it.
-```
-and make a copy.
+You probably want your card to actually have a name and description. To fix this, you'll have to edit the `localization/eng/CardStrings.json` file. Make a copy of the existing "ExampleCard" entry.
 
 ```json
 {
@@ -250,7 +242,7 @@ and make a copy.
 }
 ```
 
-It's nice to leave the example in for later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in my example is `MyCard`. The full ID includes whatever your mod's ID is, but that bit is handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `UPGRADE_DESCRIPTION` and `EXTENDED_DESCRIPTION`, you don't need it for this card.
+It's nice to leave the example in to reference later. Next, edit the copy you've made. You'll need the ID to match the ID of your card, which in this example is `Strike`. The full ID includes whatever your mod's ID is, but that bit is handled by `${modID}:` in the json file. Next, update the name and description. ` NL ` (with the spaces) is used for a new line. You can view the base game's localization files for examples of card text. You can just delete the `UPGRADE_DESCRIPTION` and `EXTENDED_DESCRIPTION`, you don't need it for this card.
 
 ```json
 {
@@ -264,18 +256,16 @@ It's nice to leave the example in for later. Next, edit the copy you've made. Yo
       "Blizzard is a good example for this."
     ]
   },
-  "${modID}:MyCard": {
-    "NAME": "Not Iron Wave",
-    "DESCRIPTION": "Gain !B! Block. NL Deal !D! damage."
+  "${modID}:Strike": {
+    "NAME": "Strike",
+    "DESCRIPTION": "Deal !D! damage."
   }
 }
 ```
 
 If you package and test again, you should be able to see your new card description if you've set it up correctly.
 
-![image](https://user-images.githubusercontent.com/39511935/162579037-2e11f725-f502-4741-b0f1-31174b256a97.png)
-
-Much better.
+![image](https://github.com/Alchyr/BasicMod/assets/39511935/d4869736-6025-4cd9-b744-5c6c9d95545d)
 
 [A full explanation of writing card descriptions](#card-descriptions) can be found at the bottom of this page.
 
@@ -283,11 +273,15 @@ Much better.
 
 Last step. Find (or make) a nice image, and crop it down/resize it to 500x380 (that's the size of the game's card images). Then, you can use [this tool](https://github.com/JohnnyBazooka89/StSModdingToolCardImagesCreator) to crop your images correctly. The game renders the images as-is, so if they aren't cropped they'll stick out past the image outline (the rarity banner border).
 
-`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `MyCard`, it'll look for the file `modid/images/cards/attack/MyCard.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/images/cards/curse/Illness.png`.
+`BaseCard` loads images from the resources folder based on their type and ID. For an attack with the ID `Strike`, it'll look for the file `modid/images/cards/attack/Strike.png`. If this image doesn't exist, it'll use `default.png` from that same folder instead. For a Curse card called "Illness", it would be `modid/images/cards/curse/Illness.png`.
 
 The 500x380 images should saved as `CardName_p.png`, and then a 50% size (250x190) should be saved as `CardName.png`. The larger image is used when viewing a single card in detail.
 
 So, take the image you've made and put it in the correct location. Make sure you capitalize the image name correctly; Java cares.
+
+The rest of this page is additional information that may be useful for making more cards.
+
+[You can find some examples here.](https://github.com/Alchyr/ExampleMod/tree/master/src/main/java/examplemod/cards/examples)
 
 ## Details of the BaseCard class
 
