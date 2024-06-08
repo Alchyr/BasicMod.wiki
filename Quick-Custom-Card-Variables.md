@@ -19,6 +19,15 @@ In the constructor of a card that extends `BaseCard`, you can use the `setCustom
 
 To get the variable current value in the `use` method or elsewhere, use `customVar("beep")`.
 
+```java
+    @Override
+    public void use(AbstractPlayer p, AbstractMonster m) {
+        addToBot(new DamageAction(m, new DamageInfo(p, damage, damageTypeForTurn), AbstractGameAction.AttackEffect.FIRE));
+        //Using the custom variable
+        addToBot(new GainBlockAction(p, p, customVar("beep"));
+    }
+```
+
 If you want your variable to have some special calculations applied to it, such as being increased by certain buffs, you can use the `setVarCalculation` method or the other overloads of `setCustomVar`.
 
 If `isMultiDamage` is set to true on a card, the variable will also be calculated for each individual enemy and stored in an array, similar to `multiDamage`. This can be accessed using `customVarMulti("variable key")`. This includes non-damage variables.
