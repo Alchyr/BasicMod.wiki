@@ -110,7 +110,7 @@ Doing so should give you the warning below or something similar. If you don't se
 
 ![](https://i.imgur.com/QeCpku6.png)
 
-Rename it to match your mod and click Refactor. Generally, package names are kept entirely lowercase. Spaces are not allowed.
+Name it based on your mod and click Refactor. Generally, package names are kept entirely lowercase. Spaces are not allowed.
 
 ![](https://i.imgur.com/2fqyjWk.png)
 
