@@ -224,7 +224,7 @@ Utilize the `setContainerImg`/`setOutlineImg`/`setLiquidImg`/`setHybridImg`/`set
 
 Images are rendered in the order `outlineImg`, `liquidImg`, `hybridImg`, `spotsImg`, `containerImg`. `liquidImg`, `hybridImg`, and `spotsImg` are rendered in the provided colors, if those colors are not null. `containerImg` will appear the same as the original image. These images are expected to be 64x64.
 
-To use a fixed image, you can pass null for `hybridColor` and `spotsColor`, use a blank image for `liquidImg`, and then set `containerImg` to the desired appearance. You should also set `outlineImg` to an outline of that appearance.
+To use a fixed image, you can pass null for `hybridColor` and `spotsColor`, use a blank image for `setLiquidImg` (you can use `TextureLoader.getTexture("images/blank.png")` for a blank image built into Slay the Spire), and then use `setContainerImg` to the desired image. You should also `setOutlineImg` to an outline of that image.
 
 ## Additional Details
 
