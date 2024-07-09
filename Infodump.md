@@ -35,7 +35,7 @@ You'll probably see the `@Override` annotation in front of quite a few methods i
 
 ### Saving Keyword Text
 
-On occasion, you may want to have easy access to the text of your keywords, such as for adding tooltips for potions. To do this, you can add an `ID` to your keywords, and then save them when they are loaded.
+On occasion, you may want to have easy access to the text of your keywords, such as for adding tooltips for potions. To do this, you can add an `ID` to your keywords, which will be used by BasicMod.
 
 ex. in `Keywords.json`:
 
