@@ -116,7 +116,7 @@ Name it based on your mod and click Refactor. Generally, package names are kept 
 
 Try not to rename anything manually when possible; use `Refactor`->`Rename` if possible. In code, a lot of pieces can refer to the name of something, and manually changing the name won't update all those other places, causing errors.
 
-You can rename the `BasicMod` file now if you want. If you do rename it, try to avoid naming it the same as another class you might make. For example, if you're making a character called `TheGuy`, avoiding calling this file `TheGuy` since you'll probably want to name your character's file that. Instead, you can just use `TheGuyMod` instead, to help signify that it's the main mod class and not the character itself.
+You can rename the `BasicMod` file now if you want. This is only for you and will not affect any functionality, but it's good to keep things in your mod named appropriately. If you do rename it, try to avoid naming it the same as another class you might make. For example, if you're making a character called `TheGuy`, avoiding calling this file `TheGuy` since you'll probably want to name your character's file that. Instead, you can just use `TheGuyMod` instead, to help signify that it's the main mod class and not the character itself.
 
 If you want to rename the folder holding your entire mod, close IntelliJ and rename it from Windows Explorer (or whichever file manager your operating system has). This one *really* has no effect at all on the final product, only on your computer's file organization.
 
