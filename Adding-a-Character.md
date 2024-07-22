@@ -28,11 +28,11 @@ It should have a few errors; these are intentional. First, is the package. If yo
 
 If you have this error, press `Alt+Enter` and select `Set package name` to fix it. The package should end up as the first line of the file, matching the location of it in the folder structure.
 
-Next are some unresolved methods. These are defined in the main mod file, and weren't set up to be imported ahead of time as the specifics would change depending on what you've named your mod.
+Next are some unresolved methods, `makeID` and `characterPath`. These are defined in the main mod file, and weren't set up to be imported ahead of time as the specifics would change depending on what you've named your mod.
 
 ![image](https://github.com/Alchyr/BasicMod/assets/39511935/4ab44bc5-332e-4d4f-9abc-d04ee24cc04d)
 
-Use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call`. Either one will work fine. This should include the `characterPath` and `makeID` methods.
+Use `Alt+Enter` and make sure you choose `Import static method` or `Qualify static call` for both methods.
 
 With this done, the character class itself should be error-free. I suggest renaming the class later, to make this setup easier (so the class name matches what's shown in the tutorial).
 
@@ -136,7 +136,7 @@ For now, we'll skip over the constructor. It'll work without changing anything, 
 
 ### Methods
 
-The methods are ordered based on how likely you are to need to change them, with the things you'll have to change at the top and the things you shouldn't change at the bottom.
+The methods in the class are ordered based on how likely you are to need to change them, with the things you'll have to change at the top and the things you shouldn't change at the bottom.
 
 The two really important ones are `getStartingDeck()` and `getStartingRelic()`. As their names suggest, these are used to define your character's starting deck and starting relic. For now, they're using some existing content as a placeholder. Once you make some cards and a starting relic, you'll have to adjust these. The rest are less important, and well commented. Feel free to read them, and adjust some of them if you want.
 
@@ -217,28 +217,31 @@ Focus more on cards than relics; character specific relics (besides the starter)
 
 Now that you have things working, you can worry a bit about making things look good.
 
-In the constructor of your character class, there's a line labeled `//orb` and a line labeled `//animation`.
+In the constructor of your character class, there's a line labeled `//Energy Orb` and a line labeled `//Animation`.
 
-These are the big energy orb in the bottom left and the animation of your character respectively.
+These are the big energy orb in the bottom left during combat and the animation of your character respectively.
 
 For the animation, you can view [this page](https://github.com/daviscook477/BaseMod/wiki/Custom-Character-Animations) for details on what kind of animations you can use.
 
-To just use a static image:
+To just use a static image, modify the character class's constructor like so:
 
 ```java
         super(getNames()[0], Meta.YOUR_CHARACTER,
-                new CustomEnergyOrb(null, null, null), //Energy Orb
-                new AbstractAnimation() { //Change the animation line to this.
+                new CustomEnergyOrb(orbTextures, characterPath("energyorb/vfx.png"), layerSpeeds), //Energy Orb
+                new AbstractAnimation() { //Change the Animation line to this
                     @Override
                     public Type type() {
                         return Type.NONE; //A NONE animation results in the image given in initializeClass being used
                     }
                 });
         
-        initializeClass(characterPath("image.png"),
-                SHOULDER_2, //rest of method is unchanged
+        initializeClass(characterPath("image.png"), //The image to use. The rest of the method is unchanged.
+                SHOULDER_2,
                 SHOULDER_1,
                 CORPSE,
+                getLoadout(),
+                20.0F, -20.0F, 200.0F, 250.0F, //Character hitbox. x y position, then width and height.
+                new EnergyManager(ENERGY_PER_TURN));
 ```
 
 This example loads `resources/yourmod/images/character/image.png` as the character image.
@@ -246,19 +249,15 @@ This example loads `resources/yourmod/images/character/image.png` as the charact
 
 ### Orb
 
-`CustomOrb` is the default energy orb for custom players. You can give it an array of images along with numbers representing their rotation speed, and it'll render those images on top of each other spinning at those speeds. `orbVfxPath` is the file for an image that will expand out and fade when the player gains energy.
+`CustomOrb` is the default energy orb for custom players. You can give it an array of images along with numbers representing their rotation speed, and it'll render those images on top of each other spinning at those speeds. `vfx` is the file for an image that will expand out and fade when the player gains energy.
 
 These images should be 128x128, except for the vfx image which should be 256x256.
-
-[An example of using CustomOrb.](https://github.com/Alchyr/Chen/blob/current/src/main/java/Chen/Character/Chen.java#L57-L77)
-
-[A set of example orb files.](https://drive.google.com/file/d/1mLwpFzWZEiJq__NUpXI1uUesWVfLrnrn/view?usp=sharing)
 
 You don't have to use CustomOrb, though. You can make your own class that `implements EnergyOrbInterface` and do anything you want with it. No detailed instructions here, since what you do at that point is up to your own creativity. 
 
 [Example](https://github.com/Alchyr/Astrologer/blob/master/src/main/java/Astrologer/UI/AstrologerOrb.java)
 
-Note that if you aren't using CustomOrb, you **must** override this method in your character class.
+Note that if your energy orb class does not extend CustomOrb, you **must** override this method in your character class.
 
 https://github.com/daviscook477/BaseMod/blob/1a8a344ecfde07613d29f39ff52b380cf50196f9/mod/src/main/java/basemod/abstracts/CustomPlayer.java#L156
 
