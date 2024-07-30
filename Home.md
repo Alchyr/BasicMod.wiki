@@ -2,7 +2,7 @@ If you run into any issues following this tutorial, feel free to ask questions/g
 
 ### Setup (Start Here)
 
-1. [IDE (Integrated Development Environment, it's a fancy text editor)](https://github.com/Alchyr/BasicMod/wiki/Getting-BasicMod-into-an-IDE)
+1. [Getting Basicmod into an IDE (Integrated Development Environment, fancy text editor)](https://github.com/Alchyr/BasicMod/wiki/Getting-BasicMod-into-an-IDE)
 2. [BasicMod](https://github.com/Alchyr/BasicMod/wiki/BasicMod-Setup)
 3. [Testing](https://github.com/Alchyr/BasicMod/wiki/Testing)
 
