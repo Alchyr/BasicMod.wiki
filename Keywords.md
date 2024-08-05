@@ -47,18 +47,6 @@ ex. in `Keywords.json`:
 
 The purpose of the `ID` field is to have a consistent identification that won't be changed when translated. When keywords are registered, the keywords with an ID defined will be saved in the `keywords` Map in your main mod file.
 
-The `registerKeyword` method in your main mod file should look like this.
-
-```java
-    private void registerKeyword(KeywordInfo info) {
-        BaseMod.addKeyword(modID.toLowerCase(), info.PROPER_NAME, info.NAMES, info.DESCRIPTION);
-        if (!info.ID.isEmpty())
-        {
-            keywords.put(info.ID, info);
-        }
-    }
-```
-
 After doing this, you should be able to access any keywords you add an ID to using `MainModFile.keywords.get("keywordID")`. In this example, `.get("bloink")`.
 
 The main relevant information if you're creating a tooltip will be `.PROPER_NAME` and `.DESCRIPTION`.
