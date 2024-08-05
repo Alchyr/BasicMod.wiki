@@ -216,7 +216,7 @@ Potions do not generate keyword tooltips on their own. If you need them (or any 
     }
 ```
 
-When Slay the Spire starts and loads its localization, it stores most of its keyword text in the GameDictionary class. If you want to get some text from one of your custom keywords, [this is how I recommend doing it for BasicMod](https://github.com/Alchyr/BasicMod/wiki/Infodump#saving-keyword-text).
+When Slay the Spire starts and loads its localization, it stores most of its keyword text in the GameDictionary class. If you want to get some text from one of your custom keywords, [this is how I recommend doing it for BasicMod](https://github.com/Alchyr/BasicMod/wiki/Keywords#saving-keyword-text).
 
 ## Custom Appearance
 
