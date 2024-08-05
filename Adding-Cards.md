@@ -371,7 +371,7 @@ The first letters of keywords are capitalized. The word `ALL` is fully capitaliz
 
 Block is a keyword, damage is not, don't capitalize it.
 
-!D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Basemod Wiki - Dynamic Variables](https://github.com/daviscook477/BaseMod/wiki/Dynamic-Variables).
+!D! for damage, !B! for block, and !M! for the magicNumber variable. If you need more variables, see [Quick Custom Card Variables](https://github.com/Alchyr/BasicMod/wiki/Quick-Custom-Card-Variables).
 
 NL is used to go to the next line. It must have a space on either side. Most phrases are separated by new lines, but feel free to omit them for the sake of saving space on the card. But try to at least give keywords like Exhaust and Ethereal their own lines.
 
