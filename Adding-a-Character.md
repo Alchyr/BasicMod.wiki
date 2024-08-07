@@ -18,7 +18,7 @@ The first step for making your character is to make the file for your character'
 
 ![image](https://user-images.githubusercontent.com/39511935/162566369-27ed6246-5f10-402e-a147-3e312de8276f.png)
 
-The character class requires many methods to be filled out, most of which are the same every time and so like the images, [this template file](https://drive.google.com/file/d/1moR8cH0a7-O2ZA_drzvNjcr8T6TS0LgD/view?usp=sharing) is provided for you to use. Download it and copy it into the package you created. If it doesn't show up immediately, you may need to right-click->`Reload from Disk` to make IntelliJ update the package's contents.
+The character class requires many methods to be filled out, most of which are the same every time and so like the images, [this template file](https://drive.google.com/file/d/1moR8cH0a7-O2ZA_drzvNjcr8T6TS0LgD/view?usp=sharing) is provided for you to use. Download it and copy it into the package you created (don't just copy the contents unless you know what you're doing with Java files). If it doesn't show up immediately, you may need to right-click the package you created and choose `Reload from Disk` to make IntelliJ update the package's contents.
 
 ![image](https://user-images.githubusercontent.com/39511935/162568201-8b51b72e-1c7b-4084-9d79-b2aa924751b2.png)
 
