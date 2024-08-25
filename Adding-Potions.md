@@ -43,7 +43,7 @@ You can find a bit more explanation of AutoAdd in the pages for adding cards and
     }
 ```
 
-You may need to use `Alt+Enter` to import some classes. Any potions you make should now be added automatically, as long as they're in the same package as `BasePotion`. This includes sub-packages. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasicMod is setup and will require changes if you are not using BasicMod.
+You may need to use `Alt+Enter` to import some classes. Any potions you make should now be added automatically, as long as they're in the same package as `BasePotion`. This includes sub-packages. If you want the details of how AutoAdd works, check the [BaseMod wiki page](https://github.com/daviscook477/BaseMod/wiki/AutoAdd) for documentation. This code is made to work with how BasePotion and will not work if you are not using this abstract class.
 
 If you make potions that don't extend the `BasePotion` class, they will not be registered by this AutoAdd. You can register them manually with `BaseMod.addPotion` or set up AutoAdd differently.
 
