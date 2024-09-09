@@ -160,12 +160,12 @@ The text for potions is loaded from `PotionStrings.json`, and accessed using the
   }
 ```
 
-And then put the description together in the `getDescription` method. `#b` is used to color the number that will be added there blue.
+And then put the description together in the `getDescription` method. `#b` is used to color the number that will be added there blue. (Updated 9/9/2024 - if the `DESCRIPTIONS` field does not exist use `potionStrings.DESCRIPTIONS`.)
 
 ```java
     @Override
     public String getDescription() {
-        return potionStrings.DESCRIPTIONS[0] + potency + potionStrings.DESCRIPTIONS[1];
+        return DESCRIPTIONS[0] + potency + DESCRIPTIONS[1];
     }
 ```
 
@@ -185,7 +185,7 @@ Then in `getDescription`, you would use `String.format`.
 ```java
     @Override
     public String getDescription() {
-        return String.format(potionStrings.DESCRIPTIONS[0], potency);
+        return String.format(DESCRIPTIONS[0], potency);
     }
 ```
 
