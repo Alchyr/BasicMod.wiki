@@ -26,9 +26,9 @@ If you know what you want to make but can't find the information you need, I wou
 
 ## Mod-Prefixed IDs
 
-For the sake of avoiding conflicts when multiple mods try to add things with the same name, the mod's ID is used as a prefix on content you create. If your mod's ID is "Beans", a "Strike" card would have the ID "Beans:Strike". A "Jar" relic would be "Beans:Jar". BasicMod is designed to handle a lot of this without too much manual work, but it's important to be aware of.
+For the sake of avoiding conflicts when multiple mods try to add things with the same name, the mod's ID is used as a prefix on content you create. If your mod's ID is "beans", a "Strike" card would have the ID "beans:Strike". A "Jar" relic would be "beans:Jar". BasicMod is designed to handle a lot of this without too much manual work, but it's important to be aware of.
 
-When you give `BaseCard` a card name, it automatically adds your mod ID as a prefix. The localization files are setup so that `${modID}` will be replaced with your mod ID, which is guaranteed to match the `modID` defined in the main mod file. In cases where the prefix is not added automatically in code, you should use the `makeID` method defined in the main mod file to add it. The guide/example pages on this wiki use it where necessary.
+In localization files (does not work in code), `${modID}` will automatically be replaced with your mod ID. In code, the `makeID` method is used to add the prefix. The guide/example pages on this wiki will show its use where necessary.
 
 Related:
 [Keywords](https://github.com/Alchyr/BasicMod/wiki/Keywords)
