@@ -149,7 +149,8 @@ public class ExampleEvent extends PhasedEvent {
 
         transitionKey("start");
     }
-}```
+}
+```
 
 With this, the event's code is complete. All that's left is defining the event's text in the json file.
 
