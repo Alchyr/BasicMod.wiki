@@ -41,7 +41,8 @@ The last part for the basic setup of the class is the constructor, which will us
 ```java
     public ExampleEvent() {
         super(ID, NAME, IMG);
-    }```
+    }
+```
 
 Your class should now look something like this:
 
@@ -60,7 +61,8 @@ This example event will be very simple; the player will have the option to get a
         super(ID, NAME, IMG);
 
         registerPhase("start", new TextPhase(DESCRIPTIONS[0]));
-    }```
+    }
+```
 
 Each phase is registered with a key and the phase itself. This key can be anything, just make it different from any other key used within the event. This key is used to transition between phases. Currently, this will make a text phase that shows `DESCRIPTIONS[0]` as its body text, but has no options. To add these options, `addOption` is called on the `TextPhase` object. Note the placement of parentheses throughout this tutorial, as the methods must be called on the correct objects.
 
@@ -70,7 +72,8 @@ Each phase is registered with a key and the phase itself. This key can be anythi
 
         registerPhase("start", new TextPhase(DESCRIPTIONS[0])
                 .addOption(new TextPhase.OptionInfo(OPTIONS[0]).enabledCondition(() -> AbstractDungeon.player.gold >= 70, OPTIONS[1])));
-    }```
+    }
+```
 
 `addOption` has a variety of parameters it can be given. The simplest one just takes a String and what to do when the option is clicked. This one is more complicated, creating an `OptionInfo` object manually so that a condition can be added.
 
@@ -102,7 +105,8 @@ This results in a completed first option, which will cost the player 70 gold for
                             AbstractEvent.logMetricObtainRelicAtCost(ID, "Obtained Relic", relic, 70); //Optional, adds information to run history
                             transitionKey("they took the relic");
                         }))
-                .addOption(OPTIONS[2], (i)->transitionKey("they didn't take the relic")));```
+                .addOption(OPTIONS[2], (i)->transitionKey("they didn't take the relic")));
+```
 
 This option simply has `OPTIONS[2]` for its text and will transition to "they didn't take the relic" when clicked.
 
@@ -110,7 +114,8 @@ Next comes defining those two phases, where the player took the relic or skipped
 
 ```java
         registerPhase("they took the relic", new TextPhase(DESCRIPTIONS[1]).addOption(OPTIONS[3], (i)->openMap()));
-        registerPhase("they didn't take the relic", new TextPhase(DESCRIPTIONS[2]).addOption(OPTIONS[3], (i)->openMap()));```
+        registerPhase("they didn't take the relic", new TextPhase(DESCRIPTIONS[2]).addOption(OPTIONS[3], (i)->openMap()));
+```
 
 These display `DESCRIPTIONS[1]` or `DESCRIPTIONS[2]` and have a single option, which will open the map (which ends the event). Every event should end on a phase like this, that only has the option to open the map, as players are able to close the map and return to the last screen of an event. If this last screen has a button which does something, like give them a relic, this could be repeated.
 
@@ -174,6 +179,7 @@ For `DESCRIPTIONS` and `OPTIONS`, make sure you line them up correctly with what
       "[Decline]",
       "[Leave]"
     ]
-  }```
+  }
+```
 
 With the text defined, the event is complete. The complexity of events can be much higher than this depending on what your goal is. You can see another more complex example [here](https://github.com/erasels/PackmasterCharacter/blob/main/src/main/java/thePackmaster/events/BlackMarketDealerEvent.java).
