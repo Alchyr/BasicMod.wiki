@@ -152,7 +152,7 @@ public class ExampleEvent extends PhasedEvent {
 }
 ```
 
-With this, the event's code is complete. All that's left is defining the event's text in the json file.
+With this, the event's code is complete. All that's left is defining the event's text in the json file, and then registering the event.
 
 ## Event Text
 
@@ -183,4 +183,15 @@ For `DESCRIPTIONS` and `OPTIONS`, make sure you line them up correctly with what
   }
 ```
 
-With the text defined, the event is complete. The complexity of events can be much higher than this depending on what your goal is. You can see another more complex example [here](https://github.com/erasels/PackmasterCharacter/blob/main/src/main/java/thePackmaster/events/BlackMarketDealerEvent.java).
+With the text defined, the event is complete.
+
+## Registering the Event
+
+Events do not have their own dedicated hook for registration. Instead, they are just registered in the `receivePostInitialize` method, which should already exist in your main mod file. For a generic event, it's as simple as calling `BaseMod.addEvent(ExampleEvent.ID, ExampleEvent.class);`.
+
+![image](https://github.com/user-attachments/assets/1d429b51-65be-41f8-a941-0f0f1e35c9ff)
+
+You can add conditions for the event to spawn during registration. See the [BaseMod wiki](https://github.com/daviscook477/BaseMod/wiki/Custom-Events#custom-event-conditions) for details.
+
+
+The complexity of events can be much higher than this depending on what your goal is. You can see another more complex example [here](https://github.com/erasels/PackmasterCharacter/blob/main/src/main/java/thePackmaster/events/BlackMarketDealerEvent.java).
