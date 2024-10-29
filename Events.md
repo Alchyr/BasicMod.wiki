@@ -1,4 +1,4 @@
-When making an event, there are two styles you can follow. You can copy the base game's events, which extend `AbstractEvent` or `AbstractImageEvent`, or you can use `PhasedEvent`, which is provided by BaseMod. The results are about the same, the only difference is how they are set up.
+When making an event, there are two styles you can follow. You can copy the base game's events, which extend `AbstractEvent` or `AbstractImageEvent`, or you can use `PhasedEvent` from BaseMod, which adds another layer on top of the base game's event class. The results are about the same, the only difference is how they are set up.
 
 As a warning, events, regardless of format, are more complicated than most cards or relics.
 
