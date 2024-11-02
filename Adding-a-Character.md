@@ -158,6 +158,8 @@ You'll be calling the `registerColor` method, which is pre-defined in the charac
     }
 ```
 
+You'll have to import the class `MyCharacter`.
+
 # Adding the Character
 
 The last step in making your character functional is registering the character class. For this, you'll have to add a subscriber to your main mod file.
