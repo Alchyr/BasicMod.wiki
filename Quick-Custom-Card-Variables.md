@@ -17,7 +17,7 @@ In the constructor of a card that extends `BaseCard`, you can use the `setCustom
     }
 ```
 
-To get the variable current value in the `use` method or elsewhere, use `customVar("beep")`.
+To get the variable's current value in the `use` method or elsewhere, use `customVar("beep")`.
 
 ```java
     @Override
