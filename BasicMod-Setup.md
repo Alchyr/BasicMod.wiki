@@ -39,6 +39,10 @@ All you should have to do is change the line for your operating system to match 
 
 The file path should end with `steamapps`.
 
+<details>
+
+<summary>Click to expand if you are not using Steam.</summary>
+
 ### If you are not using Steam:
 
 A bit further down in the pom.xml file is this section.
@@ -46,6 +50,10 @@ A bit further down in the pom.xml file is this section.
 ![](https://i.imgur.com/pme3xLP.png)
 
 For each individual dependency, you'll have to update the `<systemPath>` to be the full filepath of wherever they are. An example might be something like `<systemPath>C:/Users/You/Downloads/desktop-1.0.jar</systemPath>`.
+
+</details>
+
+
 
 
 
