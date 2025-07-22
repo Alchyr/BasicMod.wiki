@@ -2,7 +2,7 @@ This page is specifically for sound effects. Adding music is significantly more 
 
 
 
-Custom sound effects can be added using [BaseMod's AddAudioSubscriber](https://github.com/daviscook477/BaseMod/wiki/Hooks#adder). BasicMod's main mod file already uses and has some additional code to make it a bit easier to use.
+Custom sound effects can be added using [BaseMod's AddAudioSubscriber](https://github.com/daviscook477/BaseMod/wiki/Hooks#adder). BasicMod implements this interface and has some additional code to make it a bit easier to use.
 
 WIP
 
