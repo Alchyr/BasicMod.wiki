@@ -123,10 +123,11 @@ If you want the potion to be only for a specific character, add
     public MyPotion() {
         super(ID, 5, PotionRarity.COMMON, PotionSize.MOON, LIQUID_COLOR, HYBRID_COLOR, SPOTS_COLOR);
         playerClass = AbstractPlayer.PlayerClass.IRONCLAD;
+        labOutlineColor = Settings.RED_RELIC_COLOR;
     }
 ```
 
-to the constructor. This would make this potion exclusive to the Ironclad (note that this is set up through the AutoAdd checking this field; normally you have to set the character when registering the potion instead).
+to the constructor. This would make this potion exclusive to the Ironclad (note that this is set up through the AutoAdd checking this field; normally you have to set the character when registering the potion instead). In addition, you will want to set `labOutlineColor` to a color associated with your character to display only in the potion compendium.
 
 If your potion is going to be thrown at an enemy, set `isThrown = true;` and `targetRequired = true;`. If it's just thrown but doesn't need a target (eg. Explosive Potion) just set `isThrown` to true.
 
