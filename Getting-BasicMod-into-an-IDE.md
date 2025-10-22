@@ -10,6 +10,8 @@ Installation instructions are also on that page. You (probably) don't need any o
 
 ### [Download BasicMod (Click here or do as the below image shows)](https://github.com/Alchyr/BasicMod/archive/refs/heads/master.zip)
 
+If you intend to make a character, [click here instead](https://github.com/Alchyr/BasicMod/archive/refs/heads/character.zip) to download the version with a character already setup.
+
 ![](https://i.imgur.com/JAGlX81.png)
 
 _Do not clone or fork unless you really want to go through the hassle of changing git things later if you want to upload it to your own separate repository. If you do know what you're doing, you can use this repository as a template._
