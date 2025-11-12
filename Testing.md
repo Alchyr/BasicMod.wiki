@@ -78,7 +78,7 @@ Click Ok. If you've set it up correctly, you should have the following.
 
 You could also add a `clean` goal if you want, though this is optional. If you do, make sure it goes above the `package` goal so that it is performed first.
 
-# Extra
+### Command Line Arguments
 
 In the debug config, there's a `Program arguments` field. You can enter command line arguments for ModTheSpire here which enables some useful features. [Look here to see those options.](https://github.com/kiooeht/ModTheSpire/wiki/Command-Line-Arguments)
 
