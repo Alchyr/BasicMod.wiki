@@ -345,6 +345,8 @@ Other tags to be aware of are:
 * `BaseModCardTags.FORM`: for a Form card, used for the My True Form custom run modifier
 * `CardTags.HEALING`: for any card that gives permanent benefits to prevent it from being obtained through random card generation, to discourage stalling
 
+Most cards will not need tags.
+
 [Custom Tags](https://github.com/daviscook477/BaseMod/wiki/Card-Tags#custom-tags)
 
 ### Effect Ordering
