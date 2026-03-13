@@ -239,7 +239,7 @@ To just use a static image, modify the character class's constructor like so:
                     }
                 });
         
-        initializeClass(characterPath("image.png"), //The image to use. The rest of the method is unchanged.
+        initializeClass(characterPath("image.png"), //The image to use. The rest of the initializeClass call is unchanged.
                 SHOULDER_2,
                 SHOULDER_1,
                 CORPSE,
